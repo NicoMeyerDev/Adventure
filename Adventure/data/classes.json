@@ -1,0 +1,47 @@
+{
+  "Krieger": {
+    "resource": "Ausdauer",
+    "passive": "Unerschütterlich",
+    "autoattack": "Wuchtiger Schlag",
+    "actives": [
+      "Kampfschrei",
+      "Wilde Schläge",
+      "Spot"
+    ],
+    "ulti": "Einschreiten"
+  }
+
+  "Schurke": {
+    "resource": "Beweglichkeit",
+    "passive": "",
+    "autoattack": "",
+    "actives": ["", "", ""],
+    "ulti": ""
+  }
+
+  "Magier": {
+    "resource": "Mana",
+    "passive": "",
+    "autoattack": "",
+    "actives": ["", "", ""],
+    "ulti": ""
+  }
+
+  "Priester": {
+    "resource": "Mana",
+    "passive": "",
+    "autoattack": "",
+    "actives": ["", "", ""],
+    "ulti": "Letztes Gebet"
+  }
+
+  "Waldläufer": {
+    "resource": "Beweglichkeit",
+    "passive": "",
+    "autoattack": "",
+    "actives": ["", "", ""],
+    "ulti": ""
+  }
+}
+
+

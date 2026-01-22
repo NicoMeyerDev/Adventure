@@ -1,28 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="" />
+    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="Begrüßung und loop erstellt (Test)&#10;mit Test Story">
+      <change afterPath="$PROJECT_DIR$/Adventure/Main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/data/classes.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/data/item.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/data/states.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/engine/checks.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/engine/dice.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/engine/item.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/engine/resources.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/engine/states.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/_init_.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/chapter1.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/chapter2.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/intro.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/utils/text.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/PythonProject2.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Adventure.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/v0.1.py" beforeDir="false" afterPath="$PROJECT_DIR$/v0.1.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6
-}]]></component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Adventure/engine/checks.py" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Adventure/engine/dice.py" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Adventure/story/intro.py" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/v0.1.py" root0="SKIP_HIGHLIGHTING" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="38TDnXcHxzT7oG0vWlYtgcn5kRa" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true"
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Adventure 2.executor": "Run",
+    "Python.Main.executor": "Run",
+    "Python.chapter1.executor": "Run",
+    "Python.intro.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\2025n\PycharmProjects\PythonProject2\Adventure" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -38,6 +88,19 @@
       <option name="presentableId" value="Default" />
       <updated>1768814834507</updated>
     </task>
+    <task id="LOCAL-00001" summary="Begrüßung und loop erstellt (Test)&#10;mit Test Story">
+      <option name="closed" value="true" />
+      <created>1768825464981</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1768825464981</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Begrüßung und loop erstellt (Test)&#10;mit Test Story" />
+    <option name="LAST_COMMIT_MESSAGE" value="Begrüßung und loop erstellt (Test)&#10;mit Test Story" />
   </component>
 </project>
