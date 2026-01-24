@@ -4,25 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="Begrüßung und loop erstellt (Test)&#10;mit Test Story">
-      <change afterPath="$PROJECT_DIR$/Adventure/Main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/data/classes.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/data/item.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/data/states.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/engine/checks.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/engine/dice.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/engine/item.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/engine/resources.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/engine/states.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/story/_init_.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/story/chapter1.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/story/chapter2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/story/intro.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Adventure/utils/text.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/PythonProject2.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Adventure.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/v0.1.py" beforeDir="false" afterPath="$PROJECT_DIR$/v0.1.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Adventure/story/chapter2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Adventure/story/chapter2.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,11 +23,26 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;BuggsbyN&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/BuggsbyN/Adventure.git&quot;,
+    &quot;accountId&quot;: &quot;34a10ae5-a440-4e81-aad6-00be16a5e120&quot;
+  }
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Adventure/engine/checks.py" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Adventure/engine/dice.py" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Adventure/story/intro.py" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/v0.1.py" root0="SKIP_HIGHLIGHTING" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
@@ -56,18 +55,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.Adventure 2.executor": "Run",
-    "Python.Main.executor": "Run",
-    "Python.chapter1.executor": "Run",
-    "Python.intro.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.Adventure 2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.chapter1.executor&quot;: &quot;Run&quot;,
+    &quot;Python.intro.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Main&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\2025n\PycharmProjects\PythonProject2\Adventure" />
@@ -96,11 +95,20 @@
       <option name="project" value="LOCAL" />
       <updated>1768825464981</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept">
+      <option name="closed" value="true" />
+      <created>1769070824961</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1769070824961</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Begrüßung und loop erstellt (Test)&#10;mit Test Story" />
-    <option name="LAST_COMMIT_MESSAGE" value="Begrüßung und loop erstellt (Test)&#10;mit Test Story" />
+    <MESSAGE value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept" />
+    <option name="LAST_COMMIT_MESSAGE" value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept" />
   </component>
 </project>
