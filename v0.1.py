@@ -51,7 +51,7 @@ while spiel_laeuft:
 
         if wildschwein == "ja":
             chance = random.uniform(0,1)
-            if chance < 0.6:
+            if chance < 0.6: #chance liegt bei 60 prozent das du getötet wirst
                 print("Das Wildschwein wird wütend, stürmt auf dich zu und tötet dich!")
                 break
             else:

@@ -2,7 +2,7 @@ import random
 
 #Kapitel 2 Aufbruch in ein neues Abenteuer
 
-
+#def nochmal überarbeiten wie bei frage_dorf
 def frage_ja_nein(frage):
     antwort = ""
     while antwort not in ["ja", "nein"]:
@@ -16,14 +16,17 @@ def frage_richtungen(frage):
         antwort = input(frage).strip().lower()
     return antwort
 
-def farge_dorf(frage):
-    dorf = ["kirche", "markt", "häuser"]
-    antwort = ""
-    while antwort not in dorf:
-        antwort = input(frage).strip().lower()
-    return antwort
 
+def frage_dorf(frage: str) -> str:
+    erlaubte = ["häuser", "kirche", "markt"]
+    eingabe = ""
+    while eingabe not in erlaubte:
+        eingabe = input(frage + " (Häuser/Kirche/Markt): ").strip().lower()
+        if eingabe not in erlaubte:
+            print("Ungültige Wahl. Bitte wähle: Häuser, Kirche oder Markt.")
+    return eingabe
 
+kreuzung = True
 #Einleitung
 
 print(
@@ -111,9 +114,6 @@ while kreuzung:
                     "An der Kreuzung warten andere Wege."
                 )
                 continue
-            else:
-                print("")
-                #hier muss noch ein else block hin was passiert wenn sie es doch schaffen die brücke zu überqueren
 
             elif antwort == "nein":
                 print(
@@ -124,6 +124,42 @@ while kreuzung:
                     "Noch ist Zeit, einen anderen Weg zu wählen."
                 )
                 continue
+
+            else:
+                print(
+                    "Schritt für Schritt wagt sich einer nach dem anderen über die Brücke.\n"
+                    "Das Holz ächzt unter eurem Gewicht.\n"
+                    "Nägel lösen sich, Planken biegen sich, Seile spannen sich knirschend im Wind.\n\n"
+                    "Jeder Schritt fühlt sich an wie ein Fehler.\n"
+                    "Jeder Atemzug wie eine Entscheidung zu viel.\n\n"
+                    "Ein leises Krachen hallt unter euch.\n"
+                    "Für einen Moment steht die Zeit still.\n\n"
+                    "Doch dann – ihr seid drüben.\n\n"
+                    "Kein Jubel.\n"
+                    "Kein Lachen.\n"
+                    "Nur erleichtertes Atmen.\n\n"
+                    "Wie durch ein Wunder ist niemand verletzt.\n"
+                    "Aber ihr wisst: Noch einmal hätte diese Brücke euch nicht getragen.\n\n"
+                    "Jenseits des Flusses führt ein schmaler Pfad in den Wald.\n"
+                    "Die Bäume stehen dichter.\n"
+                    "Das Licht wird schwächer.\n"
+                    "Die Geräusche verstummen.\n\n"
+                    "Dann bemerkt ihr es.\n\n"
+                    "Einen Geruch.\n"
+                    "Metallisch.\n"
+                    "Kalt.\n"
+                    "Alt.\n\n"
+                    "Ihr folgt ihm, tiefer in den Wald.\n"
+                    "Keiner spricht.\n\n"
+                    "Und schließlich – zwischen den Stämmen, im fahlen Licht –\n"
+                    "seht ihr es.\n\n"
+                    "Ein Lager.\n\n"
+                    "Ein glimmendes Feuer.\n"
+                    "Zelte.\n"
+                    "Und das Gefühl, dass ihr nicht die Ersten seid, die diesen Ort erreichen."
+                )
+                break
+
 
     elif antwort == "rechts":
         print(
@@ -153,9 +189,9 @@ while kreuzung:
 
         )
 
-        kleines_dorf = frage_dorf ("Was wollt ihr als erstes anschauen?Häuser/Kirche/Markt")
+        dorf_wahl = frage_dorf("Was wollt ihr als erstes anschauen?")
 
-        if antwort == "markt":
+        if dorf_wahl == "markt":
             print(
                 "Ihr geht über den kleinen Markt.\n"
                 "Es riecht nach Gewürzen, frischen Blumen, altem Fisch und rohem Fleisch.\n\n"
@@ -173,10 +209,9 @@ while kreuzung:
                 "Einige Dorfbewohner lachen.\n"
                 "Andere schauen weg, als wäre das hier normal."
             )
-
             continue
 
-        elif antwort == "kirche"
+        elif dorf_wahl == "kirche":
             print(
                 "Ihr geht auf die Kirche zu.\n"
                 "Aus der Nähe wirkt sie größer, als sie eben noch aussah.\n"
@@ -195,9 +230,9 @@ while kreuzung:
                 "Er hat euch noch nicht bemerkt."
             )
 
-            geistlicher = frage_ja_nein("Wollt ihr den Alten Mann ansprechen?")
+            geistlicher = frage_ja_nein("Wollt ihr den alten Mann ansprechen? (ja/nein): ")
 
-            if antwort == "ja":
+            if geistlicher == "ja":
                 print(
                     "Ihr macht ein paar Schritte nach vorn.\n"
                     "Eure Schritte hallen über den Steinboden.\n\n"
@@ -221,40 +256,150 @@ while kreuzung:
                     "An Stimmen.\n"
                     "An Schuld.“"
                 )
+            else:
                 print(
-                    "Als ihr euch zum Gehen wendet, spricht der Geistliche ein letztes Mal:\n\n"
-                    "„Der Wald prüft nicht eure Stärke.“\n"
-                    "„Er prüft, was ihr bereit seid zu verlieren.“\n\n"
-                    "Die Kirchentüren fallen hinter euch ins Schloss.\n"
-                    "Der Markt draußen wirkt plötzlich lauter.\n"
-                    "Aber nicht beruhigend."
-                )
-                continue
-
-            elif antwort == "nein":
-                print(
-                    "Der Geistliche deutet zum Altar.\n\n"
+                    "Ihr bleibt im Halbdunkel stehen.\n"
+                    "Der Geistliche hebt den Blick kaum.\n\n"
                     "„Sie haben hier gerastet. Der Aufklärungstrupp.\n"
                     "Bevor sie weiterzogen.“\n\n"
                     "Er schluckt.\n\n"
                     "„Sie folgten keinem Weg.\n"
                     "Sie folgten einem Geruch.\n"
                     "Kalter Rauch. Altes Eisen.“\n\n"
-                    "Langsam sieht er euch wieder an.\n\n"
+                    "Langsam sieht er euch an.\n\n"
                     "„Wenn ihr das Lager findet…\n"
                     "achtet darauf, was fehlt.\n"
                     "Nicht nur darauf, was dort liegt.“\n\n"
-                    "Er macht das Zeichen des Schutzes.\n"
                     "„Und wenn ihr Stimmen hört, die euch kennen…\n"
                     "antwortet ihnen nicht.“"
                 )
+
+            print(
+                "Als ihr euch zum Gehen wendet, spricht der Geistliche ein letztes Mal:\n\n"
+                "„Der Wald prüft nicht eure Stärke.“\n"
+                "„Er prüft, was ihr bereit seid zu verlieren.“\n\n"
+                "Die Kirchentüren fallen hinter euch ins Schloss.\n"
+                "Der Markt draußen wirkt plötzlich lauter.\n"
+                "Aber nicht beruhigend."
+            )
+            continue
+
+        elif dorf_wahl == "häuser":
+            print(
+                "Ihr verlasst den Markt und bewegt euch zwischen den Häusern des Dorfes.\n"
+                "Einige sind alt und verwittert.\n"
+                "Holz ist gesplittert, Fensterläden hängen schief in den Angeln.\n\n"
+                "Zwischen zwei Häusern bleibt ihr stehen.\n\n"
+                "Dort sitzt jemand im Schatten.\n"
+                "Der Mann vom Markt.\n\n"
+                "Er kauert auf einer Holzkiste und verschlingt hastig etwas Essbares.\n"
+                "Fettige Finger.\n"
+                "Krümel im Bart.\n\n"
+                "Als er euch bemerkt, hält er inne.\n\n"
+                "Langsam hebt er den Blick.\n"
+                "Ein schiefes, verschmitztes Grinsen zieht über sein Gesicht.\n\n"
+                "„Ihr gehört nicht in dieses Dorf“, sagt er ruhig.\n\n"
+                "Seine Augen mustern euch aufmerksam.\n"
+                "Zu aufmerksam.\n\n"
+                "„Also…“\n"
+                "„Was führt euch hierher?“"
+            )
+
+            dieb = frage_ja_nein("Wollt ihr euch mit dem Mann unterhalten? (ja/nein): ")
+
+            if dieb == "ja":
                 print(
-                    "Als ihr euch zum Gehen wendet, spricht der Geistliche ein letztes Mal:\n\n"
-                    "„Der Wald prüft nicht eure Stärke.“\n"
-                    "„Er prüft, was ihr bereit seid zu verlieren.“\n\n"
-                    "Die Kirchentüren fallen hinter euch ins Schloss.\n"
-                    "Der Markt draußen wirkt plötzlich lauter.\n"
-                    "Aber nicht beruhigend."
+                    "Der Dieb wischt sich mit dem Ärmel über den Mund und lehnt sich zurück.\n"
+                    "„Ihr seid keine Händler… und keine Holzfäller.“\n"
+                    "Sein Blick wird schmal.\n"
+                    "„Wenn ihr Ärger sucht, seid ihr hier richtig. Wenn ihr Antworten sucht… kostet das.“"
+                )
+                info = frage_ja_nein("Fragt ihr ihn nach Informationen über den Wald und das Tal? (ja/nein): ")
+
+                if info == "ja":
+                    chance = random.uniform(0, 1)
+
+                    if chance < 0.4:
+                        print(
+                            "Der Dieb lehnt sich näher zu euch.\n"
+                            "„Der Geruch… kalter Rauch. Altes Eisen.\n"
+                            "Folgt ihm, nicht den Wegen.“\n"
+                            "Er nennt euch eine Richtung, die euch später Zeit sparen könnte."
+                        )
+
+                    elif chance < 0.8:
+                        print(
+                            "Der Dieb zuckt mit den Schultern.\n"
+                            "„Vielleicht hilft es euch. Vielleicht auch nicht.“\n"
+                            "Seine Worte sind bruchstückhaft – manches klingt widersprüchlich."
+                        )
+
+                    else:
+                        print(
+                            "Der Dieb lächelt schief.\n"
+                            "„Ja, ja… ich weiß etwas.“\n"
+                            "Doch irgendetwas an seinen Worten fühlt sich falsch an."
+                        )
+
+                else:
+                    print(
+                        "Der Dieb mustert euch einen Moment lang.\n"
+                        "„Besser so“, sagt er leise.\n"
+                        "„Manches Wissen frisst sich fest.“"
+                    )
+
+                continue
+
+            frage_guide = frage_ja_nein("Möchtest ihr den  Dieb als verpflichten damit er euch den weg zeigt?")
+
+            if frage_guide == "ja":
+                chance = random.uniform(0, 1)
+
+                if chance < 0.3:
+                    print(
+                        "Der Dieb verzieht das Gesicht und stößt ein trockenes Lachen aus.\n"
+                        "„Ihr habt sie wohl nicht mehr alle“, sagt er leise.\n"
+                        "„Dorthin gehe ich nicht zurück. Nicht für Gold. Für keinen Preis der Welt.“\n\n"
+                        "Er steht auf, wischt sich die Hände an der Hose ab.\n"
+                        "„Ich stehle lieber Brot und verschwinde im Schatten,\n"
+                        "als in diesem Wald zu sterben.“\n\n"
+                        "Ohne euch eines weiteren Blickes zu würdigen,\n"
+                        "verschwindet er zwischen den Häusern."
+                    )
+
+                elif chance < 0.7:
+                    print(
+                        "Der Dieb kneift die Augen zusammen und mustert euch lange.\n\n"
+                        "„Vielleicht…“, murmelt er schließlich.\n"
+                        "„Vielleicht kenne ich Wege, die andere nicht kennen“\n\n"
+                        "Er lehnt sich näher.\n"
+                        "„Aber umsonst gibt hier nichts.“\n\n"
+                        "Er fordert einen Teil der Belohnung.\n"
+                        "Wie groß dieser Teil ist, sagt er nicht.\n\n"
+                        "Ob er euch führen wird – oder euch verrät –\n"
+                        "kann im Moment niemand sagen."
+                    )
+                else:
+                    print(
+                        "Der Dieb schweigt lange.\n\n"
+                        "Dann nickt er langsam.\n"
+                        "„Gut“, sagt er.\n"
+                        "„Ich bringe euch so weit, wie ich kann.“\n\n"
+                        "Er warnt euch vor falschen Pfaden,\n"
+                        "vor Geräuschen, die nicht verfolgt werden sollten,\n"
+                        "und vor einem Geruch, dem man besser nicht zu lange folgt.\n\n"
+                        "„Aber hört zu“, fügt er hinzu.\n"
+                        "„Wenn ich sage, dass wir umkehren – dann tut ihr es.“\n\n"
+                        "Ihr könnt mir vertrauen.... sagt er .\n"
+                        "Doch niemand von euch ist sich sicher,\n"
+                        "ob er euch retten wird – oder euch tiefer hineinführt."
+                    )
+
+            else:
+                print(
+                    "Ihr schenkt ihm keinen weiteren Blick.\n"
+                    "Als ihr weitergeht, spürt ihr seinen Blick im Rücken –\n"
+                    "und das leise Grinsen, das nicht verschwindet."
                 )
                 continue
 
@@ -262,13 +407,7 @@ while kreuzung:
 
 
 
-
-
-
-
-
-
-        #3 ankunft im lager
+    #3 ankunft im lager
     "Nach Stunden im Wald senkt sich die Dämmerung erneut wie ein Gewicht auf eure Schultern.\n"
     "Der Himmel wird dunkler, bevor ihr euch überhaupt daran gewöhnt habt, dass es Tag war.\n\n"
     "Dann seht ihr es.\n\n"
@@ -289,4 +428,4 @@ while kreuzung:
     "Daneben: eine Notiz.\n\n"
     "Der Wald ist still.\n"
     "So still, als würde er abwarten, ob ihr euch traut, näher zu treten."
-)
+
