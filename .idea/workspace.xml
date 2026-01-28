@@ -4,9 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept">
+    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="hinzugefügt:&#10;chapter 2:&#10;überarbeitet Logik/ rechtschreibung">
+      <change afterPath="$PROJECT_DIR$/Adventure/story/Finale.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/Lager.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/Prüfungen.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Adventure/story/Ruine.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Adventure/story/chapter2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Adventure/story/chapter2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Adventure/story/chapter1.py" beforeDir="false" afterPath="$PROJECT_DIR$/Adventure/story/Befragung.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Adventure/story/chapter2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Adventure/story/Kreuzung.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Adventure/story/intro.py" beforeDir="false" afterPath="$PROJECT_DIR$/Adventure/story/Einleitung.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,12 +35,12 @@
     &quot;assignee&quot;: &quot;BuggsbyN&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/BuggsbyN/Adventure.git&quot;,
-    &quot;accountId&quot;: &quot;74b6bd8e-084c-4891-afea-a227cf3b5143&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/BuggsbyN/Adventure.git",
+    "accountId": "34a10ae5-a440-4e81-aad6-00be16a5e120"
   }
-}</component>
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Adventure/engine/checks.py" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Adventure/engine/dice.py" root0="SKIP_HIGHLIGHTING" />
@@ -74,7 +80,7 @@
     </key>
   </component>
   <component name="RunManager">
-    <configuration name="chapter2" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+    <configuration name="Kreuzung" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="Adventure" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -88,7 +94,7 @@
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Adventure/story/chapter2.py" />
+      <option name="SCRIPT_NAME" value="C:\Users\2025n\PycharmProjects\PythonProject2\Adventure\story\Kreuzung.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -101,7 +107,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-0978a7220b69-9867c7d4c0a4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.28294.336" />
+        <option value="bundled-python-sdk-9f8e2b94138c-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.26094.141" />
       </set>
     </attachedChunks>
   </component>
@@ -129,12 +135,21 @@
       <option name="project" value="LOCAL" />
       <updated>1769070824961</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="hinzugefügt:&#10;chapter 2:&#10;überarbeitet Logik/ rechtschreibung">
+      <option name="closed" value="true" />
+      <created>1769604547629</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1769604547629</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Begrüßung und loop erstellt (Test)&#10;mit Test Story" />
     <MESSAGE value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept" />
-    <option name="LAST_COMMIT_MESSAGE" value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept" />
+    <MESSAGE value="hinzugefügt:&#10;chapter 2:&#10;überarbeitet Logik/ rechtschreibung" />
+    <option name="LAST_COMMIT_MESSAGE" value="hinzugefügt:&#10;chapter 2:&#10;überarbeitet Logik/ rechtschreibung" />
   </component>
 </project>

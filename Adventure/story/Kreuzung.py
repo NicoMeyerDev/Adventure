@@ -249,72 +249,62 @@ while kreuzung:
                 if frage_guide == "ja":
                     chance = random.uniform(0, 1)
 
-                    if chance < 0.3:
+                    if chance < 0.6:
                         print(
                             "Er lacht trocken.\n"
                             "„Dorthin gehe ich nicht zurück. Nicht für Gold. Für keinen Preis.“\n"
                             "Und verschwindet zwischen den Häusern.\n"
                         )
-                    elif chance < 0.8:  # 30/50/20
-                        print(
-                            "Er mustert euch lange.\n"
-                            "„Vielleicht… aber nicht umsonst.“\n"
-                            "Er fordert einen Teil der Belohnung.\n"
-                            "Ob er euch führt oder verrät, weiß niemand.\n"
-                        )
+
                     else:
                         print(
                             "Er nickt langsam.\n"
                             "„Gut. Ich bringe euch so weit, wie ich kann.“\n"
                             "„Wenn ich sage, dass wir umkehren – dann tut ihr es.“\n"
+                            "Der Mann tritt aus dem Schatten zwischen den Häusern hervor.\n"
+                            "Für einen Moment wirkt er kleiner, als ihr ihn in Erinnerung hattet.\n"
+                            "Dann richtet er sich auf.\n\n"
+                            "„Hört zu“, sagt er leise.\n"
+                            "„Ich kenne Wege, die keine Karten zeigen. Pfade, die nur bestehen, solange man sie nicht beim Namen nennt.“\n\n"
+                            "Sein Blick wandert über jeden von euch.\n"
+                            "Nicht prüfend.\n"
+                            "Abschätzend.\n\n"
+                            "„Aber was wir betreten, will nicht gefunden werden“, fährt er fort.\n"
+                            "„Es duldet keinen Lärm. Keine falschen Fragen.\n"
+                            "Und keine Umkehr, wenn man zu weit gegangen ist.“\n\n"
+                            "Er zieht den Mantel enger um sich.\n\n"
+                            "„Ab hier geht ihr nicht mehr allein.“\n\n"
+                            "Für einen Moment scheint der Wald näher zu rücken.\n"
+                            "Die Geräusche werden leiser.\n\n"
+                            "Und ihr wisst:\n"
+                            "Diese Entscheidung wird euch schneller ans Ziel führen.\n"
+                            "Oder tiefer hinein."
+
                         )
                 else:
                     print(
                         "Ihr lehnt ab.\n"
                         "Der Dieb sagt nichts mehr – aber sein Blick bleibt an euch hängen.\n"
                     )
-
                 continue
 
     # VORNE: Platzhalter (Tierpfad / Geruch -> Lager)
     elif antwort == "vorne":
         print(
+            "weg vom dorf zur Kreuzung zurück"
+            "untersuchung der krezung"
+            "einen neuen weg gefunden"
+            "wichtig in der darstellung des prints das beachtet werden muss das es so geschrieben ist das man sowohl aus dem dorf als"
+            "auch von der brücke kommen kann und es sinn macht"
             "Vor euch liegt ein alter Tierpfad.\n"
             "Dunkel, eng, dicht verwachsen.\n"
             "Das Ende ist nicht in Sicht.\n"
             "Nur ein leises Knacken – und ein undefinierbarer Geruch.\n"
             "Der Pfad wirkt, als würde er euch rufen.\n"
         )
-        # Hier baust du später den „Geruch führt zum Lager“-Weg aus.
-        continue
-
-    else:
-        # sollte eigentlich nie passieren, weil frage_richtungen validiert
-        continue
+        break
 
 
 
 
-
-    #3 ankunft im lager
-    "Nach Stunden im Wald senkt sich die Dämmerung erneut wie ein Gewicht auf eure Schultern.\n"
-    "Der Himmel wird dunkler, bevor ihr euch überhaupt daran gewöhnt habt, dass es Tag war.\n\n"
-    "Dann seht ihr es.\n\n"
-    "Zwischen den Bäumen liegt ein Lager.\n"
-    "Kein altes, verfallenes Lager.\n"
-    "Ein echtes.\n\n"
-    "Ein Feuer glimmt noch.\n"
-    "Nicht hell – aber warm genug, dass es erst vor kurzer Zeit verlassen wurde.\n\n"
-    "Daneben stehen zwei Zelte.\n"
-    "Eines halb eingestürzt.\n"
-    "Das andere ordentlich… zu ordentlich.\n\n"
-    "Essensreste liegen im Dreck.\n"
-    "Ein Becher ist umgekippt.\n"
-    "Und im Schlamm sieht man Spuren – viele.\n"
-    "Einige sind verwischt.\n"
-    "Andere wirken, als wären sie absichtlich zerstört worden.\n\n"
-    "Auf einem flachen Stein liegt eine Karte.\n"
-    "Daneben: eine Notiz.\n\n"
-    "Der Wald ist still.\n"
-    "So still, als würde er abwarten, ob ihr euch traut, näher zu treten."
 

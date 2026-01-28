@@ -1,4 +1,4 @@
-# intro.py
+# Einführung in die Welt/Wahl anzahl Spieler/Klasse
 
 erlaubte_klassen = ["krieger", "schurke", "magier", "priester", "waldläufer"]
 
