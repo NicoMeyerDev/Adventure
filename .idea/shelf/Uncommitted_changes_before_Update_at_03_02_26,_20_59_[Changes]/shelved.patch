@@ -1,0 +1,107 @@
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5\" name=\"Changes\" comment=\"hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept\">\n      <change beforePath=\"$PROJECT_DIR$/Adventure/story/chapter2.py\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/Adventure/story/chapter2.py\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/v0.1.py\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/v0.1.py\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"Python Script\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitHubPullRequestSearchHistory\">{\n  &quot;lastFilter&quot;: {\n    &quot;state&quot;: &quot;OPEN&quot;,\n    &quot;assignee&quot;: &quot;BuggsbyN&quot;\n  }\n}</component>\n  <component name=\"GithubPullRequestsUISettings\"><![CDATA[{\n  \"selectedUrlAndAccountId\": {\n    \"url\": \"https://github.com/BuggsbyN/Adventure.git\",\n    \"accountId\": \"74b6bd8e-084c-4891-afea-a227cf3b5143\"\n  }\n}]]></component>\n  <component name=\"HighlightingSettingsPerFile\">\n    <setting file=\"file://$PROJECT_DIR$/Adventure/engine/checks.py\" root0=\"SKIP_HIGHLIGHTING\" />\n    <setting file=\"file://$PROJECT_DIR$/Adventure/engine/dice.py\" root0=\"SKIP_HIGHLIGHTING\" />\n    <setting file=\"file://$PROJECT_DIR$/Adventure/story/intro.py\" root0=\"SKIP_HIGHLIGHTING\" />\n    <setting file=\"file://$PROJECT_DIR$/v0.1.py\" root0=\"SKIP_HIGHLIGHTING\" />\n  </component>\n  <component name=\"ProblemsViewState\">\n    <option name=\"selectedTabId\" value=\"CurrentFile\" />\n  </component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 6\n}</component>\n  <component name=\"ProjectId\" id=\"38TDnXcHxzT7oG0vWlYtgcn5kRa\" />\n  <component name=\"ProjectLevelVcsManager\">\n    <ConfirmationsSetting value=\"2\" id=\"Add\" />\n  </component>\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\"><![CDATA[{\n  \"keyToString\": {\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\n    \"Python.Adventure 2.executor\": \"Run\",\n    \"Python.Main.executor\": \"Run\",\n    \"Python.chapter1.executor\": \"Run\",\n    \"Python.chapter2.executor\": \"Run\",\n    \"Python.intro.executor\": \"Run\",\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\n    \"RunOnceActivity.git.unshallow\": \"true\",\n    \"git-widget-placeholder\": \"Main\"\n  }\n}]]></component>\n  <component name=\"RecentsManager\">\n    <key name=\"MoveFile.RECENT_KEYS\">\n      <recent name=\"C:\\Users\\2025n\\PycharmProjects\\PythonProject2\\Adventure\" />\n    </key>\n  </component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-python-sdk-0978a7220b69-9867c7d4c0a4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.28294.336\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5\" name=\"Changes\" comment=\"\" />\n      <created>1768814834507</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1768814834507</updated>\n    </task>\n    <task id=\"LOCAL-00001\" summary=\"Begrüßung und loop erstellt (Test)&#10;mit Test Story\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1768825464981</created>\n      <option name=\"number\" value=\"00001\" />\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1768825464981</updated>\n    </task>\n    <task id=\"LOCAL-00002\" summary=\"hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1769070824961</created>\n      <option name=\"number\" value=\"00002\" />\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1769070824961</updated>\n    </task>\n    <option name=\"localTasksCounter\" value=\"3\" />\n    <servers />\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"Begrüßung und loop erstellt (Test)&#10;mit Test Story\" />\n    <MESSAGE value=\"hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 3c4eb2397fd314ad5ed32aeb4bb1e47d8dd5a130)
++++ b/.idea/workspace.xml	(date 1770148712082)
+@@ -4,9 +4,8 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept">
+-      <change beforePath="$PROJECT_DIR$/Adventure/story/chapter2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Adventure/story/chapter2.py" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/v0.1.py" beforeDir="false" afterPath="$PROJECT_DIR$/v0.1.py" afterDir="false" />
++    <list default="true" id="c3d4cefd-95fb-4be3-a29a-9a4e183fe1a5" name="Changes" comment="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - ausgearbeitet&#10;stand kurz vor lager">
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -29,12 +28,12 @@
+     &quot;assignee&quot;: &quot;BuggsbyN&quot;
+   }
+ }</component>
+-  <component name="GithubPullRequestsUISettings"><![CDATA[{
+-  "selectedUrlAndAccountId": {
+-    "url": "https://github.com/BuggsbyN/Adventure.git",
+-    "accountId": "74b6bd8e-084c-4891-afea-a227cf3b5143"
+-  }
+-}]]></component>
++  <component name="GithubPullRequestsUISettings">{
++  &quot;selectedUrlAndAccountId&quot;: {
++    &quot;url&quot;: &quot;https://github.com/BuggsbyN/Adventure.git&quot;,
++    &quot;accountId&quot;: &quot;74b6bd8e-084c-4891-afea-a227cf3b5143&quot;
++  }
++}</component>
+   <component name="HighlightingSettingsPerFile">
+     <setting file="file://$PROJECT_DIR$/Adventure/engine/checks.py" root0="SKIP_HIGHLIGHTING" />
+     <setting file="file://$PROJECT_DIR$/Adventure/engine/dice.py" root0="SKIP_HIGHLIGHTING" />
+@@ -55,19 +54,19 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent"><![CDATA[{
+-  "keyToString": {
+-    "ModuleVcsDetector.initialDetectionPerformed": "true",
+-    "Python.Adventure 2.executor": "Run",
+-    "Python.Main.executor": "Run",
+-    "Python.chapter1.executor": "Run",
+-    "Python.chapter2.executor": "Run",
+-    "Python.intro.executor": "Run",
+-    "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "RunOnceActivity.git.unshallow": "true",
+-    "git-widget-placeholder": "Main"
++  <component name="PropertiesComponent">{
++  &quot;keyToString&quot;: {
++    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
++    &quot;Python.Adventure 2.executor&quot;: &quot;Run&quot;,
++    &quot;Python.Main.executor&quot;: &quot;Run&quot;,
++    &quot;Python.chapter1.executor&quot;: &quot;Run&quot;,
++    &quot;Python.chapter2.executor&quot;: &quot;Run&quot;,
++    &quot;Python.intro.executor&quot;: &quot;Run&quot;,
++    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
++    &quot;git-widget-placeholder&quot;: &quot;Main&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="RecentsManager">
+     <key name="MoveFile.RECENT_KEYS">
+       <recent name="C:\Users\2025n\PycharmProjects\PythonProject2\Adventure" />
+@@ -76,7 +75,7 @@
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+-        <option value="bundled-python-sdk-0978a7220b69-9867c7d4c0a4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.28294.336" />
++        <option value="bundled-python-sdk-ca5e2b39c7df-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.308" />
+       </set>
+     </attachedChunks>
+   </component>
+@@ -104,12 +103,21 @@
+       <option name="project" value="LOCAL" />
+       <updated>1769070824961</updated>
+     </task>
+-    <option name="localTasksCounter" value="3" />
++    <task id="LOCAL-00003" summary="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - ausgearbeitet&#10;stand kurz vor lager">
++      <option name="closed" value="true" />
++      <created>1769524160954</created>
++      <option name="number" value="00003" />
++      <option name="presentableId" value="LOCAL-00003" />
++      <option name="project" value="LOCAL" />
++      <updated>1769524160954</updated>
++    </task>
++    <option name="localTasksCounter" value="4" />
+     <servers />
+   </component>
+   <component name="VcsManagerConfiguration">
+     <MESSAGE value="Begrüßung und loop erstellt (Test)&#10;mit Test Story" />
+     <MESSAGE value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept" />
+-    <option name="LAST_COMMIT_MESSAGE" value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - Konzept" />
++    <MESSAGE value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - ausgearbeitet&#10;stand kurz vor lager" />
++    <option name="LAST_COMMIT_MESSAGE" value="hinzugefügt:&#10;chapter 1 - ausgebaut&#10;chapter 2 - ausgearbeitet&#10;stand kurz vor lager" />
+   </component>
+ </project>
+\ No newline at end of file
