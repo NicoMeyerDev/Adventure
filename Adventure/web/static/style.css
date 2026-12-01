@@ -1,0 +1,18 @@
+/* Dunkles Grundlayout für Schattenmondtal */
+:root { --bg: #14101c; --fg: #e8e2d4; --accent: #8b5cf6; --muted: #6b6478; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: Georgia, serif; }
+main { max-width: 32rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { text-align: center; letter-spacing: .1em; }
+section { display: grid; gap: .75rem; }
+section[hidden] { display: none; }
+.row { display: flex; gap: .5rem; }
+input, button { font: inherit; padding: .75rem; border-radius: .5rem; border: 1px solid var(--muted); background: #1e1830; color: var(--fg); min-height: 44px; }
+.row input { flex: 1; text-transform: uppercase; }
+button, a.button { background: var(--accent); border-color: var(--accent); cursor: pointer; }
+a.button { display: block; text-align: center; text-decoration: none; color: var(--fg); padding: .75rem; border-radius: .5rem; min-height: 44px; }
+button[hidden] { display: none; }
+ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
+li { padding: .75rem; background: #1e1830; border-radius: .5rem; display: flex; justify-content: space-between; }
+li.ready::after { content: "bereit"; color: var(--accent); }
+#message { text-align: center; color: var(--muted); min-height: 1.5rem; }

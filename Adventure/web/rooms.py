@@ -1,0 +1,157 @@
+"""Räume für 1 bis 5 Spieler: Modus online/lokal, Wiederverbinden, Speichern, Broadcast."""
+import json
+import secrets
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from fastapi import WebSocket
+
+MAX_PLAYERS = 5
+CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+SAVE_DIR = Path(__file__).parent.parent / "saves"
+
+
+@dataclass
+class Player:
+    """Ein Spieler mit Token (zum Wiederverbinden); socket ist None, wenn offline."""
+    id: str
+    name: str
+    token: str
+    ready: bool = False
+    socket: WebSocket | None = None
+
+
+@dataclass
+class Room:
+    """Ein Spielraum. Modus "local": Tisch-Ansicht (Laptop/TV) plus Handys als Controller."""
+    code: str
+    mode: str = "online"
+    players: dict[str, Player] = field(default_factory=dict)
+    tables: list[WebSocket] = field(default_factory=list)
+    host_id: str | None = None
+    started: bool = False
+
+    def is_full(self) -> bool:
+        """True, wenn die maximale Spielerzahl erreicht ist."""
+        return len(self.players) >= MAX_PLAYERS
+
+    def add(self, name: str, socket: WebSocket) -> Player:
+        """Fügt einen neuen Spieler hinzu; der erste wird Host."""
+        player = Player(id=secrets.token_hex(4), name=name,
+                        token=secrets.token_urlsafe(16), socket=socket)
+        self.players[player.id] = player
+        if self.host_id is None:
+            self.host_id = player.id
+        return player
+
+    def reconnect(self, token: str, socket: WebSocket) -> Player | None:
+        """Verbindet einen bekannten Spieler anhand seines Tokens wieder."""
+        for player in self.players.values():
+            if secrets.compare_digest(player.token, token):
+                player.socket = socket
+                return player
+        return None
+
+    def disconnect(self, player_id: str) -> None:
+        """Trennt einen Spieler: in der Lobby wird er entfernt, im Spiel bleibt sein Platz."""
+        player = self.players.get(player_id)
+        if player is None:
+            return
+        player.socket = None
+        if not self.started:
+            del self.players[player_id]
+            if self.host_id == player_id:
+                self.host_id = next(iter(self.players), None)
+
+    def has_connections(self) -> bool:
+        """True, wenn noch jemand (Spieler oder Tisch) verbunden ist."""
+        return bool(self.tables) or any(p.socket for p in self.players.values())
+
+    def snapshot(self) -> dict:
+        """Gibt den Zustand als JSON-fähiges Dict für die Clients zurück (ohne Tokens)."""
+        return {
+            "type": "state",
+            "code": self.code,
+            "mode": self.mode,
+            "started": self.started,
+            "host": self.host_id,
+            "max": MAX_PLAYERS,
+            "players": [
+                {"id": p.id, "name": p.name, "ready": p.ready, "online": p.socket is not None}
+                for p in self.players.values()
+            ],
+        }
+
+    def to_save(self) -> dict:
+        """Gibt den Zustand zum Speichern auf der Platte zurück (mit Tokens)."""
+        return {
+            "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
+            "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready}
+                        for p in self.players.values()],
+        }
+
+    @classmethod
+    def from_save(cls, data: dict) -> "Room":
+        """Baut einen Raum aus gespeicherten Daten wieder auf (alle Spieler offline)."""
+        room = cls(code=data["code"], mode=data["mode"], started=data["started"],
+                   host_id=data["host"])
+        for p in data["players"]:
+            room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"])
+        return room
+
+    async def broadcast(self, message: dict) -> None:
+        """Sendet eine Nachricht an alle verbundenen Spieler und Tisch-Ansichten."""
+        sockets = [p.socket for p in self.players.values() if p.socket] + list(self.tables)
+        for socket in sockets:
+            try:
+                await socket.send_json(message)
+            except Exception:
+                pass  # tote Verbindung, wird beim Disconnect aufgeräumt
+
+
+class RoomManager:
+    """Verwaltet offene Räume im Speicher und sichert gestartete Räume als JSON."""
+
+    def __init__(self) -> None:
+        self.rooms: dict[str, Room] = {}
+
+    def create(self, mode: str) -> Room:
+        """Legt einen neuen Raum mit eindeutigem Code an."""
+        while True:
+            code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(5))
+            if code not in self.rooms and not self._path(code).exists():
+                break
+        room = Room(code=code, mode=mode)
+        self.rooms[code] = room
+        return room
+
+    def get(self, code: str) -> Room | None:
+        """Sucht einen Raum im Speicher, sonst im Spielstand auf der Platte."""
+        code = code.upper()
+        if code in self.rooms:
+            return self.rooms[code]
+        path = self._path(code)
+        if path.exists():
+            room = Room.from_save(json.loads(path.read_text(encoding="utf-8")))
+            self.rooms[code] = room
+            return room
+        return None
+
+    def save(self, room: Room) -> None:
+        """Speichert einen gestarteten Raum nach jeder Änderung."""
+        if room.started:
+            SAVE_DIR.mkdir(exist_ok=True)
+            self._path(room.code).write_text(json.dumps(room.to_save()), encoding="utf-8")
+
+    def cleanup(self, room: Room) -> None:
+        """Gibt einen unbenutzten Raum frei; nicht gestartete Räume verschwinden ganz."""
+        if room.has_connections():
+            return
+        self.rooms.pop(room.code, None)
+        if not room.started:
+            self._path(room.code).unlink(missing_ok=True)
+
+    @staticmethod
+    def _path(code: str) -> Path:
+        """Pfad der Spielstand-Datei zu einem Raumcode."""
+        return SAVE_DIR / f"{code}.json"

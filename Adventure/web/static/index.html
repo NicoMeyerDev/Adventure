@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14101c">
+  <title>Schattenmondtal</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Schattenmondtal</h1>
+
+    <section id="start">
+      <input id="name" placeholder="Dein Name" maxlength="20">
+      <button id="create">Online-Spiel erstellen</button>
+      <a class="button" href="/table">Lokal spielen (Laptop + TV)</a>
+      <div class="row">
+        <input id="code" placeholder="Raumcode" maxlength="5">
+        <button id="join">Beitreten</button>
+      </div>
+    </section>
+
+    <section id="lobby" hidden>
+      <p>Raumcode: <strong id="room-code"></strong></p>
+      <ul id="players"></ul>
+      <button id="ready">Bereit</button>
+      <button id="begin" hidden>Spiel starten</button>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

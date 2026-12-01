@@ -1,0 +1,107 @@
+"""FastAPI-App: Raum-API, WebSocket für Live-Sync und statisches Frontend (PWA)."""
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from web.rooms import RoomManager
+
+STATIC_DIR = Path(__file__).parent / "static"
+
+app = FastAPI(title="Schattenmondtal")
+manager = RoomManager()
+
+
+class RoomRequest(BaseModel):
+    """Wunsch beim Erstellen: online (jeder am eigenen Gerät) oder lokal (Tisch + Handys)."""
+    mode: Literal["online", "local"] = "online"
+
+
+@app.post("/api/rooms")
+def create_room(request: RoomRequest) -> dict:
+    """Erstellt einen neuen Raum und gibt den Raumcode zurück."""
+    return {"code": manager.create(request.mode).code}
+
+
+@app.get("/api/rooms/{code}")
+def room_info(code: str) -> dict:
+    """Prüft, ob ein Raum existiert und noch Platz hat."""
+    room = manager.get(code)
+    if room is None:
+        raise HTTPException(status_code=404, detail="Raum nicht gefunden")
+    return {"code": room.code, "mode": room.mode, "players": len(room.players),
+            "full": room.is_full()}
+
+
+@app.websocket("/ws/{code}")
+async def room_socket(socket: WebSocket, code: str) -> None:
+    """Live-Verbindung: "table" (nur lokal), "join" (mit Token wiederverbinden), ready, start."""
+    room = manager.get(code)
+    await socket.accept()
+    if room is None:
+        await socket.send_json({"type": "error", "message": "Raum nicht gefunden"})
+        await socket.close()
+        return
+
+    player = None
+    is_table = False
+    try:
+        while True:
+            message = await socket.receive_json()
+            kind = message.get("type")
+
+            if kind == "table" and room.mode == "local" and not is_table and player is None:
+                is_table = True
+                room.tables.append(socket)
+            elif kind == "join" and player is None and not is_table:
+                token = str(message.get("token") or "")
+                player = room.reconnect(token, socket) if token else None
+                if player is None:
+                    if room.is_full() or room.started:
+                        await socket.send_json({"type": "error", "message": "Raum nicht verfügbar"})
+                        await socket.close()
+                        return
+                    name = str(message.get("name", "")).strip()[:20] or "Spieler"
+                    player = room.add(name, socket)
+                await socket.send_json({"type": "joined", "id": player.id, "token": player.token})
+            elif player is not None and kind == "ready" and not room.started:
+                player.ready = bool(message.get("ready"))
+            elif player is not None and kind == "start" and player.id == room.host_id:
+                room.started = all(p.ready for p in room.players.values()) and bool(room.players)
+
+            if is_table or player is not None:
+                manager.save(room)
+                await room.broadcast(room.snapshot())
+    except WebSocketDisconnect:
+        pass
+    finally:
+        if is_table and socket in room.tables:
+            room.tables.remove(socket)
+        if player is not None:
+            room.disconnect(player.id)
+        await room.broadcast(room.snapshot())
+        manager.cleanup(room)
+
+
+@app.get("/")
+def index() -> FileResponse:
+    """Liefert die Startseite für Spieler (Handy oder PC)."""
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/table")
+def table() -> FileResponse:
+    """Liefert die Tisch-Ansicht für Laptop und TV."""
+    return FileResponse(STATIC_DIR / "table.html")
+
+
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    """Service Worker muss im Root liegen, damit er die ganze App abdeckt."""
+    return FileResponse(STATIC_DIR / "sw.js", media_type="application/javascript")
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
