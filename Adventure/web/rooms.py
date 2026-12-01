@@ -1,6 +1,8 @@
 """Räume für 1 bis 5 Spieler: Modus online/lokal, Wiederverbinden, Speichern, Broadcast."""
 import json
+import re
 import secrets
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -9,6 +11,8 @@ from fastapi import WebSocket
 MAX_PLAYERS = 5
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 SAVE_DIR = Path(__file__).parent.parent / "saves"
+CODE_PATTERN = re.compile(r"^[A-HJ-NP-Z2-9]{5}$")
+ROOM_TTL = 600  # Sekunden, nach denen ein Raum ohne Verbindung verfällt
 
 
 @dataclass
@@ -30,6 +34,7 @@ class Room:
     tables: list[WebSocket] = field(default_factory=list)
     host_id: str | None = None
     started: bool = False
+    created: float = field(default_factory=time.monotonic)
 
     def is_full(self) -> bool:
         """True, wenn die maximale Spielerzahl erreicht ist."""
@@ -47,15 +52,18 @@ class Room:
     def reconnect(self, token: str, socket: WebSocket) -> Player | None:
         """Verbindet einen bekannten Spieler anhand seines Tokens wieder."""
         for player in self.players.values():
-            if secrets.compare_digest(player.token, token):
+            if secrets.compare_digest(player.token.encode(), token.encode()):
                 player.socket = socket
                 return player
         return None
 
-    def disconnect(self, player_id: str) -> None:
-        """Trennt einen Spieler: in der Lobby wird er entfernt, im Spiel bleibt sein Platz."""
+    def disconnect(self, player_id: str, socket: WebSocket) -> None:
+        """Trennt einen Spieler, aber nur wenn dieser Socket noch seine aktuelle Verbindung ist.
+
+        In der Lobby wird er entfernt, im Spiel bleibt sein Platz.
+        """
         player = self.players.get(player_id)
-        if player is None:
+        if player is None or player.socket is not socket:
             return
         player.socket = None
         if not self.started:
@@ -116,7 +124,11 @@ class RoomManager:
         self.rooms: dict[str, Room] = {}
 
     def create(self, mode: str) -> Room:
-        """Legt einen neuen Raum mit eindeutigem Code an."""
+        """Legt einen neuen Raum an und verwirft vorher alte, ungenutzte Räume."""
+        now = time.monotonic()
+        for old in [r for r in self.rooms.values()
+                    if not r.has_connections() and not r.started and now - r.created > ROOM_TTL]:
+            del self.rooms[old.code]
         while True:
             code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(5))
             if code not in self.rooms and not self._path(code).exists():
@@ -128,20 +140,26 @@ class RoomManager:
     def get(self, code: str) -> Room | None:
         """Sucht einen Raum im Speicher, sonst im Spielstand auf der Platte."""
         code = code.upper()
+        if not CODE_PATTERN.match(code):
+            return None
         if code in self.rooms:
             return self.rooms[code]
         path = self._path(code)
-        if path.exists():
+        try:
             room = Room.from_save(json.loads(path.read_text(encoding="utf-8")))
-            self.rooms[code] = room
-            return room
-        return None
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+        self.rooms[code] = room
+        return room
 
     def save(self, room: Room) -> None:
         """Speichert einen gestarteten Raum nach jeder Änderung."""
         if room.started:
             SAVE_DIR.mkdir(exist_ok=True)
-            self._path(room.code).write_text(json.dumps(room.to_save()), encoding="utf-8")
+            path = self._path(room.code)
+            temp = path.with_suffix(".tmp")
+            temp.write_text(json.dumps(room.to_save()), encoding="utf-8")
+            temp.replace(path)  # atomar, keine halbe Datei bei Absturz
 
     def cleanup(self, room: Room) -> None:
         """Gibt einen unbenutzten Raum frei; nicht gestartete Räume verschwinden ganz."""

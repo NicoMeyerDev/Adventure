@@ -50,7 +50,12 @@ async def room_socket(socket: WebSocket, code: str) -> None:
     is_table = False
     try:
         while True:
-            message = await socket.receive_json()
+            try:
+                message = await socket.receive_json()
+            except ValueError:
+                continue  # ungültiges JSON wird ignoriert
+            if not isinstance(message, dict):
+                continue
             kind = message.get("type")
 
             if kind == "table" and room.mode == "local" and not is_table and player is None:
@@ -81,7 +86,7 @@ async def room_socket(socket: WebSocket, code: str) -> None:
         if is_table and socket in room.tables:
             room.tables.remove(socket)
         if player is not None:
-            room.disconnect(player.id)
+            room.disconnect(player.id, socket)
         await room.broadcast(room.snapshot())
         manager.cleanup(room)
 

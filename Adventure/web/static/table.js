@@ -16,6 +16,8 @@ function render(state) {
   show(state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
 }
 
+let stopped = false;
+
 function connect(code) {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const socket = new WebSocket(`${proto}://${location.host}/ws/${code}`);
@@ -23,9 +25,14 @@ function connect(code) {
   socket.onmessage = (event) => {
     const msg = JSON.parse(event.data);
     if (msg.type === "state") render(msg);
-    else if (msg.type === "error") show(msg.message);
+    else if (msg.type === "error") {
+      stopped = true;
+      sessionStorage.removeItem("tableCode");
+      show("Raum nicht mehr verfügbar, bitte Seite neu laden.");
+    }
   };
   socket.onclose = () => {
+    if (stopped) return;
     show("Verbindung unterbrochen, versuche erneut...");
     setTimeout(() => connect(code), 2000);
   };
