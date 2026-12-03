@@ -27,5 +27,8 @@
       "ziel": "kreuzung",
       "folge": "Ihr erreicht die Kreuzung."
     }
-  ]
+  ],
+  "wirkung": {
+    "rast": true
+  }
 }

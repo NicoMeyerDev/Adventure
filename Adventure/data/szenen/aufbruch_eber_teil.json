@@ -19,5 +19,9 @@
       "ziel": "aufbruch_rast",
       "folge": "Der Eber ist vertrieben, aber jemand blutet."
     }
-  ]
+  ],
+  "wirkung": {
+    "leben": -2,
+    "wer": "zufall"
+  }
 }

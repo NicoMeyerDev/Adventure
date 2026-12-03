@@ -10,6 +10,7 @@ from fastapi import WebSocket
 
 from web.proben import oeffentlich
 from web.szenen import load_scene, visible_options
+from web.status import fuer_spieler
 
 MAX_PLAYERS = 5
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -29,6 +30,7 @@ class Player:
     klasse: str | None = None
     socket: WebSocket | None = None
     left: float | None = None  # Zeitpunkt der Trennung (monotonic), None solange verbunden
+    status: dict | None = None  # Leben, Ressource, Inventar (privat, erst ab Spielstart)
 
 
 @dataclass
@@ -136,7 +138,7 @@ class Room:
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
             "scene": self.scene, "step": self.step, "flags": self.flags,
             "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
-                         "klasse": p.klasse}
+                         "klasse": p.klasse, "status": p.status}
                         for p in self.players.values()],
         }
 
@@ -148,8 +150,17 @@ class Room:
                    flags=list(data.get("flags", [])))
         for p in data["players"]:
             room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
-                                           p.get("klasse"))
+                                           p.get("klasse"), status=p.get("status"))
         return room
+
+    async def send_status(self) -> None:
+        """Schickt jedem verbundenen Spieler nur seine eigenen Werte (privat)."""
+        for p in self.players.values():
+            if p.socket and p.status:
+                try:
+                    await p.socket.send_json(fuer_spieler(p))
+                except Exception:
+                    pass  # tote Verbindung, wird beim Disconnect aufgeräumt
 
     async def broadcast(self, message: dict) -> None:
         """Sendet eine Nachricht an alle verbundenen Spieler und Tisch-Ansichten."""
