@@ -64,6 +64,7 @@ async def room_socket(socket: WebSocket, code: str) -> None:
             if not isinstance(message, dict):
                 continue
             kind = message.get("type")
+            room.prune()
 
             if kind == "table" and room.mode == "local" and not is_table and player is None:
                 is_table = True

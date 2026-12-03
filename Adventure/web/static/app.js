@@ -45,6 +45,8 @@ async function joinRoom() {
 
 function connect(code) {
   roomCode = code;
+  localStorage.setItem("room", code);
+  localStorage.setItem("name", $("name").value.trim());
   const proto = location.protocol === "https:" ? "wss" : "ws";
   socket = new WebSocket(`${proto}://${location.host}/ws/${code}`);
   socket.onopen = () => socket.send(JSON.stringify({
@@ -67,7 +69,9 @@ function handle(msg) {
     localStorage.setItem(`token-${roomCode}`, msg.token);
   } else if (msg.type === "error") {
     localStorage.removeItem(`token-${roomCode}`);
+    localStorage.removeItem("room");
     roomCode = null;
+    showMenu();
     show(msg.message);
   } else if (msg.type === "class") {
     myClass = msg.name;
@@ -163,6 +167,43 @@ function render(state) {
   show(state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
 }
 
+/** Zeigt wieder das Startmenü (ohne Raum). */
+function showMenu() {
+  $("start").hidden = true;
+  $("lobby").hidden = true;
+  $("klasse").hidden = true;
+  $("menu").hidden = false;
+}
+
+/** Nach dem Neuladen: zurück in den letzten Raum, falls er noch existiert. */
+async function restore() {
+  const code = localStorage.getItem("room");
+  if (!code) return;
+  $("menu").hidden = true;
+  try {
+    const res = await fetch(`/api/rooms/${code}`);
+    if (!res.ok) throw new Error();
+    $("name").value = localStorage.getItem("name") || "";
+    show("Verbinde...");
+    connect(code);
+  } catch {
+    localStorage.removeItem("room");
+    showMenu();
+  }
+}
+
+$("leave").onclick = () => {
+  const code = roomCode;
+  roomCode = null;
+  localStorage.removeItem("room");
+  if (code) localStorage.removeItem(`token-${code}`);
+  if (socket) socket.close();
+  myClass = null;
+  isReady = false;
+  changingClass = false;
+  showMenu();
+  show("");
+};
 $("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("name").focus(); };
 $("back").onclick = () => { $("start").hidden = true; $("menu").hidden = false; show(""); };
 $("create").onclick = createRoom;
@@ -192,5 +233,7 @@ $("change-class").onclick = () => {
 };
 $("class-cancel").onclick = () => { changingClass = false; render(lastState); };
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
+
+restore();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
