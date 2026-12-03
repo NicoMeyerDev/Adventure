@@ -1,0 +1,37 @@
+{
+  "id": "befragung_laechelnd",
+  "titel": "Der Lächelnde",
+  "bild": "befragung_laechelnd",
+  "setzt": [
+    "befragt_laechelnd"
+  ],
+  "absaetze": [
+    {
+      "text": "Die lächelnde Gestalt hebt langsam den Kopf, als ihr euch nähert. „Ah… endlich. Sie sagten, ihr würdet kommen.“ Seine Stimme ist ruhig. Zu ruhig.",
+      "sprechtext": "Die lächelnde Gestalt hebt langsam den Kopf, als ihr euch nähert. „Ah… endlich. Sie sagten, ihr würdet kommen.“ Seine Stimme ist ruhig. Zu ruhig.",
+      "ton": "befragung_laechelnd_01"
+    },
+    {
+      "text": "Er beugt sich vor und flüstert fast liebevoll: „Wir hörten Schritte, wo keine Füße waren. Die Stimmen klangen wie unsere eigenen, und sie flüsterten durch Wurzeln und Stein.“",
+      "sprechtext": "Er beugt sich vor und flüstert fast liebevoll: „Wir hörten Schritte, wo keine Füße waren. Die Stimmen klangen wie unsere eigenen, und sie flüsterten durch Wurzeln und Stein.“",
+      "ton": "befragung_laechelnd_02"
+    },
+    {
+      "text": "Er lacht leise. „Sie rissen sich die Augen aus, um nicht mehr sehen zu müssen. Kehrt um, solange ihr noch wisst, wer ihr seid.“",
+      "sprechtext": "Er lacht leise. „Sie rissen sich die Augen aus, um nicht mehr sehen zu müssen. Kehrt um, solange ihr noch wisst, wer ihr seid.“",
+      "ton": "befragung_laechelnd_03"
+    },
+    {
+      "text": "Dann schreit er aus voller Kehle: „UND WENN IHR ZURÜCKKEHRT, DANN NICHT ALLE!“ Die Wächter ziehen euch hastig zurück.",
+      "sprechtext": "Dann schreit er aus voller Kehle: „UND WENN IHR ZURÜCKKEHRT, DANN NICHT ALLE!“ Die Wächter ziehen euch hastig zurück.",
+      "ton": "befragung_laechelnd_04"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Männern",
+      "ziel": "befragung"
+    }
+  ]
+}

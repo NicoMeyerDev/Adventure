@@ -1,0 +1,32 @@
+{
+  "id": "befragung_reglos",
+  "titel": "Der Reglose",
+  "bild": "befragung_reglos",
+  "setzt": [
+    "befragt_reglos"
+  ],
+  "absaetze": [
+    {
+      "text": "Ihr tretet an die reglose Gestalt heran. Der Mann reagiert nicht auf Worte, nicht auf Berührung. Sein Blick geht durch euch hindurch, als wärt ihr nicht da.",
+      "sprechtext": "Ihr tretet an die reglose Gestalt heran. Der Mann reagiert nicht auf Worte, nicht auf Berührung. Sein Blick geht durch euch hindurch, als wärt ihr nicht da.",
+      "ton": "befragung_reglos_01"
+    },
+    {
+      "text": "Als ihr seinen Arm bewegt, bemerkt ihr es: Die Nägel sind blutig abgerissen. Er öffnet den Mund, doch es kommt nur ein heiseres, kehliges Geräusch.",
+      "sprechtext": "Als ihr seinen Arm bewegt, bemerkt ihr es: Die Nägel sind blutig abgerissen. Er öffnet den Mund, doch es kommt nur ein heiseres, kehliges Geräusch.",
+      "ton": "befragung_reglos_02"
+    },
+    {
+      "text": "Zitternd zeichnet er mit dem Finger ein Zeichen in die Luft: ein Kreis, durchbrochen von einem Strich. Immer wieder. Der Hauptmann flüstert: „So sahen sie alle aus, kurz bevor sie verstummten.“",
+      "sprechtext": "Zitternd zeichnet er mit dem Finger ein Zeichen in die Luft: ein Kreis, durchbrochen von einem Strich. Immer wieder. Der Hauptmann flüstert: „So sahen sie alle aus, kurz bevor sie verstummten.“",
+      "ton": "befragung_reglos_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Männern",
+      "ziel": "befragung"
+    }
+  ]
+}

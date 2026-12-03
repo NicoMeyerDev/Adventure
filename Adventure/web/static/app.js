@@ -14,6 +14,7 @@ let scene = null;       // geladene Szene (Absätze, Bild-ID, Ton-IDs)
 let shownKey = null;    // "szene:schritt", damit ein Absatz nur einmal startet
 let soundOn = localStorage.getItem("sound") !== "aus";
 let stepTimer = null;
+let myVote = null;     // meine gewählte Option in der aktuellen Abstimmung
 
 function show(text) {
   $("message").textContent = text;
@@ -156,6 +157,7 @@ async function loadScene(id) {
   if (scene && scene.id === id) return scene;
   try {
     const res = await fetch(`/api/scenes/${id}`);
+    if (res.status === 404) return { id, fehlt: true };
     if (!res.ok) throw new Error();
     scene = await res.json();
     return scene;
@@ -201,39 +203,84 @@ function narrate(para, done) {
   audio.play().catch((err) => { if (err.name === "NotAllowedError") finish(); else fallback(); });
 }
 
+/** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
+function renderOptions(state, data, key) {
+  const box = $("scene-options");
+  const options = (data.optionen || []).filter((o) => !state.flags.includes(o.verborgen_wenn));
+  if (!options.length) { box.hidden = true; return; }
+  if (myVote && myVote.key !== key) myVote = null;
+  const voted = state.voted.includes(myId);
+  const waiting = state.players.filter((p) => p.online && !state.voted.includes(p.id)).length;
+  const buttons = options.map((o) => {
+    const btn = document.createElement("button");
+    btn.className = myVote && myVote.id === o.id ? "primary gewaehlt" : "";
+    btn.textContent = o.text;
+    if (o.folge) {
+      const small = document.createElement("small");
+      small.textContent = o.folge;
+      btn.appendChild(small);
+    }
+    btn.onclick = () => {
+      myVote = { key, id: o.id };
+      socket.send(JSON.stringify({ type: "vote", option: o.id }));
+      renderOptions(lastState, data, key);
+    };
+    return btn;
+  });
+  const info = document.createElement("p");
+  info.className = "wartet";
+  info.textContent = voted ? `Warte auf ${waiting} weitere Stimme(n)...` : "Sprecht euch ab und wählt.";
+  box.replaceChildren(...buttons, info);
+  box.hidden = false;
+}
+
 /** Zeigt die Szene; nur der Host blättert, der Erzähler schaltet automatisch weiter. */
 async function renderScene(state) {
   const data = await loadScene(state.scene);
   if (!data) return;
   const el = $("scene");
+  el.hidden = false;
+  if (data.fehlt) {
+    // Szene noch nicht geschrieben: Ende der Geschichte (vorerst)
+    stopNarration();
+    $("scene-title").textContent = "";
+    $("scene-text").textContent = "Fortsetzung folgt...";
+    $("scene-options").hidden = true;
+    $("scene-next").hidden = true;
+    return;
+  }
   const total = data.absaetze.length;
   const isHost = state.host === myId;
-  el.hidden = false;
-  el.style.backgroundImage = `url("/static/img/szenen/${data.bild}.jpg")`;
+  const hasOptions = (data.optionen || []).length > 0;
+  // fehlt das Szenenbild noch, zeigt der Browser das Bild der Einleitung
+  el.style.backgroundImage = `url("/static/img/szenen/${data.bild}.jpg"), url("/static/img/szenen/einleitung.jpg")`;
   $("scene-title").textContent = data.titel;
-  $("scene-next").hidden = !isHost;
   $("sound").textContent = soundOn ? "Ton an" : "Ton aus";
   const key = `${state.scene}:${state.step}`;
+  const voting = state.step >= total && hasOptions;
+  if (voting) renderOptions(state, data, key); else $("scene-options").hidden = true;
   if (key === shownKey) return;
   shownKey = key;
   stopNarration();
   const text = $("scene-text");
   const atEnd = state.step >= total;
   const para = data.absaetze[Math.min(state.step, total - 1)];
+  const shown = voting ? (data.gruppenhinweis || para.text) : atEnd ? "Fortsetzung folgt..." : para.text;
   text.classList.add("aus");
   setTimeout(() => {
-    text.textContent = atEnd ? "Fortsetzung folgt..." : para.text;
+    text.textContent = shown;
     text.classList.remove("aus");
   }, 250);
   const last = state.step === total - 1;
-  $("scene-next").textContent = last ? data.weiter_text : "Weiter";
-  $("scene-next").hidden = !isHost || atEnd;
+  const advance = !atEnd && (!last || hasOptions);
+  $("scene-next").textContent = "Weiter";
+  $("scene-next").hidden = !isHost || !advance;
   if (atEnd) return;
   const next = () => {
-    if (isHost && !last) socket.send(JSON.stringify({ type: "advance", step: state.step }));
+    if (isHost && advance) socket.send(JSON.stringify({ type: "advance", step: state.step }));
   };
   if (soundOn) narrate(para, next);
-  else if (isHost && !last) stepTimer = setTimeout(next, Math.max(6000, para.text.length * 70));
+  else if (isHost && advance) stepTimer = setTimeout(next, Math.max(6000, para.text.length * 70));
 }
 
 function render(state) {

@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from web.klassen import class_list, is_valid_class
 from web.rooms import RoomManager
-from web.szenen import load_scene, paragraph_count
+from web.szenen import load_scene, paragraph_count, visible_options
 
 START_SZENE = "einleitung"
 
@@ -53,6 +53,37 @@ def room_info(code: str) -> dict:
         raise HTTPException(status_code=404, detail="Raum nicht gefunden")
     return {"code": room.code, "mode": room.mode, "players": len(room.players),
             "full": room.is_full()}
+
+
+def enter_scene(room, scene_id: str) -> None:
+    """Wechselt in eine Szene: Absatz 0, Stimmen leeren, Merkpunkte der Szene setzen."""
+    room.scene, room.step, room.votes = scene_id, 0, {}
+    data = load_scene(scene_id)
+    for flag in (data or {}).get("setzt", []):
+        if flag not in room.flags:
+            room.flags.append(flag)
+
+
+def resolve_votes(room) -> None:
+    """Wertet die Abstimmung aus, sobald alle verbundenen Spieler gewählt haben.
+
+    Mehrheit gewinnt; bei Gleichstand entscheidet die Wahl des Hosts.
+    """
+    data = load_scene(room.scene) if room.scene else None
+    if not data or room.step < len(data["absaetze"]):
+        return
+    online = [p.id for p in room.players.values() if p.socket is not None]
+    if not online or any(pid not in room.votes for pid in online):
+        return
+    counts: dict[str, int] = {}
+    for pid in online:
+        counts[room.votes[pid]] = counts.get(room.votes[pid], 0) + 1
+    top = max(counts.values())
+    tied = [opt for opt, n in counts.items() if n == top]
+    host_vote = room.votes.get(room.host_id)
+    winner = host_vote if host_vote in tied else tied[0]
+    target = next(o["ziel"] for o in data["optionen"] if o["id"] == winner)
+    enter_scene(room, target)
 
 
 @app.websocket("/ws/{code}")
@@ -109,11 +140,19 @@ async def room_socket(socket: WebSocket, code: str) -> None:
             elif player is not None and kind == "start" and player.id == room.host_id:
                 room.started = all(p.ready for p in room.players.values()) and bool(room.players)
                 if room.started and room.scene is None and load_scene(START_SZENE):
-                    room.scene, room.step = START_SZENE, 0
+                    enter_scene(room, START_SZENE)
             elif (player is not None and kind == "advance" and player.id == room.host_id
                   and room.scene and message.get("step") == room.step):
                 # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.
                 room.step = min(room.step + 1, paragraph_count(room.scene))
+            elif (player is not None and kind == "vote" and room.scene
+                  and player.id in room.players):
+                data = load_scene(room.scene)
+                allowed = {o["id"] for o in visible_options(data, room.flags)} if data else set()
+                if (data and room.step >= len(data["absaetze"]) and isinstance(message.get("option"), str)
+                        and message["option"] in allowed):
+                    room.votes[player.id] = message["option"]
+                    resolve_votes(room)
 
             if is_table or player is not None:
                 manager.save(room)
@@ -125,6 +164,7 @@ async def room_socket(socket: WebSocket, code: str) -> None:
             room.tables.remove(socket)
         if player is not None:
             room.disconnect(player.id, socket)
+            resolve_votes(room)
         await room.broadcast(room.snapshot())
         manager.cleanup(room)
 

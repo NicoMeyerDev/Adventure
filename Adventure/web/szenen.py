@@ -17,6 +17,11 @@ def load_scene(scene_id: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def visible_options(scene: dict, flags: list[str]) -> list[dict]:
+    """Optionen der Szene, die wegen gesetzter Merkpunkte nicht verborgen sind."""
+    return [o for o in scene.get("optionen", []) if o.get("verborgen_wenn") not in flags]
+
+
 def paragraph_count(scene_id: str) -> int:
     """Anzahl der Absätze einer Szene (0, wenn sie fehlt)."""
     scene = load_scene(scene_id)

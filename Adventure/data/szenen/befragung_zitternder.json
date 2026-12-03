@@ -1,0 +1,32 @@
+{
+  "id": "befragung_zitternder",
+  "titel": "Der Zitternde",
+  "bild": "befragung_zitternder",
+  "setzt": [
+    "befragt_zitternder"
+  ],
+  "absaetze": [
+    {
+      "text": "Ihr kniet euch vor die kauernde Gestalt. Als ihr sie ansprecht, zuckt der Mann zusammen, die Augen weit aufgerissen. „Nicht… nicht dort“, flüstert er.",
+      "sprechtext": "Ihr kniet euch vor die kauernde Gestalt. Als ihr sie ansprecht, zuckt der Mann zusammen, die Augen weit aufgerissen. „Nicht… nicht dort“, flüstert er.",
+      "ton": "befragung_zitternder_01"
+    },
+    {
+      "text": "Dann schreit er: „Es hat uns gezählt! Jeden Schritt! Jeden Atemzug!“ Er lacht hysterisch, doch das Lachen bricht abrupt ab.",
+      "sprechtext": "Dann schreit er: „Es hat uns gezählt! Jeden Schritt! Jeden Atemzug!“ Er lacht hysterisch, doch das Lachen bricht abrupt ab.",
+      "ton": "befragung_zitternder_02"
+    },
+    {
+      "text": "„Der Wald hört zu. Die Schatten tragen Gesichter. Und nachts sprechen sie mit deiner Stimme.“ Der Mann beginnt zu weinen, weitere Fragen bringen nur Stammeln hervor.",
+      "sprechtext": "„Der Wald hört zu. Die Schatten tragen Gesichter. Und nachts sprechen sie mit deiner Stimme.“ Der Mann beginnt zu weinen, weitere Fragen bringen nur Stammeln hervor.",
+      "ton": "befragung_zitternder_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Männern",
+      "ziel": "befragung"
+    }
+  ]
+}

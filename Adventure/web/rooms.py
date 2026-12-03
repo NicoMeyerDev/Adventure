@@ -38,7 +38,9 @@ class Room:
     host_id: str | None = None
     started: bool = False
     scene: str | None = None  # aktuelle Szene (None = Lobby)
-    step: int = 0  # aktueller Absatz der Szene
+    step: int = 0  # aktueller Absatz der Szene (== Anzahl Absätze: Abstimmung läuft)
+    flags: list[str] = field(default_factory=list)  # Merkpunkte aus besuchten Szenen
+    votes: dict[str, str] = field(default_factory=dict)  # Spieler-ID -> gewählte Option
     created: float = field(default_factory=time.monotonic)
 
     def is_full(self) -> bool:
@@ -103,6 +105,8 @@ class Room:
             "started": self.started,
             "scene": self.scene,
             "step": self.step,
+            "flags": self.flags,
+            "voted": [pid for pid in self.votes if pid in self.players],
             "host": self.host_id,
             "max": MAX_PLAYERS,
             "players": [
@@ -115,7 +119,7 @@ class Room:
         """Gibt den Zustand zum Speichern auf der Platte zurück (mit Tokens)."""
         return {
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
-            "scene": self.scene, "step": self.step,
+            "scene": self.scene, "step": self.step, "flags": self.flags,
             "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
                          "klasse": p.klasse}
                         for p in self.players.values()],
@@ -125,7 +129,8 @@ class Room:
     def from_save(cls, data: dict) -> "Room":
         """Baut einen Raum aus gespeicherten Daten wieder auf (alle Spieler offline)."""
         room = cls(code=data["code"], mode=data["mode"], started=data["started"],
-                   host_id=data["host"], scene=data.get("scene"), step=data.get("step", 0))
+                   host_id=data["host"], scene=data.get("scene"), step=data.get("step", 0),
+                   flags=list(data.get("flags", [])))
         for p in data["players"]:
             room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
                                            p.get("klasse"))
