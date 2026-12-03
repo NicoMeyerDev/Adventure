@@ -13,6 +13,7 @@ CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 SAVE_DIR = Path(__file__).parent.parent / "saves"
 CODE_PATTERN = re.compile(r"^[A-HJ-NP-Z2-9]{5}$")
 ROOM_TTL = 600  # Sekunden, nach denen ein Raum ohne Verbindung verfällt
+GRACE = 30  # Sekunden, die ein getrennter Spieler in der Lobby seinen Platz behält (Seite neu laden)
 
 
 @dataclass
@@ -22,7 +23,9 @@ class Player:
     name: str
     token: str
     ready: bool = False
+    klasse: str | None = None
     socket: WebSocket | None = None
+    left: float | None = None  # Zeitpunkt der Trennung (monotonic), None solange verbunden
 
 
 @dataclass
@@ -49,24 +52,38 @@ class Room:
             self.host_id = player.id
         return player
 
+    def class_taken(self, name: str, except_id: str) -> bool:
+        """True, wenn ein anderer Spieler die Klasse schon gewählt hat."""
+        return any(p.klasse == name for p in self.players.values() if p.id != except_id)
+
     def reconnect(self, token: str, socket: WebSocket) -> Player | None:
         """Verbindet einen bekannten Spieler anhand seines Tokens wieder."""
         for player in self.players.values():
             if secrets.compare_digest(player.token.encode(), token.encode()):
                 player.socket = socket
+                player.left = None
                 return player
         return None
 
     def disconnect(self, player_id: str, socket: WebSocket) -> None:
         """Trennt einen Spieler, aber nur wenn dieser Socket noch seine aktuelle Verbindung ist.
 
-        In der Lobby wird er entfernt, im Spiel bleibt sein Platz.
+        In der Lobby behält er seinen Platz noch GRACE Sekunden (danach entfernt ihn prune),
+        im Spiel bleibt der Platz dauerhaft.
         """
         player = self.players.get(player_id)
         if player is None or player.socket is not socket:
             return
         player.socket = None
-        if not self.started:
+        player.left = time.monotonic()
+
+    def prune(self) -> None:
+        """Entfernt in der Lobby Spieler, die länger als GRACE Sekunden getrennt sind."""
+        if self.started:
+            return
+        now = time.monotonic()
+        for player_id in [p.id for p in self.players.values()
+                          if p.socket is None and p.left is not None and now - p.left > GRACE]:
             del self.players[player_id]
             if self.host_id == player_id:
                 self.host_id = next(iter(self.players), None)
@@ -94,7 +111,8 @@ class Room:
         """Gibt den Zustand zum Speichern auf der Platte zurück (mit Tokens)."""
         return {
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
-            "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready}
+            "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
+                         "klasse": p.klasse}
                         for p in self.players.values()],
         }
 
@@ -104,7 +122,8 @@ class Room:
         room = cls(code=data["code"], mode=data["mode"], started=data["started"],
                    host_id=data["host"])
         for p in data["players"]:
-            room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"])
+            room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
+                                           p.get("klasse"))
         return room
 
     async def broadcast(self, message: dict) -> None:
@@ -143,6 +162,7 @@ class RoomManager:
         if not CODE_PATTERN.match(code):
             return None
         if code in self.rooms:
+            self.rooms[code].prune()
             return self.rooms[code]
         path = self._path(code)
         try:
@@ -162,12 +182,15 @@ class RoomManager:
             temp.replace(path)  # atomar, keine halbe Datei bei Absturz
 
     def cleanup(self, room: Room) -> None:
-        """Gibt einen unbenutzten Raum frei; nicht gestartete Räume verschwinden ganz."""
+        """Gibt einen gestarteten Raum ohne Verbindung aus dem Speicher frei.
+
+        Nicht gestartete Räume bleiben, damit man nach einem Neuladen zurückkehren kann;
+        create() räumt sie nach ROOM_TTL auf.
+        """
         if room.has_connections():
             return
-        self.rooms.pop(room.code, None)
-        if not room.started:
-            self._path(room.code).unlink(missing_ok=True)
+        if room.started:
+            self.rooms.pop(room.code, None)
 
     @staticmethod
     def _path(code: str) -> Path:
