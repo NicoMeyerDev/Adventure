@@ -14,6 +14,8 @@ let scene = null;       // geladene Szene (Absätze, Bild-ID, Ton-IDs)
 let shownKey = null;    // "szene:schritt", damit ein Absatz nur einmal startet
 let soundOn = localStorage.getItem("sound") !== "aus";
 let stepTimer = null;
+let shownProbe = 0;      // ID der zuletzt angezeigten Würfelprobe
+let diceTimer = null;
 let myVote = null;     // meine gewählte Option in der aktuellen Abstimmung
 
 function show(text) {
@@ -203,6 +205,55 @@ function narrate(para, done) {
   audio.play().catch((err) => { if (err.name === "NotAllowedError") finish(); else fallback(); });
 }
 
+const PROBEN_NAMEN = {
+  wahrnehmung: "Wahrnehmung", geschick: "Geschick", wissen: "Wissen", willenskraft: "Willenskraft",
+  taktik: "Taktik", sphaeren: "Sphären", standhalten: "Standhalten",
+};
+const URTEILE = { success: "Erfolg", partial: "Teilerfolg", fail: "Fehlschlag" };
+
+/** Zeigt die Würfelprobe: W20 rollt etwa 1,2 Sekunden, dann Ergebnis; der Host bestätigt danach. */
+function showDice(probe, isHost) {
+  shownProbe = probe.id;
+  stopNarration();
+  clearInterval(diceTimer);
+  clearTimeout(stepTimer);
+  const box = $("dice");
+  const d20 = $("dice-d20");
+  box.hidden = false;
+  $("dice-weiter").hidden = true;
+  $("dice-rechnung").textContent = "";
+  $("dice-urteil").textContent = "";
+  $("dice-urteil").className = "";
+  d20.className = "d20";
+  $("dice-kopf").textContent =
+    `${probe.wer} (${probe.klasse}) würfelt auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}`;
+  void d20.offsetWidth;
+  d20.classList.add("rollt");
+  let n = 0;
+  diceTimer = setInterval(() => {
+    n += 1;
+    $("dice-zahl").textContent = 1 + Math.floor(Math.random() * 20);
+    if (n >= 12) {
+      clearInterval(diceTimer);
+      $("dice-zahl").textContent = probe.wurf;
+      if (probe.kritisch === "erfolg") d20.classList.add("erfolg-krit");
+      if (probe.kritisch === "patzer") d20.classList.add("patzer");
+      const bonus = probe.bonus ? ` ${probe.bonus > 0 ? "+" : "−"} ${Math.abs(probe.bonus)}` : "";
+      $("dice-rechnung").textContent = `${probe.wurf}${bonus} = ${probe.summe}`;
+      $("dice-urteil").textContent = URTEILE[probe.ergebnis];
+      $("dice-urteil").className = probe.ergebnis;
+      $("dice-weiter").hidden = !isHost;
+      if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 3500);
+    }
+  }, 100);
+}
+
+/** Der Host bestätigt die Probe, danach wechselt die Szene für alle. */
+function confirmProbe(id) {
+  clearTimeout(stepTimer);
+  socket.send(JSON.stringify({ type: "probe_weiter", id }));
+}
+
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
@@ -294,6 +345,8 @@ async function renderScene(state) {
 }
 
 function render(state) {
+  if (state.probe && state.probe.id !== shownProbe) showDice(state.probe, state.host === myId);
+  if (!state.probe) { $("dice").hidden = true; clearInterval(diceTimer); }
   if (state.scene) {
     $("menu").hidden = $("start").hidden = $("klasse").hidden = $("lobby").hidden = true;
     $("back-top").hidden = false;
@@ -406,6 +459,7 @@ $("sound").onclick = () => {
   shownKey = null;
   if (lastState) renderScene(lastState);
 };
+$("dice-weiter").onclick = () => confirmProbe(shownProbe);
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
 restore();

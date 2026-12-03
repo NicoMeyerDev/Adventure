@@ -1,0 +1,12 @@
+{
+  "id": "probe_test_ende",
+  "titel": "Test: Würfelprobe",
+  "bild": "einleitung",
+  "absaetze": [
+    {
+      "text": "Die Probe ist vorbei. Das war die Testszene.",
+      "sprechtext": "Die Probe ist vorbei. Das war die Testszene.",
+      "ton": "probe_test_02"
+    }
+  ]
+}

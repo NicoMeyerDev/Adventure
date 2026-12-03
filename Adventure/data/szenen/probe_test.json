@@ -1,0 +1,26 @@
+{
+  "id": "probe_test",
+  "titel": "Test: Würfelprobe",
+  "bild": "einleitung",
+  "absaetze": [
+    {
+      "text": "Dies ist eine Testszene für die Würfelprobe. Zwischen den Bäumen raschelt etwas.",
+      "sprechtext": "Dies ist eine Testszene für die Würfelprobe. Zwischen den Bäumen raschelt etwas.",
+      "ton": "probe_test_01"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wollt ihr genauer hinsehen?",
+  "optionen": [
+    {
+      "id": "hinsehen",
+      "text": "Genau hinsehen",
+      "folge": "Eine Wahrnehmungsprobe, die Schwierigkeit ist normal.",
+      "ziel": "probe_test_ende",
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "normal",
+        "ziele": {"success": "probe_test_ende", "partial": "probe_test_ende", "fail": "probe_test_ende"}
+      }
+    }
+  ]
+}
