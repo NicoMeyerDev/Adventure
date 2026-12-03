@@ -12,6 +12,7 @@ from web.rooms import RoomManager
 import os
 
 from web.proben import probe_vorbereiten, probe_wuerfeln
+from web.status import neuer_status, wirkung_anwenden
 from web.szenen import load_scene, paragraph_count
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
@@ -59,10 +60,12 @@ def room_info(code: str) -> dict:
             "full": room.is_full()}
 
 
-def enter_scene(room, scene_id: str) -> None:
-    """Wechselt in eine Szene: Absatz 0, Stimmen leeren, Merkpunkte der Szene setzen."""
+def enter_scene(room, scene_id: str, wuerfler_id: str | None = None) -> None:
+    """Wechselt in eine Szene: Absatz 0, Stimmen leeren, Merkpunkte und Wirkung der Szene setzen."""
     room.scene, room.step, room.votes = scene_id, 0, {}
     data = load_scene(scene_id)
+    if (data or {}).get("wirkung"):
+        wirkung_anwenden(room, data["wirkung"], wuerfler_id)
     for flag in (data or {}).get("setzt", []):
         if flag not in room.flags:
             room.flags.append(flag)
@@ -160,6 +163,9 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                 player.ready = bool(message.get("ready")) and player.klasse is not None
             elif player is not None and kind == "start" and player.id == room.host_id:
                 room.started = all(p.ready for p in room.players.values()) and bool(room.players)
+                if room.started:
+                    for p in room.players.values():
+                        p.status = p.status or neuer_status(p.klasse)
                 if room.started and room.scene is None and load_scene(START_SZENE):
                     enter_scene(room, START_SZENE)
             elif (player is not None and kind == "advance" and player.id == room.host_id
@@ -177,8 +183,9 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                 # Der Host bestätigt: nach der Würfelanimation geht es in die Folge-Szene
                 ziel = room.probe["ziel"]
                 schritt = room.probe.get("_ziel_schritt")
+                wuerfler = room.probe["wer_id"]
                 room.probe = None
-                enter_scene(room, ziel)
+                enter_scene(room, ziel, wuerfler)
                 if schritt == "optionen":
                     room.step = paragraph_count(room.scene)
             elif (player is not None and kind == "vote" and room.scene and room.probe is None
@@ -193,6 +200,7 @@ async def room_socket(socket: WebSocket, code: str) -> None:
             if is_table or player is not None:
                 manager.save(room)
                 await room.broadcast(room.snapshot())
+                await room.send_status()
     except WebSocketDisconnect:
         pass
     finally:

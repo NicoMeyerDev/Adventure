@@ -19,5 +19,9 @@
       "ziel": "aufbruch_eber",
       "folge": "Ihr irrt ein Stück durch den Wald, und der Wald hat euch gehört."
     }
-  ]
+  ],
+  "wirkung": {
+    "leben": -2,
+    "wer": "wuerfler"
+  }
 }

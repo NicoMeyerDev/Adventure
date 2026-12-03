@@ -1,0 +1,8 @@
+{
+  "_hinweis": "Startwerte nach docs/regeln_kurz.md (freigegeben). Leben je Klasse, Ressource max. 5, 4 Inventarplätze.",
+  "leben": {"Bollwerk": 16, "Krieger": 14, "Hexenjäger": 12, "Priester": 11, "Waldläufer": 11,
+            "Unterstützer": 11, "Dieb": 10, "Beschwörer": 10, "Zauberer": 9},
+  "ressource_max": 5,
+  "plaetze": 4,
+  "rast_bonus": {"Priester": 2, "Zauberer": 2}
+}

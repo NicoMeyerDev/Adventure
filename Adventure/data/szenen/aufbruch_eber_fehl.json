@@ -19,5 +19,8 @@
       "ziel": "aufbruch_rast",
       "folge": "Ihr seid zerschlagen, und der Eber ist noch da draußen."
     }
-  ]
+  ],
+  "wirkung": {
+    "leben": -2
+  }
 }

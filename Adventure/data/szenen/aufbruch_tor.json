@@ -40,5 +40,8 @@
       "ziel": "aufbruch_haendler",
       "folge": "Ihr lasst die Mauern hinter euch."
     }
-  ]
+  ],
+  "wirkung": {
+    "item": "heiltrank"
+  }
 }

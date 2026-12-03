@@ -70,6 +70,28 @@ function connect(code) {
   };
 }
 
+let lastStatus = null;
+
+/** Zeigt die eigene Leiste (Leben, Ressource); Änderungen blinken kurz als +n / −n. */
+function renderStatus(s) {
+  const bar = (fill, text, delta, value, max, label, before) => {
+    $(fill).style.width = `${Math.round((value / max) * 100)}%`;
+    $(text).textContent = `${label} ${value}/${max}`;
+    if (before !== undefined && before !== value) {
+      const d = $(delta);
+      d.textContent = (value > before ? "+" : "−") + Math.abs(value - before);
+      d.className = value > before ? "plus" : "minus";
+      d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
+    }
+  };
+  bar("st-leben-fill", "st-leben", "st-leben-delta", s.leben, s.leben_max, "Leben",
+      lastStatus ? lastStatus.leben : undefined);
+  bar("st-res-fill", "st-res", "st-res-delta", s.ressource, s.ressource_max, s.ressource_name,
+      lastStatus ? lastStatus.ressource : undefined);
+  lastStatus = s;
+  $("status").hidden = false;
+}
+
 function handle(msg) {
   if (msg.type === "joined") {
     myId = msg.id;
@@ -87,6 +109,8 @@ function handle(msg) {
     if (lastState) render(lastState);
   } else if (msg.type === "notice") {
     show(msg.message);
+  } else if (msg.type === "status") {
+    renderStatus(msg);
   } else if (msg.type === "state") {
     lastState = msg;
     render(msg);
