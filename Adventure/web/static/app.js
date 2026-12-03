@@ -156,6 +156,7 @@ function render(state) {
   $("lobby").hidden = picking;
   $("class-cancel").hidden = !myClass;
   if (picking) {
+    show("");
     loadClasses();
     return;
   }
@@ -192,7 +193,7 @@ async function restore() {
   }
 }
 
-$("leave").onclick = () => {
+document.querySelectorAll(".leave").forEach((btn) => btn.onclick = () => {
   const code = roomCode;
   roomCode = null;
   localStorage.removeItem("room");
@@ -203,7 +204,7 @@ $("leave").onclick = () => {
   changingClass = false;
   showMenu();
   show("");
-};
+});
 $("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("name").focus(); };
 $("back").onclick = () => { $("start").hidden = true; $("menu").hidden = false; show(""); };
 $("create").onclick = createRoom;
