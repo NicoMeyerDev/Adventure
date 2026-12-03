@@ -1,37 +1,43 @@
 {
   "id": "befragung",
   "titel": "Die Rückkehrer",
-  "bild": "befragung",
+  "bild": "befragung_raum",
   "absaetze": [
     {
       "text": "Kaum ist der Auftrag ausgesprochen, winkt euch der Hauptmann näher. „Ihr habt ein Recht zu wissen, worauf ihr euch einlasst“, sagt er leise und führt euch fort von den Wachen.",
       "sprechtext": "Kaum ist der Auftrag ausgesprochen, winkt euch der Hauptmann näher. „Ihr habt ein Recht zu wissen, worauf ihr euch einlasst“, sagt er leise und führt euch fort von den Wachen.",
-      "ton": "befragung_01"
+      "ton": "befragung_01",
+      "bild": "befragung_abstieg"
     },
     {
       "text": "Ihr steigt hinab in die unteren Gänge der Festung. Mit jedem Schritt wird die Luft kühler, der Stein ist feucht, irgendwo tropft Wasser. „Die wenigen, die zurückkehrten, konnten nichts Brauchbares berichten“, sagt der Hauptmann.",
       "sprechtext": "Ihr steigt hinab in die unteren Gänge der Festung. Mit jedem Schritt wird die Luft kühler, der Stein ist feucht, irgendwo tropft Wasser. „Die wenigen, die zurückkehrten, konnten nichts Brauchbares berichten“, sagt der Hauptmann.",
-      "ton": "befragung_02"
+      "ton": "befragung_02",
+      "bild": "befragung_abstieg"
     },
     {
       "text": "Vor einer schweren Tür bleibt er stehen. „Wenn ihr verstehen wollt, warum niemand sonst diesen Auftrag wollte, dann tretet ein.“ Die Tür öffnet sich knarrend. Drei Gestalten sind darin, oder das, was von ihnen übrig ist.",
       "sprechtext": "Vor einer schweren Tür bleibt er stehen. „Wenn ihr verstehen wollt, warum niemand sonst diesen Auftrag wollte, dann tretet ein.“ Die Tür öffnet sich knarrend. Drei Gestalten sind darin, oder das, was von ihnen übrig ist.",
-      "ton": "befragung_03"
+      "ton": "befragung_03",
+      "bild": "befragung_tor"
     },
     {
       "text": "Links sitzt ein Mann reglos auf einer Bank. Sein Blick ist leer, die Augen sind offen, aber ohne Fokus.",
       "sprechtext": "Links sitzt ein Mann reglos auf einer Bank. Sein Blick ist leer, die Augen sind offen, aber ohne Fokus.",
-      "ton": "befragung_04"
+      "ton": "befragung_04",
+      "bild": "befragung_raum"
     },
     {
       "text": "Vorne auf dem Boden kauert jemand. Der Körper zittert unaufhörlich, die Hände krallen sich in die Kleidung, und leise, unverständliche Laute dringen aus seinem Mund.",
       "sprechtext": "Vorne auf dem Boden kauert jemand. Der Körper zittert unaufhörlich, die Hände krallen sich in die Kleidung, und leise, unverständliche Laute dringen aus seinem Mund.",
-      "ton": "befragung_05"
+      "ton": "befragung_05",
+      "bild": "befragung_raum"
     },
     {
       "text": "Rechts, halb im Schatten der Fackel, sitzt die dritte Gestalt. Sie lächelt. Nicht erleichtert, nicht freundlich. Als hätte sie etwas gesehen, das ihr niemals hättet sehen sollen.",
-      "sprechtext": "Rechts, halb im Schatten der Fackel, sitzt die dritte Gestalt. Sie lächelt. Nicht erleichtert, nicht freundlich. Als hätte sie etwas gesehen, das ihr niemals hättet sehen sollen.",
-      "ton": "befragung_06"
+      "sprechtext": "Rechts, halb im Schatten der Fackel, sitzt die dritte Gestalt. Sie lächelt. Nicht erleichtert, nicht freundlich. Als hätte er etwas gesehen, das er niemals hättet sehen sollen.",
+      "ton": "befragung_06",
+      "bild": "befragung_raum"
     }
   ],
   "gruppenhinweis": "Sprecht euch ab: Wen wollt ihr hören, und wie viel Zeit seid ihr bereit, hier unten zu lassen?",

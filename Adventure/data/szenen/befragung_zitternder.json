@@ -1,7 +1,7 @@
 {
   "id": "befragung_zitternder",
   "titel": "Der Zitternde",
-  "bild": "befragung_zitternder",
+  "bild": "befragung_raum",
   "setzt": [
     "befragt_zitternder"
   ],

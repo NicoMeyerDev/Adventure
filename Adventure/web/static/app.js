@@ -252,8 +252,6 @@ async function renderScene(state) {
   const total = data.absaetze.length;
   const isHost = state.host === myId;
   const hasOptions = (data.optionen || []).length > 0;
-  // fehlt das Szenenbild noch, zeigt der Browser das Bild der Einleitung
-  el.style.backgroundImage = `url("/static/img/szenen/${data.bild}.jpg"), url("/static/img/szenen/einleitung.jpg")`;
   $("scene-title").textContent = data.titel;
   $("sound").textContent = soundOn ? "Ton an" : "Ton aus";
   const key = `${state.scene}:${state.step}`;
@@ -265,6 +263,9 @@ async function renderScene(state) {
   const text = $("scene-text");
   const atEnd = state.step >= total;
   const para = data.absaetze[Math.min(state.step, total - 1)];
+  // Bild pro Absatz möglich ("bild" im Absatz); fehlt es, gilt das Szenenbild, sonst das Tor-Bild
+  const bild = para.bild || data.bild;
+  el.style.backgroundImage = `url("/static/img/szenen/${bild}.jpg"), url("/static/img/szenen/einleitung.jpg")`;
   const shown = voting ? (data.gruppenhinweis || para.text) : atEnd ? "Fortsetzung folgt..." : para.text;
   text.classList.add("aus");
   setTimeout(() => {
