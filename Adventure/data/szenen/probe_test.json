@@ -19,7 +19,28 @@
       "probe": {
         "art": "wahrnehmung",
         "schwierigkeit": "normal",
-        "ziele": {"success": "probe_test_ende", "partial": "probe_test_ende", "fail": "probe_test_ende"}
+        "ziele": {
+          "success": "probe_test_ende",
+          "partial": "probe_test_ende",
+          "fail": "probe_test_ende"
+        }
+      }
+    },
+    {
+      "id": "einzel",
+      "text": "Einer geht vor und prüft den Boden",
+      "folge": "Einzelprobe, wichtig: der Würfel rollt länger.",
+      "ziel": "probe_test_ende",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "schwer",
+        "modus": "einzel",
+        "wichtig": true,
+        "ziele": {
+          "success": "probe_test_ende",
+          "partial": "probe_test_ende",
+          "fail": "probe_test_ende"
+        }
       }
     }
   ]

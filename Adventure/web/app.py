@@ -11,7 +11,7 @@ from web.klassen import class_list, is_valid_class
 from web.rooms import RoomManager
 import os
 
-from web.proben import probe_wuerfeln
+from web.proben import probe_vorbereiten, probe_wuerfeln
 from web.szenen import load_scene, paragraph_count, visible_options
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
@@ -90,9 +90,9 @@ def resolve_votes(room) -> None:
     if option.get("probe"):
         # Probe: erst würfeln und zeigen, die Szene wechselt nach der Bestätigung des Hosts
         room.probe_zaehler += 1
-        probe = probe_wuerfeln(room, option["probe"], room.probe_zaehler)
+        probe = probe_vorbereiten(room, option["probe"], room.probe_zaehler)
         if probe is not None:
-            probe["ziel_schritt"] = option.get("ziel_schritt")
+            probe["_ziel_schritt"] = option.get("ziel_schritt")
             room.probe = probe
             return
         enter_scene(room, option["probe"]["ziele"]["success"])
@@ -162,11 +162,17 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                   and room.scene and message.get("step") == room.step):
                 # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.
                 room.step = min(room.step + 1, paragraph_count(room.scene))
+            elif (player is not None and kind == "wuerfeln" and room.probe
+                  and room.probe["status"] == "wartet" and player.id == room.probe["wer_id"]
+                  and message.get("id") == room.probe["id"]):
+                # Nur der bestimmte Würfler (Host bei Gruppenproben, sonst der Spieler selbst)
+                probe_wuerfeln(room.probe)
             elif (player is not None and kind == "probe_weiter" and room.probe
+                  and room.probe["status"] == "gewuerfelt"
                   and player.id == room.host_id and message.get("id") == room.probe["id"]):
                 # Der Host bestätigt: nach der Würfelanimation geht es in die Folge-Szene
                 ziel = room.probe["ziel"]
-                schritt = room.probe.get("ziel_schritt")
+                schritt = room.probe.get("_ziel_schritt")
                 room.probe = None
                 enter_scene(room, ziel)
                 if schritt == "optionen":

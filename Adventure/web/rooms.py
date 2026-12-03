@@ -8,6 +8,8 @@ from pathlib import Path
 
 from fastapi import WebSocket
 
+from web.proben import oeffentlich
+
 MAX_PLAYERS = 5
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 SAVE_DIR = Path(__file__).parent.parent / "saves"
@@ -108,7 +110,7 @@ class Room:
             "scene": self.scene,
             "step": self.step,
             "flags": self.flags,
-            "probe": self.probe,
+            "probe": oeffentlich(self.probe),
             "voted": [pid for pid in self.votes if pid in self.players],
             "host": self.host_id,
             "max": MAX_PLAYERS,
