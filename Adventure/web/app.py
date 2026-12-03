@@ -12,7 +12,7 @@ from web.rooms import RoomManager
 import os
 
 from web.proben import probe_vorbereiten, probe_wuerfeln
-from web.status import neuer_status, wirkung_anwenden
+from web.status import item_bewegen, neuer_status, wirkung_anwenden
 from web.szenen import load_scene, paragraph_count
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
@@ -188,6 +188,15 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                 enter_scene(room, ziel, wuerfler)
                 if schritt == "optionen":
                     room.step = paragraph_count(room.scene)
+            elif (player is not None and kind in ("benutzen", "reichen") and room.started
+                  and room.probe is None and player.status):
+                # Inventar: Item auf sich oder andere anwenden bzw. weiterreichen
+                eigene, fremde = item_bewegen(room, player, message.get("platz"),
+                                              str(message.get("ziel")), kind == "reichen")
+                await socket.send_json({"type": "notice", "message": eigene})
+                ziel = room.players.get(str(message.get("ziel")))
+                if fremde and ziel and ziel.socket:
+                    await ziel.socket.send_json({"type": "notice", "message": fremde})
             elif (player is not None and kind == "vote" and room.scene and room.probe is None
                   and player.id in room.players):
                 data = load_scene(room.scene)
