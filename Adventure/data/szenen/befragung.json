@@ -61,10 +61,15 @@
       "verborgen_wenn": "befragt_laechelnd"
     },
     {
-      "id": "weitergehen",
-      "text": "Weitergehen",
+      "id": "verlassen",
+      "text": "Den Raum verlassen",
       "ziel": "kreuzung",
-      "folge": "Ihr verlasst die Festung und brecht ins Tal auf."
+      "folge": "Ihr verlasst die Festung und brecht ins Tal auf.",
+      "sichtbar_wenn": [
+        "befragt_zitternder",
+        "befragt_reglos",
+        "befragt_laechelnd"
+      ]
     }
   ]
 }

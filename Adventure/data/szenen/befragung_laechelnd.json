@@ -31,7 +31,8 @@
     {
       "id": "zurueck",
       "text": "Zurück zu den Männern",
-      "ziel": "befragung"
+      "ziel": "befragung",
+      "ziel_schritt": "optionen"
     }
   ]
 }

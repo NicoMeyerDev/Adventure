@@ -82,8 +82,11 @@ def resolve_votes(room) -> None:
     tied = [opt for opt, n in counts.items() if n == top]
     host_vote = room.votes.get(room.host_id)
     winner = host_vote if host_vote in tied else tied[0]
-    target = next(o["ziel"] for o in data["optionen"] if o["id"] == winner)
-    enter_scene(room, target)
+    option = next(o for o in data["optionen"] if o["id"] == winner)
+    enter_scene(room, option["ziel"])
+    if option.get("ziel_schritt") == "optionen":
+        # direkt zur Auswahl der Zielszene, ohne die Absätze erneut zu erzählen
+        room.step = paragraph_count(room.scene)
 
 
 @app.websocket("/ws/{code}")
