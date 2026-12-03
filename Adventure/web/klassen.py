@@ -1,25 +1,15 @@
-"""Klassenliste für die Klassenwahl: Namen aus data/classes.json plus kurze Teaser."""
+"""Klassenliste für die Klassenwahl: Namen und Kurzbeschreibungen aus data/classes.json."""
 import json
 from pathlib import Path
 
 CLASSES_FILE = Path(__file__).parent.parent / "data" / "classes.json"
 
-# Kurze Teaser aus der README; verraten bewusst nichts über Zusammenspiel der Klassen.
-TEASER = {
-    "Krieger": "Schmerz, Standhaftigkeit, Schutz der Gruppe",
-    "Schurke": "Heimlichkeit, Täuschung, gezielte Angriffe",
-    "Magier": "Magie, Kontrolle, arkane Macht",
-    "Priester": "Schutz, Heilung, geistige Stärke",
-    "Waldläufer": "Instinkt, Wahrnehmung, Fallen & Distanz",
-}
-
-
 IMG_DIR = Path(__file__).parent / "static" / "img" / "klassen"
 IMG_URL = "/static/img/klassen"
-SLUG = {"Waldläufer": "waldlaeufer", "Bollwerk": "tank"}
+SLUG = {"Waldläufer": "waldlaeufer"}
 
 # Klassen, die schon wählbar sind, aber noch nicht in data/classes.json stehen.
-ZUSATZ = {"Bollwerk": "Hält Gegner auf sich, schützt die Gruppe"}
+ZUSATZ = {"Bollwerk": "Ein eiserner Schild, der Hiebe auffängt."}
 
 
 def _slug(name: str) -> str:
@@ -30,15 +20,15 @@ def _slug(name: str) -> str:
 def class_list() -> list[dict]:
     """Gibt alle wählbaren Klassen mit Teaser, Icon und optionaler Detailkarte zurück."""
     with CLASSES_FILE.open(encoding="utf-8") as f:
-        names = list(json.load(f))
-    names += [name for name in ZUSATZ if name not in names]
+        data = json.load(f)
+    names = list(data) + [name for name in ZUSATZ if name not in data]
     result = []
     for name in names:
         slug = _slug(name)
         karte = IMG_DIR / f"{slug}-karte.jpg"
         result.append({
             "name": name,
-            "teaser": TEASER.get(name) or ZUSATZ.get(name, ""),
+            "teaser": data.get(name, {}).get("kurzbeschreibung") or ZUSATZ.get(name, ""),
             "icon": f"{IMG_URL}/{slug}.jpg",
             "karte": f"{IMG_URL}/{slug}-karte.jpg" if karte.exists() else None,
         })

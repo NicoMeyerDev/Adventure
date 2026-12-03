@@ -1,47 +1,107 @@
 {
   "Krieger": {
+    "untertitel": "Wo andere fallen, bleibt er stehen",
+    "kurzbeschreibung": "Ein Kämpfer, der austeilt und Schmerz aushält.",
     "resource": "Ausdauer",
     "passive": "Unerschütterlich",
     "autoattack": "Wuchtiger Schlag",
     "actives": [
       "Kampfschrei",
       "Wilde Schläge",
-      "Spot"
+      "Durchbrechen"
     ],
-    "ulti": "Einschreiten"
+    "ulti": "Einschreiten",
+    "beschreibungen": {
+      "Unerschütterlich": "+2 auf Proben gegen Schmerz, Furcht und Betäubung. Einmal pro Kapitel bleibt er trotz schwerer Verletzung auf den Beinen.",
+      "Wuchtiger Schlag": "Nahkampf ohne Kosten. Bei einem Wurf mindestens 5 über DC oder bei nat 20 taumelt der Gegner.",
+      "Kampfschrei": "Kosten 1. Ein Gegner schreckt zurück (Nachteil auf seinen nächsten Angriff). Außerhalb des Kampfes +2 auf Einschüchtern.",
+      "Wilde Schläge": "Kosten 2. Zwei Angriffe, jeder mit -2 auf den Wurf.",
+      "Durchbrechen": "Kosten 1. Türen, Barrikaden und Deckung aufbrechen, +2 auf Kraftproben.",
+      "Einschreiten": "Einmal pro Kampf. Angriff auf die größte Bedrohung mit Vorteil und +2, ein Teilerfolg zählt als Erfolg."
+    }
   },
-
-  "Schurke": {
+  "Dieb": {
+    "untertitel": "Still und leise wandelt er",
+    "kurzbeschreibung": "Schatten, flinke Finger und der Stich im Rücken.",
     "resource": "Beweglichkeit",
-    "passive": "",
-    "autoattack": "",
-    "actives": ["", "", ""],
-    "ulti": ""
+    "passive": "Fingerfertigkeit",
+    "autoattack": "Dolchstich",
+    "actives": [
+      "Verstohlenheit",
+      "Nierenhieb",
+      "Dietrich"
+    ],
+    "ulti": "Schattenmeister",
+    "beschreibungen": {
+      "Fingerfertigkeit": "+2 auf Taschendiebstahl und Fingerfertigkeitsproben. Durch Gewandtheit gelingt es, Leute unbemerkt zu bestehlen.",
+      "Dolchstich": "Schnell und schwach. +1 auf den Wurf, wenn der Gegner abgelenkt ist.",
+      "Verstohlenheit": "Kosten 1. Du entziehst dich der Sicht eines Gegners. Der nächste Angriff hat Vorteil.",
+      "Nierenhieb": "Kosten 2. Von hinten: +2 auf den Wurf und der Gegner ist kurzzeitig betäubt.",
+      "Dietrich": "Kosten 1. Schlösser und Fallen, +2 auf die Probe.",
+      "Schattenmeister": "Einmal pro Kapitel. Er verschwindet vollständig, der nächste Angriff aus der Deckung ist ein sicherer Treffer mit doppelter Wirkung."
+    }
   },
-
-  "Magier": {
+  "Zauberer": {
+    "untertitel": "Wissen ist seine schärfste Klinge",
+    "kurzbeschreibung": "Bannt Gegner, liest Runen und zaubert Brot aus dem Nichts.",
     "resource": "Mana",
-    "passive": "",
-    "autoattack": "",
-    "actives": ["", "", ""],
-    "ulti": ""
+    "passive": "Arkanes Wissen",
+    "autoattack": "Arkanes Geschoss",
+    "actives": [
+      "Fesselnder Bann",
+      "Nebel der Starre",
+      "Wundersames Mahl"
+    ],
+    "ulti": "Stunde der Starre",
+    "beschreibungen": {
+      "Arkanes Wissen": "+2 auf Runen, Wissen und Logik.",
+      "Arkanes Geschoss": "Fernangriff ohne Kosten. Trifft immer, macht aber wenig Schaden.",
+      "Fesselnder Bann": "Kosten 2. Ein Gegner ist bewegungsunfähig. Er darf eine Probe gegen DC normal würfeln, um sich zu lösen.",
+      "Nebel der Starre": "Kosten 3. Mehrere Gegner werden verlangsamt (Nachteil auf deren Angriffe).",
+      "Wundersames Mahl": "Kosten 1. Nur außerhalb des Kampfes. Die Gruppe wird satt und erholt sich bei der Rast besser.",
+      "Stunde der Starre": "Einmal pro Kapitel. Alle Gegner setzen eine Runde aus."
+    }
   },
-
   "Priester": {
-    "resource": "Mana",
-    "passive": "",
-    "autoattack": "",
-    "actives": ["", "", ""],
-    "ulti": "Letztes Gebet"
+    "untertitel": "Sein Licht brennt, wenn die Nacht am dunkelsten ist",
+    "kurzbeschreibung": "Heilende Hände und unerschütterlicher Glaube.",
+    "resource": "Glaube",
+    "passive": "Trost",
+    "autoattack": "Strahlender Funke",
+    "actives": [
+      "Heilendes Licht",
+      "Schutzsegen",
+      "Reinigung"
+    ],
+    "ulti": "Letztes Gebet",
+    "beschreibungen": {
+      "Trost": "+2 auf Proben gegen Furcht, Zweifel und Fluch. Nach einer Rast erholt sich die Gruppe etwas mehr.",
+      "Strahlender Funke": "Schwacher Fernangriff ohne Kosten, damit der Priester auch allein Schaden machen kann.",
+      "Heilendes Licht": "Kosten 2. Heilt einen Verbündeten. Leichte Probe, ein Teilerfolg heilt nur die Hälfte.",
+      "Schutzsegen": "Kosten 1. Der nächste erlittene Schaden eines Verbündeten wird gemildert, +2 auf dessen Rettungsprobe.",
+      "Reinigung": "Kosten 1. Entfernt einen Zustand (Gift, Furcht, Fluch, Betäubung).",
+      "Letztes Gebet": "Einmal pro Kapitel. Gefallene Gruppenmitglieder stehen wieder auf und die Gruppe wird teilweise geheilt. Danach hat der Priester bis zur Rast keinen Glauben mehr."
+    }
   },
-
   "Waldläufer": {
-    "resource": "Beweglichkeit",
-    "passive": "",
-    "autoattack": "",
-    "actives": ["", "", ""],
-    "ulti": ""
+    "untertitel": "Der Wald verrät ihm, was andere übersehen",
+    "kurzbeschreibung": "Spurenleser und Fallensteller mit tierischen Gefährten.",
+    "resource": "Fokus",
+    "passive": "Wachsamer Blick",
+    "autoattack": "Gezielter Schuss",
+    "actives": [
+      "Falle legen",
+      "Tier zähmen",
+      "Zielsicherer Schuss"
+    ],
+    "ulti": "Ruf der Wildnis",
+    "beschreibungen": {
+      "Wachsamer Blick": "+2 auf Wahrnehmung und Spurenlesen. Die Gruppe kann nicht überrascht werden.",
+      "Gezielter Schuss": "Fernangriff ohne Kosten.",
+      "Falle legen": "Kosten 2. Setzt einen Gegner fest oder verletzt ihn. Muss vor dem Kampf oder in einer ruhigen Szene vorbereitet werden.",
+      "Tier zähmen": "Kosten 2. Ein Tier wird Begleiter oder zumindest friedlich. Ein Teilerfolg bringt nur kurze Ruhe.",
+      "Zielsicherer Schuss": "Kosten 1. Ein Schuss mit +2, ein Teilerfolg zählt als Erfolg.",
+      "Ruf der Wildnis": "Einmal pro Kapitel. Der Begleiter greift mit Vorteil an und die Gruppe sieht vorab, welche Gefahr voraus liegt."
+    }
   }
 }
-
-
