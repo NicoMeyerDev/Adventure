@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import WebSocket
 
 from web.proben import oeffentlich
+from web.szenen import load_scene, visible_options
 
 MAX_PLAYERS = 5
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -100,6 +101,14 @@ class Room:
         """True, wenn noch jemand (Spieler oder Tisch) verbunden ist."""
         return bool(self.tables) or any(p.socket for p in self.players.values())
 
+    def sichtbare_optionen(self) -> list[str]:
+        """IDs der Optionen der aktuellen Szene, die für die Gruppe sichtbar sind."""
+        data = load_scene(self.scene) if self.scene else None
+        if not data:
+            return []
+        klassen = {p.klasse for p in self.players.values() if p.socket is not None and p.klasse}
+        return [o["id"] for o in visible_options(data, self.flags, klassen)]
+
     def snapshot(self) -> dict:
         """Gibt den Zustand als JSON-fähiges Dict für die Clients zurück (ohne Tokens)."""
         return {
@@ -111,6 +120,7 @@ class Room:
             "step": self.step,
             "flags": self.flags,
             "probe": oeffentlich(self.probe),
+            "optionen": self.sichtbare_optionen(),
             "voted": [pid for pid in self.votes if pid in self.players],
             "host": self.host_id,
             "max": MAX_PLAYERS,

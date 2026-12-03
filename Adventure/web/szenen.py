@@ -17,11 +17,26 @@ def load_scene(scene_id: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def visible_options(scene: dict, flags: list[str]) -> list[dict]:
-    """Optionen der Szene, die wegen gesetzter Merkpunkte nicht verborgen sind."""
-    return [o for o in scene.get("optionen", [])
-            if o.get("verborgen_wenn") not in flags
-            and all(f in flags for f in o.get("sichtbar_wenn", []))]
+def visible_options(scene: dict, flags: list[str], klassen: set[str] | None = None) -> list[dict]:
+    """Optionen der Szene, die laut Merkpunkten und Klassen der Gruppe sichtbar sind.
+
+    - verborgen_wenn: ein Merkpunkt (Text) blendet die Option aus
+    - verborgen_wenn_eines_von: eine Liste von Merkpunkten, einer genügt zum Ausblenden
+    - sichtbar_wenn: Liste von Merkpunkten, alle müssen gesetzt sein
+    - nur_klasse: nur sichtbar, wenn ein verbundener Spieler diese Klasse hat
+    """
+    sichtbar = []
+    for o in scene.get("optionen", []):
+        versteckt = [o["verborgen_wenn"]] if o.get("verborgen_wenn") else []
+        versteckt += o.get("verborgen_wenn_eines_von", [])
+        if any(f in flags for f in versteckt):
+            continue
+        if not all(f in flags for f in o.get("sichtbar_wenn", [])):
+            continue
+        if o.get("nur_klasse") and o["nur_klasse"] not in (klassen or set()):
+            continue
+        sichtbar.append(o)
+    return sichtbar
 
 
 def paragraph_count(scene_id: str) -> int:

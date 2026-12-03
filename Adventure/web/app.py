@@ -12,7 +12,7 @@ from web.rooms import RoomManager
 import os
 
 from web.proben import probe_vorbereiten, probe_wuerfeln
-from web.szenen import load_scene, paragraph_count, visible_options
+from web.szenen import load_scene, paragraph_count
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
 START_SZENE = os.environ.get("SCHATTENMOND_START", "einleitung")
@@ -180,7 +180,7 @@ async def room_socket(socket: WebSocket, code: str) -> None:
             elif (player is not None and kind == "vote" and room.scene and room.probe is None
                   and player.id in room.players):
                 data = load_scene(room.scene)
-                allowed = {o["id"] for o in visible_options(data, room.flags)} if data else set()
+                allowed = set(room.sichtbare_optionen()) if data else set()
                 if (data and room.step >= len(data["absaetze"]) and isinstance(message.get("option"), str)
                         and message["option"] in allowed):
                     room.votes[player.id] = message["option"]

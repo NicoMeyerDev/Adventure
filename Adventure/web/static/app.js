@@ -276,8 +276,8 @@ function confirmProbe(id) {
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
-  const options = (data.optionen || []).filter((o) => !state.flags.includes(o.verborgen_wenn)
-    && (o.sichtbar_wenn || []).every((f) => state.flags.includes(f)));
+  // Welche Optionen sichtbar sind, entscheidet der Server (Merkpunkte und Klassen der Gruppe)
+  const options = (data.optionen || []).filter((o) => state.optionen.includes(o.id));
   if (!options.length) { box.hidden = true; return; }
   if (myVote && myVote.key !== key) myVote = null;
   const voted = state.voted.includes(myId) || (myVote && myVote.key === key);
