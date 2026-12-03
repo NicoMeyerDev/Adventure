@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from web.klassen import class_list, is_valid_class
 from web.rooms import RoomManager
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -24,6 +25,12 @@ class RoomRequest(BaseModel):
 def create_room(request: RoomRequest) -> dict:
     """Erstellt einen neuen Raum und gibt den Raumcode zurück."""
     return {"code": manager.create(request.mode).code}
+
+
+@app.get("/api/classes")
+def classes() -> list[dict]:
+    """Gibt alle wählbaren Klassen mit kurzem Teaser zurück."""
+    return class_list()
 
 
 @app.get("/api/rooms/{code}")
@@ -71,9 +78,21 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                         return
                     name = str(message.get("name", "")).strip()[:20] or "Spieler"
                     player = room.add(name, socket)
-                await socket.send_json({"type": "joined", "id": player.id, "token": player.token})
+                await socket.send_json({"type": "joined", "id": player.id, "token": player.token,
+                                        "class": player.klasse})
+            elif player is not None and kind == "class" and not room.started and not player.ready:
+                name = message.get("name")
+                if not is_valid_class(name):
+                    continue
+                if room.class_taken(name, player.id):
+                    await socket.send_json({
+                        "type": "notice",
+                        "message": "Diese Klasse ist schon vergeben – sprecht euch in der Gruppe ab."})
+                    continue
+                player.klasse = name
+                await socket.send_json({"type": "class", "name": name})
             elif player is not None and kind == "ready" and not room.started:
-                player.ready = bool(message.get("ready"))
+                player.ready = bool(message.get("ready")) and player.klasse is not None
             elif player is not None and kind == "start" and player.id == room.host_id:
                 room.started = all(p.ready for p in room.players.values()) and bool(room.players)
 

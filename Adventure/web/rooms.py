@@ -22,6 +22,7 @@ class Player:
     name: str
     token: str
     ready: bool = False
+    klasse: str | None = None
     socket: WebSocket | None = None
 
 
@@ -48,6 +49,10 @@ class Room:
         if self.host_id is None:
             self.host_id = player.id
         return player
+
+    def class_taken(self, name: str, except_id: str) -> bool:
+        """True, wenn ein anderer Spieler die Klasse schon gewählt hat."""
+        return any(p.klasse == name for p in self.players.values() if p.id != except_id)
 
     def reconnect(self, token: str, socket: WebSocket) -> Player | None:
         """Verbindet einen bekannten Spieler anhand seines Tokens wieder."""
@@ -94,7 +99,8 @@ class Room:
         """Gibt den Zustand zum Speichern auf der Platte zurück (mit Tokens)."""
         return {
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
-            "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready}
+            "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
+                         "klasse": p.klasse}
                         for p in self.players.values()],
         }
 
@@ -104,7 +110,8 @@ class Room:
         room = cls(code=data["code"], mode=data["mode"], started=data["started"],
                    host_id=data["host"])
         for p in data["players"]:
-            room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"])
+            room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
+                                           p.get("klasse"))
         return room
 
     async def broadcast(self, message: dict) -> None:

@@ -4,6 +4,10 @@ let socket = null;
 let myId = null;
 let isReady = false;
 let roomCode = null;
+let myClass = null;
+let changingClass = false;
+let classesLoaded = false;
+let lastState = null;
 
 function show(text) { $("message").textContent = text; }
 
@@ -54,12 +58,20 @@ function connect(code) {
 function handle(msg) {
   if (msg.type === "joined") {
     myId = msg.id;
+    myClass = msg.class;
     localStorage.setItem(`token-${roomCode}`, msg.token);
   } else if (msg.type === "error") {
     localStorage.removeItem(`token-${roomCode}`);
     roomCode = null;
     show(msg.message);
+  } else if (msg.type === "class") {
+    myClass = msg.name;
+    changingClass = false;
+    if (lastState) render(lastState);
+  } else if (msg.type === "notice") {
+    show(msg.message);
   } else if (msg.type === "state") {
+    lastState = msg;
     render(msg);
   }
 }
@@ -88,10 +100,40 @@ function playerRow(p, state) {
   return li;
 }
 
+/** Lädt die Klassen einmalig und baut die Auswahl-Buttons. */
+async function loadClasses() {
+  if (classesLoaded) return;
+  try {
+    const res = await fetch("/api/classes");
+    if (!res.ok) throw new Error();
+    const list = await res.json();
+    $("classes").replaceChildren(...list.map((c) => {
+      const btn = document.createElement("button");
+      const name = document.createElement("strong");
+      name.textContent = c.name;
+      const teaser = document.createElement("small");
+      teaser.textContent = c.teaser;
+      btn.append(name, teaser);
+      btn.onclick = () => socket.send(JSON.stringify({ type: "class", name: c.name }));
+      return btn;
+    }));
+    classesLoaded = true;
+  } catch {
+    show("Verbindung unterbrochen, bitte erneut versuchen.");
+  }
+}
+
 function render(state) {
   $("menu").hidden = true;
   $("start").hidden = true;
-  $("lobby").hidden = false;
+  const picking = !myClass || changingClass;
+  $("klasse").hidden = !picking;
+  $("lobby").hidden = picking;
+  $("class-cancel").hidden = !myClass;
+  if (picking) {
+    loadClasses();
+    return;
+  }
   $("room-code").textContent = state.code;
   $("players").replaceChildren(...state.players.map((p) => playerRow(p, state)));
   $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
@@ -110,6 +152,12 @@ $("ready").onclick = () => {
   $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
   $("ready").classList.toggle("ready-on", isReady);
 };
+$("change-class").onclick = () => {
+  if (isReady) { isReady = false; socket.send(JSON.stringify({ type: "ready", ready: false })); }
+  changingClass = true;
+  render(lastState);
+};
+$("class-cancel").onclick = () => { changingClass = false; render(lastState); };
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
