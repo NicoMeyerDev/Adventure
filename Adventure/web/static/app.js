@@ -64,26 +64,51 @@ function handle(msg) {
   }
 }
 
+/** Baut eine Spielerzeile mit Avatar, Name und Status-Badges. */
+function playerRow(p, state) {
+  const li = document.createElement("li");
+  if (!p.online) li.classList.add("offline");
+  const avatar = document.createElement("span");
+  avatar.className = "avatar";
+  avatar.textContent = (p.name || "?").charAt(0);
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = p.name;
+  li.append(avatar, name);
+  const badges = [];
+  if (p.id === state.host) badges.push(["host", "Host"]);
+  if (!p.online) badges.push(["", "getrennt"]);
+  else if (p.ready) badges.push(["ready", "bereit"]);
+  for (const [cls, text] of badges) {
+    const badge = document.createElement("span");
+    badge.className = `badge ${cls}`.trim();
+    badge.textContent = text;
+    li.appendChild(badge);
+  }
+  return li;
+}
+
 function render(state) {
+  $("menu").hidden = true;
   $("start").hidden = true;
   $("lobby").hidden = false;
   $("room-code").textContent = state.code;
-  $("players").innerHTML = "";
-  for (const p of state.players) {
-    const li = document.createElement("li");
-    li.textContent = p.name + (p.id === state.host ? " (Host)" : "") + (p.online ? "" : " – getrennt");
-    if (p.ready) li.classList.add("ready");
-    $("players").appendChild(li);
-  }
+  $("players").replaceChildren(...state.players.map((p) => playerRow(p, state)));
+  $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
+  $("ready").classList.toggle("ready-on", isReady);
   $("begin").hidden = state.host !== myId || state.started;
   show(state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
 }
 
+$("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("name").focus(); };
+$("back").onclick = () => { $("start").hidden = true; $("menu").hidden = false; show(""); };
 $("create").onclick = createRoom;
 $("join").onclick = joinRoom;
 $("ready").onclick = () => {
   isReady = !isReady;
   socket.send(JSON.stringify({ type: "ready", ready: isReady }));
+  $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
+  $("ready").classList.toggle("ready-on", isReady);
 };
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
