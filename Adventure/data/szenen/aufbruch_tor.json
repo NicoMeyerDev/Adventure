@@ -1,0 +1,44 @@
+{
+  "id": "aufbruch_tor",
+  "titel": "Morgen am Tor",
+  "bild": "aufbruch_tor",
+  "absaetze": [
+    {
+      "text": "Das Morgengrauen kommt fahl und widerwillig. Das Tor der Hauptstadt öffnet sich knarrend, und die Stadt bleibt hinter euch zurück.",
+      "sprechtext": "Das Morgengrauen kommt fahl und widerwillig. Das Tor der Hauptstadt öffnet sich knarrend, und die Stadt bleibt hinter euch zurück.",
+      "ton": "aufbruch_tor_01"
+    },
+    {
+      "text": "Der Hauptmann tritt noch einmal an euch heran. Er drückt jedem von euch ein kleines Fläschchen in die Hand, tiefrot und warm vom Körper des Wächters. „Heiltrank. Proviant für den Notfall. Verschwendet ihn nicht.“",
+      "sprechtext": "Der Hauptmann tritt noch einmal an euch heran. Er drückt jedem von euch ein kleines Fläschchen in die Hand, tiefrot und warm vom Körper des Wächters. „Heiltrank. Proviant für den Notfall. Verschwendet ihn nicht.“",
+      "ton": "aufbruch_tor_02"
+    },
+    {
+      "text": "Er spricht kurz und ohne Umschweife. Euer Leben ist das, was euch am Stehen hält. Fällt es auf null, geht ihr zu Boden, und die Gruppe muss euch tragen oder zurücklassen.",
+      "sprechtext": "Er spricht kurz und ohne Umschweife. Euer Leben ist das, was euch am Stehen hält. Fällt es auf null, geht ihr zu Boden, und die Gruppe muss euch tragen oder zurücklassen.",
+      "ton": "aufbruch_tor_03"
+    },
+    {
+      "text": "Eure Kraft ist anders. Ausdauer, Mana, Wut oder Beweglichkeit: Euer Können kostet davon, und was verbraucht ist, kehrt erst mit der Rast zurück.",
+      "sprechtext": "Eure Kraft ist anders. Ausdauer, Mana, Wut oder Beweglichkeit: Euer Können kostet davon, und was verbraucht ist, kehrt erst mit der Rast zurück.",
+      "ton": "aufbruch_tor_04"
+    },
+    {
+      "text": "Und tragen könnt ihr nur vier Dinge, nicht mehr. „Wählt klug, was in euren Taschen bleibt. Das Tal verzeiht keinen Ballast.“ Dann schließt sich das Tor, und der Wald beginnt.",
+      "sprechtext": "Und tragen könnt ihr nur vier Dinge, nicht mehr. „Wählt klug, was in euren Taschen bleibt. Das Tal verzeiht keinen Ballast.“ Dann schließt sich das Tor, und der Wald beginnt.",
+      "ton": "aufbruch_tor_05"
+    }
+  ],
+  "setzt": [
+    "hat_heiltrank"
+  ],
+  "gruppenhinweis": "Sprecht euch kurz ab: Wer geht voran, und wer sichert den Rücken der Gruppe?",
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Weg in den Wald folgen",
+      "ziel": "aufbruch_haendler",
+      "folge": "Ihr lasst die Mauern hinter euch."
+    }
+  ]
+}

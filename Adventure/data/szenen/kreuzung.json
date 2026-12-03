@@ -1,0 +1,72 @@
+{
+  "id": "kreuzung",
+  "titel": "Die Kreuzung",
+  "bild": "kreuzung",
+  "absaetze": [
+    {
+      "text": "Dann erreicht ihr eine Kreuzung. Der Weg teilt sich, und das Gefühl von Sicherheit teilt sich mit ihm.",
+      "sprechtext": "Dann erreicht ihr eine Kreuzung. Der Weg teilt sich, und das Gefühl von Sicherheit teilt sich mit ihm.",
+      "ton": "kreuzung_01"
+    },
+    {
+      "text": "Links führt eine alte, ausgetretene Straße zwischen die Hügel. Weit hinten glaubt ihr, das Plätschern eines Flusses zu hören.",
+      "sprechtext": "Links führt eine alte, ausgetretene Straße zwischen die Hügel. Weit hinten glaubt ihr, das Plätschern eines Flusses zu hören.",
+      "ton": "kreuzung_02"
+    },
+    {
+      "text": "Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch erzählen von Menschen.",
+      "sprechtext": "Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch erzählen von Menschen.",
+      "ton": "kreuzung_03"
+    },
+    {
+      "text": "Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen.",
+      "sprechtext": "Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen.",
+      "ton": "kreuzung_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Welcher Weg, und was ist euch auf dem Marsch aufgefallen?",
+  "optionen": [
+    {
+      "id": "links",
+      "text": "Dem linken Weg folgen (alte Straße, Flussgeräusch)",
+      "ziel": "bruecke",
+      "folge": "Ihr folgt der Straße in die Hügel."
+    },
+    {
+      "id": "rechts",
+      "text": "Dem rechten Weg folgen (breite Straße, Rauch)",
+      "ziel": "stadt",
+      "folge": "Ihr folgt den Spuren der Kutschen."
+    },
+    {
+      "id": "mitte",
+      "text": "Dem verborgenen mittleren Pfad folgen",
+      "ziel": "mitte",
+      "folge": "Ihr betretet den Tierpfad.",
+      "sichtbar_wenn": [
+        "weg_mitte_offen"
+      ]
+    },
+    {
+      "id": "suchen",
+      "text": "Der Waldläufer sucht nach weiteren Pfaden",
+      "ziel": "kreuzung_mitte_entdeckt",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist normal.",
+      "nur_klasse": "Waldläufer",
+      "verborgen_wenn_eines_von": [
+        "weg_mitte_offen",
+        "mitte_gesucht"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "kreuzung_mitte_entdeckt",
+          "partial": "kreuzung_nichts",
+          "fail": "kreuzung_nichts"
+        }
+      }
+    }
+  ]
+}

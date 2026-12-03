@@ -1,0 +1,31 @@
+{
+  "id": "aufbruch_rast",
+  "titel": "Die Rast",
+  "bild": "aufbruch_rast",
+  "absaetze": [
+    {
+      "text": "Auf einer kleinen Lichtung entzündet ihr ein Feuer. Die Flammen sind klein, aber sie halten die Dunkelheit ein paar Schritte auf Abstand.",
+      "sprechtext": "Auf einer kleinen Lichtung entzündet ihr ein Feuer. Die Flammen sind klein, aber sie halten die Dunkelheit ein paar Schritte auf Abstand.",
+      "ton": "aufbruch_rast_01"
+    },
+    {
+      "text": "Eine Rast tut gut. Sie gibt euch die Hälfte eures verlorenen Lebens zurück, und eure Kräfte füllen sich wieder bis zum Rand. Länger als ein paar Atemzüge dauert sie nie.",
+      "sprechtext": "Eine Rast tut gut. Sie gibt euch die Hälfte eures verlorenen Lebens zurück, und eure Kräfte füllen sich wieder bis zum Rand. Länger als ein paar Atemzüge dauert sie nie.",
+      "ton": "aufbruch_rast_02"
+    },
+    {
+      "text": "Jemand starrt ins Feuer und sagt nichts. Jemand anders lauscht auf den Wald. Es ist ruhig. Zu ruhig.",
+      "sprechtext": "Jemand starrt ins Feuer und sagt nichts. Jemand anders lauscht auf den Wald. Es ist ruhig. Zu ruhig.",
+      "ton": "aufbruch_rast_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wie fühlt ihr euch als Gruppe? Was ist euch bisher aufgefallen, und wie wollt ihr weitermachen?",
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Das Feuer löschen und weiterziehen",
+      "ziel": "kreuzung",
+      "folge": "Ihr erreicht die Kreuzung."
+    }
+  ]
+}

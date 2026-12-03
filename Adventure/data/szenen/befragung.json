@@ -63,7 +63,7 @@
     {
       "id": "verlassen",
       "text": "Den Raum verlassen",
-      "ziel": "kreuzung",
+      "ziel": "aufbruch_tor",
       "folge": "Ihr verlasst die Festung und brecht ins Tal auf.",
       "sichtbar_wenn": [
         "befragt_zitternder",

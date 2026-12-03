@@ -1,0 +1,58 @@
+{
+  "id": "aufbruch_eber",
+  "titel": "Der wildgewordene Eber",
+  "bild": "aufbruch_eber",
+  "absaetze": [
+    {
+      "text": "Ein Krachen im Unterholz, dann ein Schnauben, tief und wütend. Zwischen den Stämmen bricht ein gewaltiger Eber hervor, die Borsten verfilzt, die Augen rot unterlaufen.",
+      "sprechtext": "Ein Krachen im Unterholz, dann ein Schnauben, tief und wütend. Zwischen den Stämmen bricht ein gewaltiger Eber hervor, die Borsten verfilzt, die Augen rot unterlaufen.",
+      "ton": "aufbruch_eber_01"
+    },
+    {
+      "text": "Er ist kein Tier, das hungert. Er ist ein Tier, das etwas gesehen hat. Die Hauer sind lang wie Dolche, und er hält direkt auf euch zu.",
+      "sprechtext": "Er ist kein Tier, das hungert. Er ist ein Tier, das etwas gesehen hat. Die Hauer sind lang wie Dolche, und er hält direkt auf euch zu.",
+      "ton": "aufbruch_eber_02"
+    }
+  ],
+  "kampf_platzhalter": true,
+  "kampf": {
+    "gegner": "Wildgewordener Eber"
+  },
+  "gruppenhinweis": "Sprecht euch ab, schnell: Stellung halten oder ausweichen? Jede Richtung hat ihren Preis.",
+  "optionen": [
+    {
+      "id": "standhalten",
+      "text": "Die Stellung halten und den Ansturm abfangen",
+      "ziel": "aufbruch_eber_erfolg",
+      "folge": "Eine wichtige Gruppenprobe auf Standhalten.",
+      "probe": {
+        "art": "standhalten",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "wichtig": true,
+        "ziele": {
+          "success": "aufbruch_eber_erfolg",
+          "partial": "aufbruch_eber_teil",
+          "fail": "aufbruch_eber_fehl"
+        }
+      }
+    },
+    {
+      "id": "ausweichen",
+      "text": "Ausweichen und ihn ins Leere laufen lassen",
+      "ziel": "aufbruch_eber_erfolg",
+      "folge": "Eine wichtige Gruppenprobe auf Geschick.",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "wichtig": true,
+        "ziele": {
+          "success": "aufbruch_eber_erfolg",
+          "partial": "aufbruch_eber_teil",
+          "fail": "aufbruch_eber_fehl"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "aufbruch_waldweg_teil",
+  "titel": "Der Waldweg: Mühsam hinüber",
+  "bild": "aufbruch_waldweg",
+  "absaetze": [
+    {
+      "text": "Ihr kommt hinüber, aber es kostet Zeit. Jemand rutscht ab und schürft sich die Hand an der Rinde auf, und der Himmel verdunkelt sich spürbar.",
+      "sprechtext": "Ihr kommt hinüber, aber es kostet Zeit. Jemand rutscht ab und schürft sich die Hand an der Rinde auf, und der Himmel verdunkelt sich spürbar.",
+      "ton": "aufbruch_waldweg_teil_01"
+    }
+  ],
+  "setzt": [
+    "zeit_verloren"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Weitergehen",
+      "ziel": "aufbruch_eber",
+      "folge": "Ihr verliert Zeit, und eine kleine Wunde brennt."
+    }
+  ]
+}

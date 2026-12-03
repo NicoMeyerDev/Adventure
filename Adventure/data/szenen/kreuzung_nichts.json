@@ -1,0 +1,24 @@
+{
+  "id": "kreuzung_nichts",
+  "titel": "Keine Spur",
+  "bild": "kreuzung",
+  "absaetze": [
+    {
+      "text": "Der Waldläufer sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.",
+      "sprechtext": "Der Waldläufer sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.",
+      "ton": "kreuzung_nichts_01"
+    }
+  ],
+  "setzt": [
+    "mitte_gesucht"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zur Kreuzung",
+      "ziel": "kreuzung",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr wählt zwischen den beiden bekannten Wegen."
+    }
+  ]
+}

@@ -87,6 +87,10 @@ def resolve_votes(room) -> None:
     host_vote = room.votes.get(room.host_id)
     winner = host_vote if host_vote in tied else tied[0]
     option = next(o for o in data["optionen"] if o["id"] == winner)
+    for flag in option.get("setzt", []):
+        # Merkpunkte, die schon die Wahl der Option setzt (z.B. Händler: bezahlt/Gefallen)
+        if flag not in room.flags:
+            room.flags.append(flag)
     if option.get("probe"):
         # Probe: erst würfeln und zeigen, die Szene wechselt nach der Bestätigung des Hosts
         room.probe_zaehler += 1
