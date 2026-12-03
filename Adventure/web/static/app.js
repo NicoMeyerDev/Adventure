@@ -209,11 +209,21 @@ function renderOptions(state, data, key) {
   const options = (data.optionen || []).filter((o) => !state.flags.includes(o.verborgen_wenn));
   if (!options.length) { box.hidden = true; return; }
   if (myVote && myVote.key !== key) myVote = null;
-  const voted = state.voted.includes(myId);
-  const waiting = state.players.filter((p) => p.online && !state.voted.includes(p.id)).length;
+  const voted = state.voted.includes(myId) || (myVote && myVote.key === key);
+  const waiting = state.players.filter((p) => p.online && p.id !== myId && !state.voted.includes(p.id)).length;
+  const info = document.createElement("p");
+  info.className = "wartet";
+  if (voted) {
+    // Wahl getroffen: Buttons verschwinden, nur der Wartehinweis bleibt
+    const gewaehlt = options.find((o) => myVote && o.id === myVote.id);
+    info.textContent = (gewaehlt ? `Deine Wahl: ${gewaehlt.text}. ` : "Deine Wahl steht. ")
+      + (waiting > 0 ? `Warte auf ${waiting} weitere Stimme(n)...` : "");
+    box.replaceChildren(info);
+    box.hidden = false;
+    return;
+  }
   const buttons = options.map((o) => {
     const btn = document.createElement("button");
-    btn.className = myVote && myVote.id === o.id ? "primary gewaehlt" : "";
     btn.textContent = o.text;
     if (o.folge) {
       const small = document.createElement("small");
@@ -227,9 +237,7 @@ function renderOptions(state, data, key) {
     };
     return btn;
   });
-  const info = document.createElement("p");
-  info.className = "wartet";
-  info.textContent = voted ? `Warte auf ${waiting} weitere Stimme(n)...` : "Sprecht euch ab und wählt.";
+  info.textContent = "Sprecht euch ab und wählt.";
   box.replaceChildren(...buttons, info);
   box.hidden = false;
 }
