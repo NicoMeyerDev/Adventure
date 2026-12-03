@@ -55,6 +55,11 @@
   </main>
   <!-- Szene: Bild im Hintergrund, Erzähltext unten, Weiter nur für den Host -->
   <div id="scene" class="scene" hidden>
+    <!-- Eigene Werte: nur der Spieler selbst sieht sie -->
+    <div id="status" class="status" hidden>
+      <div class="bar leben"><span id="st-leben-fill"></span><b id="st-leben"></b><i id="st-leben-delta"></i></div>
+      <div class="bar res"><span id="st-res-fill"></span><b id="st-res"></b><i id="st-res-delta"></i></div>
+    </div>
     <h2 id="scene-title"></h2>
     <div class="scene-box">
       <p id="scene-text"></p>

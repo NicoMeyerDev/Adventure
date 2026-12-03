@@ -23,6 +23,18 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 /* Szene: Bild als Hintergrund, Text unten */
 .scene { position: absolute; inset: 0; z-index: 3; background: center / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; }
 .scene[hidden] { display: none; }
+.status { position: absolute; top: .8rem; right: .8rem; z-index: 2; display: flex; flex-direction: column; gap: .35rem; width: min(15rem, 40vw); }
+.status[hidden] { display: none; }
+.bar { position: relative; height: 1.5rem; background: rgba(5, 3, 10, .7); border: 1px solid rgba(255, 255, 255, .2); border-radius: 4px; overflow: hidden; }
+.bar span { position: absolute; inset: 0 auto 0 0; transition: width .3s ease-out; }
+.bar.leben span { background: #8c2a2a; }
+.bar.res span { background: #2f5f8f; }
+.bar b { position: relative; display: block; padding: 0 .5rem; font-size: .85rem; line-height: 1.5rem; text-shadow: 0 1px 3px #000; }
+.bar i { position: absolute; right: .5rem; top: 0; font-style: normal; font-weight: 700; line-height: 1.5rem; opacity: 0; animation: delta .3s ease-out; }
+.bar i.plus { color: #7fd48a; animation: delta-an 1.6s ease-out; }
+.bar i.minus { color: #ff8a80; animation: delta-an 1.6s ease-out; }
+@keyframes delta-an { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes delta { to { opacity: 0; } }
 .scene h2 { margin: 0 0 -3rem 8%; position: relative; z-index: 1; font-size: clamp(1rem, 2.4vw, 1.8rem); letter-spacing: .12em; text-shadow: 0 2px 8px #000; }
 .scene-box { margin: 0; padding: 4rem 8% 3.5%; background: linear-gradient(to bottom, transparent, rgba(5, 3, 10, .85) 55%); min-height: 7.5rem; display: flex; flex-direction: column; gap: .6rem; }
 .scene-box p { margin: 0; text-shadow: 0 2px 8px #000, 0 0 3px #000; font-size: clamp(.95rem, 1.9vw, 1.35rem); line-height: 1.55; transition: opacity .25s ease-out; }
