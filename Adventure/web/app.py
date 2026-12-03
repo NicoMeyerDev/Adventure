@@ -12,7 +12,7 @@ from web.rooms import RoomManager
 import os
 
 from web.proben import probe_vorbereiten, probe_wuerfeln
-from web.szenen import load_scene, paragraph_count, visible_options
+from web.szenen import load_scene, paragraph_count
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
 START_SZENE = os.environ.get("SCHATTENMOND_START", "einleitung")
@@ -87,6 +87,10 @@ def resolve_votes(room) -> None:
     host_vote = room.votes.get(room.host_id)
     winner = host_vote if host_vote in tied else tied[0]
     option = next(o for o in data["optionen"] if o["id"] == winner)
+    for flag in option.get("setzt", []):
+        # Merkpunkte, die schon die Wahl der Option setzt (z.B. Händler: bezahlt/Gefallen)
+        if flag not in room.flags:
+            room.flags.append(flag)
     if option.get("probe"):
         # Probe: erst würfeln und zeigen, die Szene wechselt nach der Bestätigung des Hosts
         room.probe_zaehler += 1
@@ -180,7 +184,7 @@ async def room_socket(socket: WebSocket, code: str) -> None:
             elif (player is not None and kind == "vote" and room.scene and room.probe is None
                   and player.id in room.players):
                 data = load_scene(room.scene)
-                allowed = {o["id"] for o in visible_options(data, room.flags)} if data else set()
+                allowed = set(room.sichtbare_optionen()) if data else set()
                 if (data and room.step >= len(data["absaetze"]) and isinstance(message.get("option"), str)
                         and message["option"] in allowed):
                     room.votes[player.id] = message["option"]

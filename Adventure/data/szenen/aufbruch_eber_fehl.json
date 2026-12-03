@@ -1,0 +1,23 @@
+{
+  "id": "aufbruch_eber_fehl",
+  "titel": "Der Eber: Überrannt",
+  "bild": "aufbruch_eber",
+  "absaetze": [
+    {
+      "text": "Der Ansturm wirft euch auseinander. Ihr rollt durch Dreck und Dornen, bis der Eber schließlich von selbst ablässt und im Wald verschwindet. Jeder von euch spürt die Prellungen.",
+      "sprechtext": "Der Ansturm wirft euch auseinander. Ihr rollt durch Dreck und Dornen, bis der Eber schließlich von selbst ablässt und im Wald verschwindet. Jeder von euch spürt die Prellungen.",
+      "ton": "aufbruch_eber_fehl_01"
+    }
+  ],
+  "setzt": [
+    "eber_entkommen"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Ein Stück weitergehen",
+      "ziel": "aufbruch_rast",
+      "folge": "Ihr seid zerschlagen, und der Eber ist noch da draußen."
+    }
+  ]
+}

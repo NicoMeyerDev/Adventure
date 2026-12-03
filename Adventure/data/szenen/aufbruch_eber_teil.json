@@ -1,0 +1,23 @@
+{
+  "id": "aufbruch_eber_teil",
+  "titel": "Der Eber: Teuer erkauft",
+  "bild": "aufbruch_eber",
+  "absaetze": [
+    {
+      "text": "Der Eber stürzt, doch nicht ohne Preis. Einer von euch wird von den Hauern gestreift, tiefe, blutige Risse. Das Tier flieht winselnd ins Dickicht.",
+      "sprechtext": "Der Eber stürzt, doch nicht ohne Preis. Einer von euch wird von den Hauern gestreift, tiefe, blutige Risse. Das Tier flieht winselnd ins Dickicht.",
+      "ton": "aufbruch_eber_teil_01"
+    }
+  ],
+  "setzt": [
+    "eber_verwundet"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Ein Stück weitergehen",
+      "ziel": "aufbruch_rast",
+      "folge": "Der Eber ist vertrieben, aber jemand blutet."
+    }
+  ]
+}

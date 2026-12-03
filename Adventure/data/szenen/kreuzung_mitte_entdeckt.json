@@ -1,0 +1,24 @@
+{
+  "id": "kreuzung_mitte_entdeckt",
+  "titel": "Ein dritter Pfad",
+  "bild": "kreuzung",
+  "absaetze": [
+    {
+      "text": "Der Waldläufer geht in die Hocke, streicht über Moos und Gräser. Dann zeigt er zwischen zwei Bäume: ein enger, dunkler Tierpfad, den das Unterholz fast verschluckt hat.",
+      "sprechtext": "Der Waldläufer geht in die Hocke, streicht über Moos und Gräser. Dann zeigt er zwischen zwei Bäume: ein enger, dunkler Tierpfad, den das Unterholz fast verschluckt hat.",
+      "ton": "kreuzung_mitte_entdeckt_01"
+    }
+  ],
+  "setzt": [
+    "weg_mitte_offen"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zur Kreuzung",
+      "ziel": "kreuzung",
+      "ziel_schritt": "optionen",
+      "folge": "Der mittlere Weg steht euch jetzt offen."
+    }
+  ]
+}

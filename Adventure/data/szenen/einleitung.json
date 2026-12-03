@@ -49,7 +49,7 @@
     {
       "id": "aufbrechen",
       "text": "Ohne Gespräch aufbrechen",
-      "ziel": "kreuzung",
+      "ziel": "aufbruch_tor",
       "folge": "Ihr brecht sofort auf und wisst nichts über das, was im Tal wartet."
     }
   ],

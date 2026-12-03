@@ -1,0 +1,41 @@
+{
+  "id": "aufbruch_waldweg",
+  "titel": "Der Waldweg",
+  "bild": "aufbruch_waldweg",
+  "absaetze": [
+    {
+      "text": "Je tiefer ihr geht, desto fremder wird der Wald. Die Vögel verstummen, der Wind klingt wie ein ferner Atemzug.",
+      "sprechtext": "Je tiefer ihr geht, desto fremder wird der Wald. Die Vögel verstummen, der Wind klingt wie ein ferner Atemzug.",
+      "ton": "aufbruch_waldweg_01"
+    },
+    {
+      "text": "Dann versperrt euch ein riesiger umgestürzter Baum den Pfad. Seine Wurzeln ragen wie verkrampfte Finger in die Luft, das Holz ist schwarz und nass.",
+      "sprechtext": "Dann versperrt euch ein riesiger umgestürzter Baum den Pfad. Seine Wurzeln ragen wie verkrampfte Finger in die Luft, das Holz ist schwarz und nass.",
+      "ton": "aufbruch_waldweg_02"
+    },
+    {
+      "text": "Drumherum ist das Unterholz dicht und tückisch. Irgendetwas hat diesen Baum nicht einfach umgeweht.",
+      "sprechtext": "Drumherum ist das Unterholz dicht und tückisch. Irgendetwas hat diesen Baum nicht einfach umgeweht.",
+      "ton": "aufbruch_waldweg_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wer zeigt den Weg über den Stamm, und wer hilft den anderen hinüber?",
+  "optionen": [
+    {
+      "id": "ueberwinden",
+      "text": "Gemeinsam über den Stamm klettern",
+      "ziel": "aufbruch_waldweg_erfolg",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "aufbruch_waldweg_erfolg",
+          "partial": "aufbruch_waldweg_teil",
+          "fail": "aufbruch_waldweg_fehl"
+        }
+      }
+    }
+  ]
+}

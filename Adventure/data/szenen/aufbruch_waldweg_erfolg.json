@@ -1,0 +1,20 @@
+{
+  "id": "aufbruch_waldweg_erfolg",
+  "titel": "Der Waldweg: Über den Stamm",
+  "bild": "aufbruch_waldweg",
+  "absaetze": [
+    {
+      "text": "Ihr findet Halt, reicht euch die Hände und seid auf der anderen Seite, bevor der Wald es merkt. Keine Zeit verloren, nur das Gefühl, beobachtet zu werden.",
+      "sprechtext": "Ihr findet Halt, reicht euch die Hände und seid auf der anderen Seite, bevor der Wald es merkt. Keine Zeit verloren, nur das Gefühl, beobachtet zu werden.",
+      "ton": "aufbruch_waldweg_erfolg_01"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Weitergehen",
+      "ziel": "aufbruch_eber",
+      "folge": "Ihr kommt unbeschadet voran."
+    }
+  ]
+}

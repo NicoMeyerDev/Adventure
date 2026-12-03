@@ -1,0 +1,23 @@
+{
+  "id": "aufbruch_waldweg_fehl",
+  "titel": "Der Waldweg: Ein Umweg",
+  "bild": "aufbruch_waldweg",
+  "absaetze": [
+    {
+      "text": "Der Stamm ist glitschig, der Versuch scheitert. Ihr müsst den Baum weiträumig durch das Dickicht umgehen und kommt weit abseits des Weges wieder heraus.",
+      "sprechtext": "Der Stamm ist glitschig, der Versuch scheitert. Ihr müsst den Baum weiträumig durch das Dickicht umgehen und kommt weit abseits des Weges wieder heraus.",
+      "ton": "aufbruch_waldweg_fehl_01"
+    }
+  ],
+  "setzt": [
+    "umweg_genommen"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Weitergehen",
+      "ziel": "aufbruch_eber",
+      "folge": "Ihr irrt ein Stück durch den Wald, und der Wald hat euch gehört."
+    }
+  ]
+}
