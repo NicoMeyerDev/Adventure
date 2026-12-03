@@ -8,6 +8,8 @@ from pathlib import Path
 
 from fastapi import WebSocket
 
+from web.proben import oeffentlich
+
 MAX_PLAYERS = 5
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 SAVE_DIR = Path(__file__).parent.parent / "saves"
@@ -41,6 +43,8 @@ class Room:
     step: int = 0  # aktueller Absatz der Szene (== Anzahl Absätze: Abstimmung läuft)
     flags: list[str] = field(default_factory=list)  # Merkpunkte aus besuchten Szenen
     votes: dict[str, str] = field(default_factory=dict)  # Spieler-ID -> gewählte Option
+    probe: dict | None = None  # laufende Würfelprobe (wartet auf die Bestätigung durch den Host)
+    probe_zaehler: int = 0
     created: float = field(default_factory=time.monotonic)
 
     def is_full(self) -> bool:
@@ -106,6 +110,7 @@ class Room:
             "scene": self.scene,
             "step": self.step,
             "flags": self.flags,
+            "probe": oeffentlich(self.probe),
             "voted": [pid for pid in self.votes if pid in self.players],
             "host": self.host_id,
             "max": MAX_PLAYERS,

@@ -65,6 +65,16 @@
       </div>
     </div>
   </div>
+  <!-- Würfelprobe: W20 rollt, danach Ergebnis; der Host bestätigt (oder es geht automatisch weiter) -->
+  <div id="dice" class="dice" hidden>
+    <p id="dice-kopf"></p>
+    <div id="dice-d20" class="d20"><span id="dice-zahl">20</span></div>
+    <p id="dice-rechnung"></p>
+    <p id="dice-urteil"></p>
+    <button id="dice-wurf" class="primary" hidden>Würfeln</button>
+    <p id="dice-wartet" hidden></p>
+    <button id="dice-weiter" class="primary" hidden>Weiter</button>
+  </div>
   </div>
   <div id="detail" class="detail" hidden role="dialog" aria-modal="true" aria-label="Klassenkarte">
     <button id="detail-prev" class="nav" aria-label="Vorherige Klasse">‹</button>

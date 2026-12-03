@@ -14,6 +14,9 @@ let scene = null;       // geladene Szene (Absätze, Bild-ID, Ton-IDs)
 let shownKey = null;    // "szene:schritt", damit ein Absatz nur einmal startet
 let soundOn = localStorage.getItem("sound") !== "aus";
 let stepTimer = null;
+let animatedProbe = 0;   // ID der Probe, deren Würfel schon gerollt ist
+let shownProbe = 0;      // ID der zuletzt angezeigten Würfelprobe
+let diceTimer = null;
 let myVote = null;     // meine gewählte Option in der aktuellen Abstimmung
 
 function show(text) {
@@ -203,6 +206,73 @@ function narrate(para, done) {
   audio.play().catch((err) => { if (err.name === "NotAllowedError") finish(); else fallback(); });
 }
 
+const PROBEN_NAMEN = {
+  wahrnehmung: "Wahrnehmung", geschick: "Geschick", wissen: "Wissen", willenskraft: "Willenskraft",
+  taktik: "Taktik", sphaeren: "Sphären", standhalten: "Standhalten",
+};
+const URTEILE = { success: "Erfolg", partial: "Teilerfolg", fail: "Fehlschlag" };
+
+/** Zeigt die Würfelprobe: erst wartet sie auf den Würfler (Tippen), dann rollt der W20 und bremst ab. */
+function showDice(probe) {
+  const isHost = lastState && lastState.host === myId;
+  const mine = probe.wer_id === myId;
+  const box = $("dice");
+  const d20 = $("dice-d20");
+  if (shownProbe !== probe.id) {
+    shownProbe = probe.id;
+    stopNarration();
+    clearInterval(diceTimer);
+    clearTimeout(diceTimer);
+    clearTimeout(stepTimer);
+    box.hidden = false;
+    $("dice-weiter").hidden = true;
+    $("dice-rechnung").textContent = "";
+    $("dice-urteil").textContent = "";
+    $("dice-urteil").className = "";
+    d20.className = "d20";
+    $("dice-zahl").textContent = "?";
+    const bonus = probe.bonus_von ? ` · Bonus durch den ${probe.bonus_von}` : "";
+    $("dice-kopf").textContent =
+      `${probe.wer} würfelt auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}${bonus}`;
+  }
+  $("dice-wurf").hidden = !(probe.status === "wartet" && mine);
+  $("dice-wartet").hidden = !(probe.status === "wartet" && !mine);
+  $("dice-wartet").textContent = `${probe.wer} würfelt gleich...`;
+  if (probe.status !== "gewuerfelt" || animatedProbe === probe.id) return;
+  animatedProbe = probe.id;
+  $("dice-wurf").hidden = true;
+  $("dice-wartet").hidden = true;
+  void d20.offsetWidth;
+  d20.style.animationDuration = `${probe.dauer}ms`;
+  d20.classList.add("rollt");
+  const start = Date.now();
+  const tick = () => {
+    const t = Date.now() - start;
+    if (t < probe.dauer) {
+      $("dice-zahl").textContent = 1 + Math.floor(Math.random() * 20);
+      // Je näher das Ende, desto langsamer wechseln die Zahlen (Spannung)
+      diceTimer = setTimeout(tick, 50 + 220 * (t / probe.dauer) ** 2);
+      return;
+    }
+    $("dice-zahl").textContent = probe.wurf;
+    if (probe.kritisch === "erfolg") d20.classList.add("erfolg-krit");
+    if (probe.kritisch === "patzer") d20.classList.add("patzer");
+    const bonus = probe.bonus ? ` ${probe.bonus > 0 ? "+" : "−"} ${Math.abs(probe.bonus)}` : "";
+    $("dice-rechnung").textContent = `${probe.wurf}${bonus} = ${probe.summe}`;
+    $("dice-urteil").textContent = URTEILE[probe.ergebnis];
+    $("dice-urteil").className = probe.ergebnis;
+    $("dice-weiter").hidden = !isHost;
+    if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 3500);
+  };
+  tick();
+}
+
+/** Der Host bestätigt die Probe, danach wechselt die Szene für alle. */
+function confirmProbe(id) {
+  clearTimeout(stepTimer);
+  socket.send(JSON.stringify({ type: "probe_weiter", id }));
+}
+
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
@@ -294,6 +364,8 @@ async function renderScene(state) {
 }
 
 function render(state) {
+  if (state.probe) showDice(state.probe);
+  else { $("dice").hidden = true; clearTimeout(diceTimer); }
   if (state.scene) {
     $("menu").hidden = $("start").hidden = $("klasse").hidden = $("lobby").hidden = true;
     $("back-top").hidden = false;
@@ -406,6 +478,9 @@ $("sound").onclick = () => {
   shownKey = null;
   if (lastState) renderScene(lastState);
 };
+$("dice-wurf").onclick = () => socket.send(JSON.stringify({ type: "wuerfeln", id: shownProbe }));
+$("dice-d20").onclick = () => { if (!$("dice-wurf").hidden) $("dice-wurf").click(); };
+$("dice-weiter").onclick = () => confirmProbe(shownProbe);
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
 restore();

@@ -9,9 +9,13 @@ from pydantic import BaseModel
 
 from web.klassen import class_list, is_valid_class
 from web.rooms import RoomManager
+import os
+
+from web.proben import probe_vorbereiten, probe_wuerfeln
 from web.szenen import load_scene, paragraph_count, visible_options
 
-START_SZENE = "einleitung"
+# Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
+START_SZENE = os.environ.get("SCHATTENMOND_START", "einleitung")
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -70,7 +74,7 @@ def resolve_votes(room) -> None:
     Mehrheit gewinnt; bei Gleichstand entscheidet die Wahl des Hosts.
     """
     data = load_scene(room.scene) if room.scene else None
-    if not data or room.step < len(data["absaetze"]):
+    if room.probe is not None or not data or room.step < len(data["absaetze"]):
         return
     online = [p.id for p in room.players.values() if p.socket is not None]
     if not online or any(pid not in room.votes for pid in online):
@@ -83,6 +87,16 @@ def resolve_votes(room) -> None:
     host_vote = room.votes.get(room.host_id)
     winner = host_vote if host_vote in tied else tied[0]
     option = next(o for o in data["optionen"] if o["id"] == winner)
+    if option.get("probe"):
+        # Probe: erst würfeln und zeigen, die Szene wechselt nach der Bestätigung des Hosts
+        room.probe_zaehler += 1
+        probe = probe_vorbereiten(room, option["probe"], room.probe_zaehler)
+        if probe is not None:
+            probe["_ziel_schritt"] = option.get("ziel_schritt")
+            room.probe = probe
+            return
+        enter_scene(room, option["probe"]["ziele"]["success"])
+        return
     enter_scene(room, option["ziel"])
     if option.get("ziel_schritt") == "optionen":
         # direkt zur Auswahl der Zielszene, ohne die Absätze erneut zu erzählen
@@ -148,7 +162,22 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                   and room.scene and message.get("step") == room.step):
                 # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.
                 room.step = min(room.step + 1, paragraph_count(room.scene))
-            elif (player is not None and kind == "vote" and room.scene
+            elif (player is not None and kind == "wuerfeln" and room.probe
+                  and room.probe["status"] == "wartet" and player.id == room.probe["wer_id"]
+                  and message.get("id") == room.probe["id"]):
+                # Nur der bestimmte Würfler (Host bei Gruppenproben, sonst der Spieler selbst)
+                probe_wuerfeln(room.probe)
+            elif (player is not None and kind == "probe_weiter" and room.probe
+                  and room.probe["status"] == "gewuerfelt"
+                  and player.id == room.host_id and message.get("id") == room.probe["id"]):
+                # Der Host bestätigt: nach der Würfelanimation geht es in die Folge-Szene
+                ziel = room.probe["ziel"]
+                schritt = room.probe.get("_ziel_schritt")
+                room.probe = None
+                enter_scene(room, ziel)
+                if schritt == "optionen":
+                    room.step = paragraph_count(room.scene)
+            elif (player is not None and kind == "vote" and room.scene and room.probe is None
                   and player.id in room.players):
                 data = load_scene(room.scene)
                 allowed = {o["id"] for o in visible_options(data, room.flags)} if data else set()

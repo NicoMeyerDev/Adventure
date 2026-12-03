@@ -1,0 +1,28 @@
+{
+  "_hinweis": "Vorläufig aus den Passiven der Klassen abgeleitet; Werte bestätigt der Mechanik-Agent.",
+  "boni": {
+    "wahrnehmung": {
+      "Waldläufer": 2
+    },
+    "geschick": {
+      "Dieb": 2
+    },
+    "wissen": {
+      "Zauberer": 2,
+      "Hexenjäger": 2
+    },
+    "willenskraft": {
+      "Krieger": 2,
+      "Priester": 2
+    },
+    "taktik": {
+      "Unterstützer": 2
+    },
+    "sphaeren": {
+      "Beschwörer": 2
+    },
+    "standhalten": {
+      "Bollwerk": 2
+    }
+  }
+}
