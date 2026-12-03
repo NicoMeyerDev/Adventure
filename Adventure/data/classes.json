@@ -9,7 +9,7 @@
       "Spot"
     ],
     "ulti": "Einschreiten"
-  }
+  },
 
   "Schurke": {
     "resource": "Beweglichkeit",
@@ -17,7 +17,7 @@
     "autoattack": "",
     "actives": ["", "", ""],
     "ulti": ""
-  }
+  },
 
   "Magier": {
     "resource": "Mana",
@@ -25,7 +25,7 @@
     "autoattack": "",
     "actives": ["", "", ""],
     "ulti": ""
-  }
+  },
 
   "Priester": {
     "resource": "Mana",
@@ -33,7 +33,7 @@
     "autoattack": "",
     "actives": ["", "", ""],
     "ulti": "Letztes Gebet"
-  }
+  },
 
   "Waldläufer": {
     "resource": "Beweglichkeit",
