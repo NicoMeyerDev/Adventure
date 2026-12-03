@@ -57,3 +57,35 @@ def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> Non
             plus = max(4, -(-s["leben_max"] // 2)) + WERTE["rast_bonus"].get(p.klasse, 0)
             _heilen(s, plus)
             s["ressource"] = WERTE["ressource_max"]
+
+
+def item_bewegen(room, geber, platz, ziel_id: str, reichen: bool) -> tuple[str, str | None]:
+    """Benutzt ein Item aus dem Inventar des Gebers an einem Ziel oder reicht es weiter.
+
+    Gibt (Meldung für den Geber, Meldung für das Ziel oder None) zurück.
+    """
+    ziel = room.players.get(ziel_id)
+    inv = geber.status["inventar"] if geber.status else []
+    if ziel is None or not ziel.status or not isinstance(platz, int) or not 0 <= platz < len(inv):
+        return "Das geht gerade nicht.", None
+    item = ITEMS[inv[platz]]
+    selbst = ziel is geber
+    if reichen:
+        if selbst:
+            return "Du hast es schon.", None
+        if len(ziel.status["inventar"]) >= WERTE["plaetze"]:
+            return f"{ziel.name} hat keinen Platz im Beutel.", None
+        ziel.status["inventar"].append(inv.pop(platz))
+        return f"{item['name']} an {ziel.name} gereicht.", f"{geber.name} hat dir {item['name']} gegeben."
+    if item["art"] != "trank":
+        return "Das lässt sich nicht benutzen.", None
+    vorher = ziel.status["leben"]
+    if vorher >= ziel.status["leben_max"]:
+        return ("Dein Leben ist schon voll." if selbst else f"{ziel.name} ist unverletzt."), None
+    _heilen(ziel.status, item["heilt"])
+    inv.pop(platz)
+    plus = ziel.status["leben"] - vorher
+    if selbst:
+        return f"{item['name']} getrunken: +{plus} Leben.", None
+    return (f"{item['name']} an {ziel.name} verabreicht.",
+            f"{geber.name} hat dir {item['name']} gegeben: +{plus} Leben.")

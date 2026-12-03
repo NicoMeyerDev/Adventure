@@ -71,6 +71,16 @@ function connect(code) {
 }
 
 let lastStatus = null;
+let toastTimer = null;
+
+/** Kurze Einblendung im Spiel (die normale Meldung ist dort verdeckt). */
+function toast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 3500);
+}
 
 /** Zeigt die eigene Leiste (Leben, Ressource); Änderungen blinken kurz als +n / −n. */
 function renderStatus(s) {
@@ -90,7 +100,71 @@ function renderStatus(s) {
       lastStatus ? lastStatus.ressource : undefined);
   lastStatus = s;
   $("status").hidden = false;
+  if (panelArt) renderPanel();
 }
+
+/** Inventar (I) und Charakter (C): immer nur ein Fenster; dasselbe Kürzel schließt es wieder. */
+let panelArt = null;
+function closePanel() { panelArt = null; $("panel").hidden = true; }
+function openPanel(art) {
+  if (!lastStatus || !lastState || !lastState.scene) return;
+  if (panelArt === art) { closePanel(); return; }
+  panelArt = art;
+  renderPanel();
+}
+function renderPanel() {
+  const s = lastStatus;
+  const box = $("panel-content");
+  box.replaceChildren();
+  $("panel-title").textContent = panelArt === "inv" ? `Inventar ${s.inventar.length}/${s.plaetze}` : (myClass || "Charakter");
+  if (panelArt === "char") {
+    const c = classList.find((k) => k.name === myClass);
+    if (c) { const img = document.createElement("img"); img.src = c.karte || c.icon; img.alt = c.name; img.className = "panel-karte"; box.append(img); }
+    const p = document.createElement("p");
+    p.textContent = `Leben ${s.leben}/${s.leben_max} · ${s.ressource_name} ${s.ressource}/${s.ressource_max}`;
+    box.append(p);
+  } else {
+    for (let i = 0; i < s.plaetze; i++) {
+      const item = s.inventar[i];
+      const row = document.createElement("div");
+      row.className = "slot";
+      if (!item) { row.textContent = "– leer –"; row.classList.add("leer"); box.append(row); continue; }
+      const t = document.createElement("span");
+      t.textContent = `${item.name} – ${item.text}`;
+      row.append(t);
+      const sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Wer");
+      for (const pl of lastState.players) {
+        const o = document.createElement("option");
+        o.value = pl.id; o.textContent = pl.id === myId ? "mich" : pl.name;
+        sel.append(o);
+      }
+      sel.value = myId;
+      row.append(sel);
+      const act = (kind, label) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = () => socket.send(JSON.stringify({ type: kind, platz: i, ziel: sel.value }));
+        row.append(b);
+      };
+      if (item.art === "trank") act("benutzen", "Benutzen");
+      act("reichen", "Reichen");
+      box.append(row);
+    }
+  }
+  $("panel").hidden = false;
+}
+$("open-inv").onclick = () => openPanel("inv");
+$("open-char").onclick = () => openPanel("char");
+$("panel-close").onclick = closePanel;
+document.addEventListener("keydown", (e) => {
+  const tippt = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
+  if (e.key === "Escape") { closePanel(); return; }
+  if (tippt || e.ctrlKey || e.metaKey || e.altKey || !$("detail").hidden || !$("dice").hidden) return;
+  const k = e.key.toLowerCase();
+  if (k === "i") openPanel("inv");
+  else if (k === "c") openPanel("char");
+});
 
 function handle(msg) {
   if (msg.type === "joined") {
@@ -109,6 +183,7 @@ function handle(msg) {
     if (lastState) render(lastState);
   } else if (msg.type === "notice") {
     show(msg.message);
+    toast(msg.message);
   } else if (msg.type === "status") {
     renderStatus(msg);
   } else if (msg.type === "state") {
