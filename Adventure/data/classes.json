@@ -10,14 +10,14 @@
       "Wilde Schläge",
       "Durchbrechen"
     ],
-    "ulti": "Einschreiten",
+    "ulti": "Standarte des Krieges",
     "beschreibungen": {
       "Unerschütterlich": "+2 auf Proben gegen Schmerz, Furcht und Betäubung. Einmal pro Kapitel bleibt er trotz schwerer Verletzung auf den Beinen.",
       "Wuchtiger Schlag": "Nahkampf ohne Kosten. Bei einem Wurf mindestens 5 über DC oder bei nat 20 taumelt der Gegner.",
       "Kampfschrei": "Kosten 1. Ein Gegner schreckt zurück (Nachteil auf seinen nächsten Angriff). Außerhalb des Kampfes +2 auf Einschüchtern.",
       "Wilde Schläge": "Kosten 2. Zwei Angriffe, jeder mit -2 auf den Wurf.",
       "Durchbrechen": "Kosten 1. Türen, Barrikaden und Deckung aufbrechen, +2 auf Kraftproben.",
-      "Einschreiten": "Einmal pro Kampf. Angriff auf die größte Bedrohung mit Vorteil und +2, ein Teilerfolg zählt als Erfolg."
+      "Standarte des Krieges": "Einmal pro Kampf. Der Krieger hisst sein Kriegsbanner, spornt seine Verbündeten an und macht seinen Gegnern Angst: Verbündete werden gestärkt (+1), Gegner geschwächt (-1)."
     }
   },
   "Dieb": {
@@ -126,7 +126,7 @@
     }
   },
   "Dämonenjäger": {
-    "untertitel": "Wo das Böse haust, wartet seine Klinge",
+    "untertitel": "Schlechter der Kreaturen der Nacht",
     "kurzbeschreibung": "Düsterer Jäger mit Silber, Tränken und kaltem Blick.",
     "resource": "Elixiere",
     "passive": "Wesenkunde",
@@ -184,7 +184,7 @@
       "Schildstoß": "Nahkampf ohne Kosten, wenig Schaden. Der Gegner hat Nachteil, solange er an dir vorbei will.",
       "Spott": "Kosten 1. Ein Gegner greift bevorzugt ihn an. Ein Teilerfolg wirkt nur eine Runde.",
       "Abfangen": "Kosten 1. Ein Angriff auf einen Verbündeten trifft stattdessen ihn, mit +2 auf seine Rettungsprobe.",
-      "Schildwall": "Kosten 2. Er blockt, der erlittene Schaden wird für ihn und einen Verbündeten gemildert. Ein Teilerfolg schützt nur ihn selbst.",
+      "Schildwall": "Kosten 2. Er blockt, der erlittene Schaden wird für ihn und einen Verbündeten gemildert. Ein Teilerfolg schützt nicht ihn selbst, sondern nur einen Verbündeten.",
       "Letzte Bastion": "Einmal pro Kampf. Bis zum Kampfende kann er nicht fallen, alle Angriffe auf Verbündete gehen auf ihn und er hat Vorteil auf Blocken und Standhalten."
     }
   }
