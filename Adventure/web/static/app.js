@@ -10,6 +10,10 @@ let classesLoaded = false;
 let lastState = null;
 let classList = [];
 let detailIndex = 0;
+let scene = null;       // geladene Szene (Absätze, Bild-ID, Ton-IDs)
+let shownKey = null;    // "szene:schritt", damit ein Absatz nur einmal startet
+let soundOn = localStorage.getItem("sound") !== "aus";
+let stepTimer = null;
 
 function show(text) {
   $("message").textContent = text;
@@ -147,7 +151,90 @@ function openDetail(i) {
 
 function closeDetail() { $("detail").hidden = true; }
 
+/** Lädt eine Szene einmal vom Server. */
+async function loadScene(id) {
+  if (scene && scene.id === id) return scene;
+  try {
+    const res = await fetch(`/api/scenes/${id}`);
+    if (!res.ok) throw new Error();
+    scene = await res.json();
+    return scene;
+  } catch {
+    show("Verbindung unterbrochen, bitte erneut versuchen.");
+    return null;
+  }
+}
+
+/** Stoppt Sprecher und Timer des aktuellen Absatzes. */
+function stopNarration() {
+  clearTimeout(stepTimer);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+/** Erzähler: erst fertige Sprachdatei (Ton-ID), sonst Browser-Stimme. Ruft done() am Ende. */
+function narrate(para, done) {
+  const audio = new Audio(`/static/audio/${para.ton}.mp3`);
+  let finished = false;
+  const finish = () => { if (!finished) { finished = true; done(); } };
+  const fallback = () => {
+    if (!("speechSynthesis" in window)) return finish();
+    const u = new SpeechSynthesisUtterance(para.sprechtext || para.text);
+    u.lang = "de-DE";
+    u.rate = 0.9;
+    u.onend = finish;
+    u.onerror = finish;
+    speechSynthesis.speak(u);
+  };
+  audio.onended = finish;
+  audio.onerror = fallback;
+  audio.play().catch((err) => { if (err.name === "NotAllowedError") finish(); else fallback(); });
+}
+
+/** Zeigt die Szene; nur der Host blättert, der Erzähler schaltet automatisch weiter. */
+async function renderScene(state) {
+  const data = await loadScene(state.scene);
+  if (!data) return;
+  const el = $("scene");
+  const total = data.absaetze.length;
+  const isHost = state.host === myId;
+  el.hidden = false;
+  el.style.backgroundImage = `url("/static/img/szenen/${data.bild}.jpg")`;
+  $("scene-title").textContent = data.titel;
+  $("scene-next").hidden = !isHost;
+  $("sound").textContent = soundOn ? "Ton an" : "Ton aus";
+  const key = `${state.scene}:${state.step}`;
+  if (key === shownKey) return;
+  shownKey = key;
+  stopNarration();
+  const text = $("scene-text");
+  const atEnd = state.step >= total;
+  const para = data.absaetze[Math.min(state.step, total - 1)];
+  text.classList.add("aus");
+  setTimeout(() => {
+    text.textContent = atEnd ? "Fortsetzung folgt..." : para.text;
+    text.classList.remove("aus");
+  }, 250);
+  const last = state.step === total - 1;
+  $("scene-next").textContent = last ? data.weiter_text : "Weiter";
+  $("scene-next").hidden = !isHost || atEnd;
+  if (atEnd) return;
+  const next = () => {
+    if (isHost && !last) socket.send(JSON.stringify({ type: "advance", step: state.step }));
+  };
+  if (soundOn) narrate(para, next);
+  else if (isHost && !last) stepTimer = setTimeout(next, Math.max(6000, para.text.length * 70));
+}
+
 function render(state) {
+  if (state.scene) {
+    $("menu").hidden = $("start").hidden = $("klasse").hidden = $("lobby").hidden = true;
+    $("back-top").hidden = false;
+    $("message").textContent = "";
+    renderScene(state);
+    return;
+  }
+  $("scene").hidden = true;
+  shownKey = null;
   $("menu").hidden = true;
   $("back-top").hidden = false;
   $("start").hidden = true;
@@ -239,6 +326,17 @@ $("change-class").onclick = () => {
   if (isReady) { isReady = false; socket.send(JSON.stringify({ type: "ready", ready: false })); }
   changingClass = true;
   render(lastState);
+};
+$("scene-next").onclick = () => {
+  stopNarration();
+  socket.send(JSON.stringify({ type: "advance", step: lastState.step }));
+};
+$("sound").onclick = () => {
+  soundOn = !soundOn;
+  localStorage.setItem("sound", soundOn ? "an" : "aus");
+  if (!soundOn) stopNarration();
+  shownKey = null;
+  if (lastState) renderScene(lastState);
 };
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
