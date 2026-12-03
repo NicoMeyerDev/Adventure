@@ -7,7 +7,7 @@ CLASSES_FILE = Path(__file__).parent.parent / "data" / "classes.json"
 IMG_DIR = Path(__file__).parent / "static" / "img" / "klassen"
 IMG_URL = "/static/img/klassen"
 SLUG = {"Waldläufer": "waldlaeufer", "Unterstützer": "unterstuetzer",
-        "Dämonenjäger": "daemonenjaeger", "Beschwörer": "beschwoerer"}
+        "Hexenjäger": "hexenjaeger", "Beschwörer": "beschwoerer"}
 
 def _slug(name: str) -> str:
     """Gibt den Dateinamen-Teil einer Klasse zurück (ohne Umlaute, klein)."""

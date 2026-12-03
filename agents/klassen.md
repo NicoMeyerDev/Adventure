@@ -11,7 +11,7 @@
 - Magier: viel Crowd Control, Essen herbeizaubern, Runen lesen
 - Tank: hält Gegner auf sich und schützt die Gruppe (Entwurf)
 - Unterstützer: reine Unterstützung durch Taktik, Verstärkung und Hilfsmittel (Entwurf)
-- Dämonenjäger: düsterer Hexer im Stil von Geralt von Riva (Entwurf)
+- Hexenjäger: düsterer Hexer im Stil von Geralt von Riva (Entwurf)
 - Beschwörer: arbeitet mit Beschwörung (Entwurf)
 
 **Aufgabe:** Du gehst zuerst alle Klassen durch und nimmst den Krieger als Maßstab für Umfang und Tiefe. Du sagst Nico ehrlich, ob die Klassen rund sind: Ressource, Passive, Autoangriff, aktive Fähigkeiten und Ultimate, auch in ihrem Zusammenspiel in der Gruppe. Danach schlägst du fehlende oder überarbeitete Klassen vor. Die Klassen Tank und Krieger sowie Priester und Unterstützer grenzt du klar voneinander ab, damit es keine Überschneidungen gibt.
