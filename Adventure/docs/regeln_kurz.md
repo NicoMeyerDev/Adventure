@@ -1,4 +1,4 @@
-# Schattenmondtal: Regelvorschlag "Aufbruch" (Entwurf, wartet auf Freigabe durch Nico)
+# Schattenmondtal: Regelvorschlag "Aufbruch" (freigegeben von Nico am 03.12.2026)
 
 Grundlage: `classes.json`, `engine/checks.py`, `engine/dice.py`. `resources.py`, `states.py`, `item.py`, `item.json`, `states.json` sind noch leer, hier gibt es keinen Bestand, an den man sich halten müsste.
 
