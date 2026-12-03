@@ -19,7 +19,9 @@ def load_scene(scene_id: str) -> dict | None:
 
 def visible_options(scene: dict, flags: list[str]) -> list[dict]:
     """Optionen der Szene, die wegen gesetzter Merkpunkte nicht verborgen sind."""
-    return [o for o in scene.get("optionen", []) if o.get("verborgen_wenn") not in flags]
+    return [o for o in scene.get("optionen", [])
+            if o.get("verborgen_wenn") not in flags
+            and all(f in flags for f in o.get("sichtbar_wenn", []))]
 
 
 def paragraph_count(scene_id: str) -> int:
