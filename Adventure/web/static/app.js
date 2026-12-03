@@ -190,8 +190,8 @@ function narrate(para, done) {
     const u = new SpeechSynthesisUtterance(para.sprechtext || para.text);
     u.lang = "de-DE";
     u.voice = bestVoice();
-    u.rate = 0.72;   // langsam und bedächtig
-    u.pitch = 0.45;  // tief und düster
+    u.rate = 0.55;   // sehr langsam und bedächtig
+    u.pitch = 0.1;    // so tief wie möglich
     u.onend = finish;
     u.onerror = finish;
     speechSynthesis.speak(u);
