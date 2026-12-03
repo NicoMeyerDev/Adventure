@@ -17,7 +17,7 @@
       "Kampfschrei": "Kosten 1. Ein Gegner schreckt zurück (Nachteil auf seinen nächsten Angriff). Außerhalb des Kampfes +2 auf Einschüchtern.",
       "Wilde Schläge": "Kosten 2. Zwei Angriffe, jeder mit -2 auf den Wurf.",
       "Durchbrechen": "Kosten 1. Türen, Barrikaden und Deckung aufbrechen, +2 auf Kraftproben.",
-      "Standarte des Krieges": "Einmal pro Kampf. Der Krieger hisst sein Kriegsbanner, spornt seine Verbündeten an und macht seinen Gegnern Angst: Verbündete werden gestärkt (+1), Gegner geschwächt (-1)."
+      "Standarte des Krieges": "Einmal pro Kapitel. Der Krieger hisst sein Kriegsbanner, spornt seine Verbündeten an und macht seinen Gegnern Angst: Verbündete werden gestärkt (+1), Gegner geschwächt (-1)."
     }
   },
   "Dieb": {
@@ -121,7 +121,7 @@
       "Schleuderwurf": "Schwacher Fernangriff ohne Kosten mit Schleuder oder Wurfmesser.",
       "Schlachtplan": "Kosten 2. Ein Verbündeter erhält Vorteil auf seine nächste Probe, bei einem Teilerfolg nur +2.",
       "Ausrüsten": "Kosten 1. Ein Verbündeter erhält ein passendes Hilfsmittel (Seil, Öl, Fackel, Keil): +2 auf die nächste Probe, bei der es helfen kann.",
-      "Heiltrank reichen": "Kosten 1. Ein Verbündeter trinkt einen Trank aus dem Vorrat und erholt sich leicht. Jeder Trank ist ein Verbrauchsgut und aus.",
+      "Heiltrank reichen": "Kosten 1 Vorrat. Ein Verbündeter trinkt einen Trank aus dem Vorrat und erholt 3 Leben. Das kostet keinen Inventarplatz und keinen Trank aus dem Beutel.",
       "Wendepunkt": "Einmal pro Kapitel. Die ganze Gruppe erhält für eine Runde Vorteil auf alle Proben, ein Teilerfolg zählt als Erfolg."
     }
   },
@@ -180,12 +180,12 @@
     ],
     "ulti": "Letzte Bastion",
     "beschreibungen": {
-      "Eiserne Haut": "Nach einem erfolgreichen Block ist die nächste Probe zum Standhalten um +2 erleichtert. In engen Gängen und an Türen kann er Gegner allein aufhalten.",
+      "Eiserne Haut": "+2 auf Proben zum Standhalten. Nach einem erfolgreichen Block ist auch die nächste Probe zum Standhalten um +2 erleichtert. In engen Gängen und an Türen kann er Gegner allein aufhalten.",
       "Schildstoß": "Nahkampf ohne Kosten, wenig Schaden. Der Gegner hat Nachteil, solange er an dir vorbei will.",
       "Spott": "Kosten 1. Ein Gegner greift bevorzugt ihn an. Ein Teilerfolg wirkt nur eine Runde.",
       "Abfangen": "Kosten 1. Ein Angriff auf einen Verbündeten trifft stattdessen ihn, mit +2 auf seine Rettungsprobe.",
       "Schildwall": "Kosten 2. Er blockt, der erlittene Schaden wird für ihn und einen Verbündeten gemildert. Ein Teilerfolg schützt nicht ihn selbst, sondern nur einen Verbündeten.",
-      "Letzte Bastion": "Einmal pro Kampf. Bis zum Kampfende kann er nicht fallen, alle Angriffe auf Verbündete gehen auf ihn und er hat Vorteil auf Blocken und Standhalten."
+      "Letzte Bastion": "Einmal pro Kapitel. Bis zum Kampfende kann er nicht fallen, alle Angriffe auf Verbündete gehen auf ihn und er hat Vorteil auf Blocken und Standhalten."
     }
   }
 }
