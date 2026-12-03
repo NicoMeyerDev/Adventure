@@ -171,6 +171,15 @@ function stopNarration() {
   if ("speechSynthesis" in window) speechSynthesis.cancel();
 }
 
+/** Wählt die beste deutsche Stimme des Geräts (natürliche/online-Stimmen zuerst, männliche bevorzugt). */
+function bestVoice() {
+  const de = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("de"));
+  const score = (v) => (/natural|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0)
+    + (/conrad|killian|florian|stefan|markus|male|hans|jonas/i.test(v.name) ? 3 : 0);
+  return de.sort((a, b) => score(b) - score(a))[0] || null;
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
 /** Erzähler: erst fertige Sprachdatei (Ton-ID), sonst Browser-Stimme. Ruft done() am Ende. */
 function narrate(para, done) {
   const audio = new Audio(`/static/audio/${para.ton}.mp3`);
@@ -180,7 +189,9 @@ function narrate(para, done) {
     if (!("speechSynthesis" in window)) return finish();
     const u = new SpeechSynthesisUtterance(para.sprechtext || para.text);
     u.lang = "de-DE";
-    u.rate = 0.9;
+    u.voice = bestVoice();
+    u.rate = 0.72;   // langsam und bedächtig
+    u.pitch = 0.45;  // tief und düster
     u.onend = finish;
     u.onerror = finish;
     speechSynthesis.speak(u);
