@@ -4,59 +4,64 @@
   "bild": "aufbruch_gauner",
   "absaetze": [
     {
-      "text": "Am Fuß der Stadtmauer, wo der Weg in den Wald abbiegt, steht ein Karren im Nebel. Dahinter lehnt ein Gauner im geflickten Mantel, schmierig lächelnd, und winkt euch mit zwei Fingern heran.",
-      "sprechtext": "Am Fuß der Stadtmauer, wo der Weg in den Wald abbiegt, steht ein Karren im Nebel. Dahinter lehnt ein Gauner im geflickten Mantel, schmierig lächelnd, und winkt euch mit zwei Fingern heran.",
+      "text": "Am Fuß der Stadtmauer, wo der Weg in den Wald abbiegt, steht ein Handkarren im Nebel. Dahinter lehnt ein Mann im geflickten Mantel und lächelt, als hätte er es geübt. Er winkt zu auffällig und versteckt sich dabei hinter einem Eimer.",
+      "sprechtext": "Am Fuß der Stadtmauer, wo der Weg in den Wald abbiegt, steht ein Handkarren im Nebel. Dahinter lehnt ein Mann im geflickten Mantel und lächelt, als hätte er es geübt. Er winkt zu auffällig und versteckt sich dabei hinter einem Eimer.",
       "ton": "aufbruch_gauner_01"
     },
     {
-      "text": "„Reisende ins Tal, ja? Dachte ich mir.“ Er klappt eine Kiste auf. Darin liegen Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Meine beste Ware, fast ehrlich erworben. Jeder Wurf ein kleiner Befehl an die Welt.“",
-      "sprechtext": "„Reisende ins Tal, ja? Dachte ich mir.“ Er klappt eine Kiste auf. Darin liegen Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Meine beste Ware, fast ehrlich erworben. Jeder Wurf ein kleiner Befehl an die Welt.“",
+      "text": "„Reisende ins Tal? Keine Sorge, ich verkaufe nichts mehr.“ Er räuspert sich verlegen. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
+      "sprechtext": "„Reisende ins Tal? Keine Sorge, ich verkaufe nichts mehr.“ Er räuspert sich verlegen. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
       "ton": "aufbruch_gauner_02"
     },
     {
-      "text": "„Es ist einfach. Ihr wollt etwas schaffen, ein Schloss, einen Sprung, einen Feind, der nicht fallen will? Dann wirft die Welt einen Zwanziger. Erreicht er das Ziel, gelingt es. Bleibt er knapp darunter, gelingt es halb, mit Preis.“",
-      "sprechtext": "„Es ist einfach. Ihr wollt etwas schaffen, ein Schloss, einen Sprung, einen Feind, der nicht fallen will? Dann wirft die Welt einen Zwanziger. Erreicht er das Ziel, gelingt es. Bleibt er knapp darunter, gelingt es halb, mit Preis.“",
+      "text": "„Ich bin einfach zu schlecht darin, ich gebe es auf. Der Bäcker am Markt nimmt mich als Lehrling, und morgen fahre ich Mehl aus, wenn der Esel mich lässt.“ Er tätschelt den Karren. „Ehrliche Arbeit! Meine Hände riechen nach Brot statt nach Ärger.“",
+      "sprechtext": "„Ich bin einfach zu schlecht darin, ich gebe es auf. Der Bäcker am Markt nimmt mich als Lehrling, und morgen fahre ich Mehl aus, wenn der Esel mich lässt.“ Er tätschelt den Karren. „Ehrliche Arbeit! Meine Hände riechen nach Brot statt nach Ärger.“",
       "ton": "aufbruch_gauner_03"
     },
     {
-      "text": "„Was ihr könnt, zählt obendrauf. Wer so etwas im Blut hat, bekommt ein paar Punkte geschenkt. Schaut die Gruppe gemeinsam in eine Richtung, würfelt einer für alle. Seid ihr aber allein am Abgrund, halte ich den Würfel nicht für euch. Den werft ihr selbst.“",
-      "sprechtext": "„Was ihr könnt, zählt obendrauf. Wer so etwas im Blut hat, bekommt ein paar Punkte geschenkt. Schaut die Gruppe gemeinsam in eine Richtung, würfelt einer für alle. Seid ihr aber allein am Abgrund, halte ich den Würfel nicht für euch. Den werft ihr selbst.“",
+      "text": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ohne Handel.“",
+      "sprechtext": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ohne Handel.“",
       "ton": "aufbruch_gauner_04"
     },
     {
-      "text": "„Und eine Eins? Ach. Die Welt hat ihren Humor.“ Er schüttelt die Würfel in der hohlen Hand. Sie klingen wie Zähne in einem Beutel.",
-      "sprechtext": "„Und eine Eins? Ach. Die Welt hat ihren Humor.“ Er schüttelt die Würfel in der hohlen Hand. Sie klingen wie Zähne in einem Beutel.",
+      "text": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Wollt ihr ein Schloss knacken, einen Sprung wagen oder einen Feind bezwingen, fällt ein Zwanziger. Erreicht er das Ziel, gelingt es, und bleibt er knapp darunter, gelingt es mit Preis.“",
+      "sprechtext": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Wollt ihr ein Schloss knacken, einen Sprung wagen oder einen Feind bezwingen, fällt ein Zwanziger. Erreicht er das Ziel, gelingt es, und bleibt er knapp darunter, gelingt es mit Preis.“",
       "ton": "aufbruch_gauner_05"
+    },
+    {
+      "text": "„Euer Können zählt als Bonus obendrauf. Bei Gruppenproben würfelt der Host für alle, bei Einzelproben wirft jeder selbst.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+      "sprechtext": "„Euer Können zählt als Bonus obendrauf. Bei Gruppenproben würfelt der Host für alle, bei Einzelproben wirft jeder selbst.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+      "ton": "aufbruch_gauner_06"
     }
   ],
   "setzt": [
     "hat_wuerfel"
   ],
-  "gruppenhinweis": "Sprecht euch ab: Wie geht ihr mit dem Gauner um? Feilschen, ein Versprechen oder Misstrauen? Die Würfel bekommt ihr in jedem Fall.",
+  "gruppenhinweis": "Sprecht euch ab: Wie reagiert ihr auf das Geschenk des Gauners? Die Würfel bekommt ihr in jedem Fall.",
   "optionen": [
     {
-      "id": "feilschen",
-      "text": "Feilschen und ihm eine Münze für die Würfel geben",
+      "id": "annehmen",
+      "text": "Die Würfel dankend annehmen",
       "ziel": "aufbruch_waldweg",
-      "folge": "Der Gauner grinst und schlägt ein. Die Würfel gehören euch.",
+      "folge": "„Gern geschehen. Behandelt sie besser, als ich es konnte.“ Er winkt euch strahlend nach.",
       "setzt": [
-        "gauner_bezahlt"
+        "gauner_dank"
       ]
     },
     {
-      "id": "gefallen",
-      "text": "Ihm einen Gefallen versprechen",
+      "id": "glueck",
+      "text": "Ihm Glück für seine ehrliche Arbeit wünschen",
       "ziel": "aufbruch_waldweg",
-      "folge": "„Ein Versprechen wiegt mehr als Gold“, sagt er. Er wird euch daran erinnern.",
+      "folge": "Er schnieft gerührt. „Das hat mir noch nie jemand gesagt. Ich schicke euch ein Brot, falls ich je wieder Mehl finde.“",
       "setzt": [
-        "gauner_gefallen"
+        "gauner_gluecks"
       ]
     },
     {
-      "id": "zurede",
-      "text": "Ihn zur Rede stellen: Woher stammen diese Würfel?",
+      "id": "misstrauisch",
+      "text": "Misstrauisch nachfragen, was an den Würfeln besonders ist",
       "ziel": "aufbruch_waldweg",
-      "folge": "Sein Lächeln gefriert kurz. Er gibt sie euch trotzdem, mit einer Warnung.",
+      "folge": "Sein Lächeln zuckt kurz. „Nur, dass sie nie ganz zufällig fallen. Das ist alles, ich schwöre.“ Ihr nehmt sie trotzdem mit.",
       "setzt": [
         "gauner_misstrauisch"
       ]
