@@ -39,7 +39,19 @@
       "ton": "einleitung_07"
     }
   ],
-  "optionen": [],
-  "weiter_text": "Ins Tal aufbrechen",
-  "naechste_szene": null
+  "optionen": [
+    {
+      "id": "folgen",
+      "text": "Dem Hauptmann folgen",
+      "ziel": "befragung",
+      "folge": "Ihr hört die Rückkehrer an und erfahrt, was sie erlebt haben."
+    },
+    {
+      "id": "aufbrechen",
+      "text": "Ohne Gespräch aufbrechen",
+      "ziel": "kreuzung",
+      "folge": "Ihr brecht sofort auf und wisst nichts über das, was im Tal wartet."
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wollt ihr hören, was die Rückkehrer erlebt haben, oder gleich aufbrechen?"
 }
