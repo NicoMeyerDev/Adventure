@@ -1,0 +1,45 @@
+{
+  "id": "einleitung",
+  "titel": "Vor den Toren",
+  "bild": "einleitung",
+  "absaetze": [
+    {
+      "text": "Vor den mächtigen Mauern der königlichen Hauptstadt sammelt sich eine kleine Gruppe Abenteurer. Fackeln werfen tanzende Schatten auf grauen Stein. Hinter euch fällt das Tor ins Schloss.",
+      "sprechtext": "Vor den mächtigen Mauern der Hauptstadt sammelt ihr euch. Fackeln werfen tanzende Schatten auf grauen Stein. Hinter euch fällt das Tor ins Schloss.",
+      "ton": "einleitung_01"
+    },
+    {
+      "text": "Der Lärm der Stadt verklingt. Vor euch liegt nur noch die Wildnis, still und schwarz unter dem Vollmond.",
+      "sprechtext": "Der Lärm der Stadt verklingt. Vor euch liegt nur noch die Wildnis, still und schwarz, unter dem Licht des Vollmonds.",
+      "ton": "einleitung_02"
+    },
+    {
+      "text": "Ihr seid gekommen für Ruhm, Gold und Antworten. Für Monster, vergessene Rätsel und verborgene Schätze, so wie schon viele vor euch.",
+      "sprechtext": "Ihr seid gekommen für Ruhm, Gold und Antworten. Für Monster, vergessene Rätsel und verborgene Schätze. So wie schon viele vor euch.",
+      "ton": "einleitung_03"
+    },
+    {
+      "text": "Königliche Wächter treten aus dem Fackellicht. Auf ihren Rüstungen prangt das Wappen der Krone, doch ihre Gesichter sind ernst. Sie sprechen vom Schattenmondtal, einem Landstrich jenseits der bekannten Wege.",
+      "sprechtext": "Königliche Wächter treten aus dem Fackellicht. Auf ihren Rüstungen prangt das Wappen der Krone, doch ihre Gesichter sind ernst. Sie sprechen vom Schattenmondtal, einem Landstrich jenseits der bekannten Wege.",
+      "ton": "einleitung_04"
+    },
+    {
+      "text": "Ein Erkundungstrupp wurde entsandt. Nur wenige kehrten zurück. Und die, die zurückkamen, waren nicht mehr dieselben.",
+      "sprechtext": "Ein Erkundungstrupp wurde ins Tal entsandt. Nur wenige kehrten zurück. Und die, die zurückkamen, waren nicht mehr dieselben.",
+      "ton": "einleitung_05"
+    },
+    {
+      "text": "Euer Auftrag ist klar: Dringt ins Schattenmondtal vor, findet das Artefakt aus den alten Berichten und bringt es dem König. Was es ist, weiß niemand. Nur, dass es in den Händen der Krone besser aufgehoben ist als dort draußen.",
+      "sprechtext": "Euer Auftrag ist klar. Dringt ins Schattenmondtal vor, findet das Artefakt aus den alten Berichten und bringt es dem König. Was es ist, weiß niemand. Nur, dass es in den Händen der Krone besser aufgehoben ist als dort draußen.",
+      "ton": "einleitung_06"
+    },
+    {
+      "text": "Damit beginnt eure Reise. Was euch erwartet, liegt im Dunkeln.",
+      "sprechtext": "Damit beginnt eure Reise. Was euch erwartet, liegt im Dunkeln.",
+      "ton": "einleitung_07"
+    }
+  ],
+  "optionen": [],
+  "weiter_text": "Ins Tal aufbrechen",
+  "naechste_szene": null
+}

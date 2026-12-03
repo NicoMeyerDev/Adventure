@@ -9,6 +9,9 @@ from pydantic import BaseModel
 
 from web.klassen import class_list, is_valid_class
 from web.rooms import RoomManager
+from web.szenen import load_scene, paragraph_count
+
+START_SZENE = "einleitung"
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -31,6 +34,15 @@ def create_room(request: RoomRequest) -> dict:
 def classes() -> list[dict]:
     """Gibt alle wählbaren Klassen mit kurzem Teaser zurück."""
     return class_list()
+
+
+@app.get("/api/scenes/{scene_id}")
+def scene(scene_id: str) -> dict:
+    """Gibt eine Szene (Absätze, Bild-ID, Ton-IDs) zurück."""
+    data = load_scene(scene_id)
+    if data is None:
+        raise HTTPException(status_code=404, detail="Szene nicht gefunden")
+    return data
 
 
 @app.get("/api/rooms/{code}")
@@ -96,6 +108,12 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                 player.ready = bool(message.get("ready")) and player.klasse is not None
             elif player is not None and kind == "start" and player.id == room.host_id:
                 room.started = all(p.ready for p in room.players.values()) and bool(room.players)
+                if room.started and room.scene is None and load_scene(START_SZENE):
+                    room.scene, room.step = START_SZENE, 0
+            elif (player is not None and kind == "advance" and player.id == room.host_id
+                  and room.scene and message.get("step") == room.step):
+                # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.
+                room.step = min(room.step + 1, paragraph_count(room.scene))
 
             if is_table or player is not None:
                 manager.save(room)
