@@ -1,7 +1,7 @@
 {
   "id": "befragung_reglos",
   "titel": "Der Reglose",
-  "bild": "befragung_raum",
+  "bild": "befragung_reglos",
   "setzt": [
     "befragt_reglos"
   ],

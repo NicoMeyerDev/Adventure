@@ -1,5 +1,5 @@
 // Service Worker: legt die App-Hülle im Cache ab, API und WebSocket laufen immer online.
-const CACHE = "schattenmond-v24";
+const CACHE = "schattenmond-v25";
 const SHELL = ["/", "/static/style.css", "/static/app.js", "/static/manifest.json", "/static/icon.svg"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))));
