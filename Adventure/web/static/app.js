@@ -149,12 +149,12 @@ function closeDetail() { $("detail").hidden = true; }
 
 function render(state) {
   $("menu").hidden = true;
+  $("back-top").hidden = false;
   $("start").hidden = true;
   const picking = !myClass || changingClass;
   $("klasse").hidden = !picking;
   if (!picking) closeDetail();
   $("lobby").hidden = picking;
-  $("class-cancel").hidden = !myClass;
   if (picking) {
     show("");
     loadClasses();
@@ -174,6 +174,7 @@ function showMenu() {
   $("lobby").hidden = true;
   $("klasse").hidden = true;
   $("menu").hidden = false;
+  $("back-top").hidden = true;
 }
 
 /** Nach dem Neuladen: zurück in den letzten Raum, falls er noch existiert. */
@@ -193,7 +194,8 @@ async function restore() {
   }
 }
 
-document.querySelectorAll(".leave").forEach((btn) => btn.onclick = () => {
+/** Verlässt den Raum und geht zurück ins Startmenü. */
+function leaveRoom() {
   const code = roomCode;
   roomCode = null;
   localStorage.removeItem("room");
@@ -204,9 +206,15 @@ document.querySelectorAll(".leave").forEach((btn) => btn.onclick = () => {
   changingClass = false;
   showMenu();
   show("");
-});
-$("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("name").focus(); };
-$("back").onclick = () => { $("start").hidden = true; $("menu").hidden = false; show(""); };
+}
+
+/** Der Zurück-Button oben links geht je nach Seite einen Schritt zurück. */
+$("back-top").onclick = () => {
+  if (!$("start").hidden) { showMenu(); show(""); }
+  else if (changingClass) { changingClass = false; render(lastState); }
+  else leaveRoom();
+};
+$("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("back-top").hidden = false; $("name").focus(); };
 $("create").onclick = createRoom;
 $("join").onclick = joinRoom;
 $("ready").onclick = () => {
@@ -232,7 +240,6 @@ $("change-class").onclick = () => {
   changingClass = true;
   render(lastState);
 };
-$("class-cancel").onclick = () => { changingClass = false; render(lastState); };
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
 restore();

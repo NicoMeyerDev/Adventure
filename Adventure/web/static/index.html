@@ -12,6 +12,7 @@
 <body>
   <div class="stage">
   <main>
+    <button id="back-top" class="secondary back" hidden>‹ Zurück</button>
     <header>
       <img class="moon" src="/static/icon.svg" alt="" width="64" height="64">
       <h1>Schattenmondtal</h1>
@@ -32,22 +33,20 @@
         <input id="code" placeholder="RAUMCODE" maxlength="5" autocomplete="off">
         <button id="join">Beitreten</button>
       </div>
-      <button id="back" class="link">Zurück</button>
     </section>
 
     <section id="klasse" hidden>
       <p class="hint">Wähle deine Klasse. Jede Klasse darf nur einmal gewählt werden – sprecht euch in der Gruppe ab.</p>
       <div id="classes" class="classes"></div>
-      <button id="class-cancel" class="link" hidden>Zurück</button>
-      <button class="link leave">Raum verlassen</button>
     </section>
 
     <section id="lobby" hidden>
       <p class="code-label">Raumcode<strong id="room-code"></strong></p>
       <ul id="players"></ul>
-      <button id="ready" class="secondary">Bereit</button>
-      <button id="change-class" class="link">Klasse ändern</button>
-      <button class="link leave">Raum verlassen</button>
+      <div class="actions">
+        <button id="ready" class="secondary">Bereit</button>
+        <button id="change-class" class="link">Klasse ändern</button>
+      </div>
       <button id="begin" class="primary" hidden>Spiel starten</button>
     </section>
 
