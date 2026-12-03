@@ -1,0 +1,9 @@
+{
+  "name": "Schattenmondtal",
+  "short_name": "Schattenmond",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14101c",
+  "theme_color": "#14101c",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

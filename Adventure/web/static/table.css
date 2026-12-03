@@ -1,0 +1,5 @@
+/* Tisch-Ansicht: große Schrift für den TV */
+body.table { font-size: 1.75rem; text-align: center; }
+body.table main { max-width: 60rem; }
+.big-code { font-size: 6rem; letter-spacing: .3em; color: var(--accent); margin: 1rem 0 2rem; }
+body.table li { font-size: 2rem; }
