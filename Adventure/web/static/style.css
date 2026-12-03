@@ -117,7 +117,7 @@ li.offline { opacity: .55; }
 .detail { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; background: rgba(5, 3, 10, .88); animation: einblenden .2s ease-out; }
 .detail[hidden] { display: none; }
 .detail-body { display: grid; gap: .6rem; justify-items: center; max-width: min(92vw, 60rem); }
-.detail-body img { max-width: 100%; max-height: 62vh; border-radius: .5rem; box-shadow: 0 0 2rem rgba(139, 92, 246, .35); }
+.detail-body img { max-width: 100%; max-height: calc(100vh - 11rem); border-radius: .5rem; box-shadow: 0 0 2rem rgba(139, 92, 246, .35); }
 .detail-body p { margin: 0; text-align: center; color: var(--muted); font-style: italic; min-height: 1.2rem; }
 #detail-note { color: var(--gold); font-style: normal; }
 .detail-actions { display: flex; gap: .75rem; }
