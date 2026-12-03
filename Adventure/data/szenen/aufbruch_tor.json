@@ -37,7 +37,7 @@
     {
       "id": "weiter",
       "text": "Dem Weg in den Wald folgen",
-      "ziel": "aufbruch_haendler",
+      "ziel": "aufbruch_gauner",
       "folge": "Ihr lasst die Mauern hinter euch."
     }
   ],

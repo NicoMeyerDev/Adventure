@@ -1,8 +1,8 @@
 STILSATZ: Dark fantasy illustration, painterly digital art, moody low-key lighting, deep shadows, desaturated cold blues and greys with warm torch-orange accents, high detail, cinematic composition, no text, no watermark, no modern elements.
 
-Bild-ID: aufbruch_haendler (16:9, widescreen)
+Bild-ID: kreuzung_haendler (16:9, widescreen)
 
 Prompt:
-A shady travelling merchant in a patched hooded coat leaning on a rickety cart at the foot of a grey city wall at dawn, mist around the wheels. He holds an open wooden crate full of dark bone dice with silver numbers faintly glowing. A sly crooked grin half in shadow. A small group of adventurers in the background, listening. Mysterious, slightly sinister, bargain-in-the-fog mood. 16:9 aspect ratio.
+A lanky travelling potion seller at the edge of a forest road crossing, his crooked-roofed cart hung with lanterns and dubious glowing bottles, holding out a cloudy flask with a hopeful grin. Dusk, thin mist, a worn signpost behind him. Slightly comic, quirky, still dark and moody. 16:9 aspect ratio.
 
 Dark fantasy illustration, painterly digital art, moody low-key lighting, deep shadows, desaturated cold blues and greys with warm torch-orange accents, high detail, cinematic composition, no text, no watermark, no modern elements.

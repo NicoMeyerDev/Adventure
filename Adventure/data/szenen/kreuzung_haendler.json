@@ -1,0 +1,45 @@
+{
+  "id": "kreuzung_haendler",
+  "titel": "Der Händler am Wegrand",
+  "bild": "kreuzung_haendler",
+  "absaetze": [
+    {
+      "text": "Am Wegrand, halb im Gebüsch, steht ein Karren mit schiefem Dach. Ein dürrer Händler schwenkt eine Laterne, an der drei Fläschchen baumeln, und ruft euch zu, als wärt ihr alte Freunde.",
+      "sprechtext": "Am Wegrand, halb im Gebüsch, steht ein Karren mit schiefem Dach. Ein dürrer Händler schwenkt eine Laterne, an der drei Fläschchen baumeln, und ruft euch zu, als wärt ihr alte Freunde.",
+      "ton": "kreuzung_haendler_01"
+    },
+    {
+      "text": "„Tränke, die wirken! Meistens! Der letzte Kunde hat sich nicht beschwert.“ Er hält euch eine trübe Flasche hin, in der etwas schwimmt, das hoffentlich Kräuter sind. „Ein Schluck umsonst, ich bin ja kein Unmensch.“",
+      "sprechtext": "„Tränke, die wirken! Meistens! Der letzte Kunde hat sich nicht beschwert.“ Er hält euch eine trübe Flasche hin, in der etwas schwimmt, das hoffentlich Kräuter sind. „Ein Schluck umsonst, ich bin ja kein Unmensch.“",
+      "ton": "kreuzung_haendler_02"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wer traut sich, den Schluck zu nehmen?",
+  "optionen": [
+    {
+      "id": "probieren",
+      "text": "Einen Schluck probieren",
+      "folge": "Wer trinkt, braucht Willen und einen starken Magen.",
+      "probe": {
+        "art": "willenskraft",
+        "schwierigkeit": "leicht",
+        "modus": "einzel",
+        "ziele": {
+          "success": "kreuzung_haendler_gut",
+          "partial": "kreuzung_haendler_gut",
+          "fail": "kreuzung_haendler_schlecht"
+        }
+      }
+    },
+    {
+      "id": "ablehnen",
+      "text": "Dankend ablehnen",
+      "ziel": "kreuzung",
+      "ziel_schritt": "optionen",
+      "folge": "„Eure Entscheidung. Der Trank läuft nicht weg“, ruft er euch nach.",
+      "setzt": [
+        "haendler_besucht"
+      ]
+    }
+  ]
+}

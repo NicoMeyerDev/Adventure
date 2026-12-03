@@ -1,0 +1,33 @@
+{
+  "id": "kreuzung_haendler_gut",
+  "titel": "Ein ehrlicher Tropfen",
+  "bild": "kreuzung_haendler",
+  "absaetze": [
+    {
+      "text": "Der Schluck brennt kurz, dann wird euch warm bis in die Fingerspitzen. Der Händler blinzelt, als hätte er selbst nicht damit gerechnet.",
+      "sprechtext": "Der Schluck brennt kurz, dann wird euch warm bis in die Fingerspitzen. Der Händler blinzelt, als hätte er selbst nicht damit gerechnet.",
+      "ton": "kreuzung_haendler_gut_01"
+    },
+    {
+      "text": "„Na also, doch mal ein guter Tag.“ Er drückt euch ein Fläschchen in die Hand und winkt ab, bevor ihr nach dem Preis fragen könnt.",
+      "sprechtext": "„Na also, doch mal ein guter Tag.“ Er drückt euch ein Fläschchen in die Hand und winkt ab, bevor ihr nach dem Preis fragen könnt.",
+      "ton": "kreuzung_haendler_gut_02"
+    }
+  ],
+  "setzt": [
+    "haendler_besucht"
+  ],
+  "wirkung": {
+    "item": "heiltrank",
+    "wer": "wuerfler"
+  },
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zur Kreuzung",
+      "ziel": "kreuzung",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Trank ein und geht zurück zur Kreuzung."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "aufbruch_gauner",
+  "titel": "Der Gauner an den Stadtmauern",
+  "bild": "aufbruch_gauner",
+  "absaetze": [
+    {
+      "text": "Am Fuß der Stadtmauer, wo der Weg in den Wald abbiegt, steht ein Handkarren im Nebel. Dahinter lehnt ein Mann im geflickten Mantel und lächelt, als hätte er es geübt. Er winkt zu auffällig und versteckt sich dabei hinter einem Eimer.",
+      "sprechtext": "Am Fuß der Stadtmauer, wo der Weg in den Wald abbiegt, steht ein Handkarren im Nebel. Dahinter lehnt ein Mann im geflickten Mantel und lächelt, als hätte er es geübt. Er winkt zu auffällig und versteckt sich dabei hinter einem Eimer.",
+      "ton": "aufbruch_gauner_01"
+    },
+    {
+      "text": "„Reisende ins Tal? Keine Sorge, ich verkaufe nichts mehr.“ Er räuspert sich verlegen. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
+      "sprechtext": "„Reisende ins Tal? Keine Sorge, ich verkaufe nichts mehr.“ Er räuspert sich verlegen. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
+      "ton": "aufbruch_gauner_02"
+    },
+    {
+      "text": "„Ich bin einfach zu schlecht darin, ich gebe es auf. Der Bäcker am Markt nimmt mich als Lehrling, und morgen fahre ich Mehl aus, wenn der Esel mich lässt.“ Er tätschelt den Karren. „Ehrliche Arbeit! Meine Hände riechen nach Brot statt nach Ärger.“",
+      "sprechtext": "„Ich bin einfach zu schlecht darin, ich gebe es auf. Der Bäcker am Markt nimmt mich als Lehrling, und morgen fahre ich Mehl aus, wenn der Esel mich lässt.“ Er tätschelt den Karren. „Ehrliche Arbeit! Meine Hände riechen nach Brot statt nach Ärger.“",
+      "ton": "aufbruch_gauner_03"
+    },
+    {
+      "text": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ohne Handel.“",
+      "sprechtext": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ohne Handel.“",
+      "ton": "aufbruch_gauner_04"
+    },
+    {
+      "text": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Wollt ihr ein Schloss knacken, einen Sprung wagen oder einen Feind bezwingen, fällt ein Zwanziger. Erreicht er das Ziel, gelingt es, und bleibt er knapp darunter, gelingt es mit Preis.“",
+      "sprechtext": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Wollt ihr ein Schloss knacken, einen Sprung wagen oder einen Feind bezwingen, fällt ein Zwanziger. Erreicht er das Ziel, gelingt es, und bleibt er knapp darunter, gelingt es mit Preis.“",
+      "ton": "aufbruch_gauner_05"
+    },
+    {
+      "text": "„Euer Können zählt als Bonus obendrauf. Bei Gruppenproben würfelt der Host für alle, bei Einzelproben wirft jeder selbst.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+      "sprechtext": "„Euer Können zählt als Bonus obendrauf. Bei Gruppenproben würfelt der Host für alle, bei Einzelproben wirft jeder selbst.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+      "ton": "aufbruch_gauner_06"
+    }
+  ],
+  "setzt": [
+    "hat_wuerfel"
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wie reagiert ihr auf das Geschenk des Gauners? Die Würfel bekommt ihr in jedem Fall.",
+  "optionen": [
+    {
+      "id": "annehmen",
+      "text": "Die Würfel dankend annehmen",
+      "ziel": "aufbruch_waldweg",
+      "folge": "„Gern geschehen. Behandelt sie besser, als ich es konnte.“ Er winkt euch strahlend nach.",
+      "setzt": [
+        "gauner_dank"
+      ]
+    },
+    {
+      "id": "glueck",
+      "text": "Ihm Glück für seine ehrliche Arbeit wünschen",
+      "ziel": "aufbruch_waldweg",
+      "folge": "Er schnieft gerührt. „Das hat mir noch nie jemand gesagt. Ich schicke euch ein Brot, falls ich je wieder Mehl finde.“",
+      "setzt": [
+        "gauner_gluecks"
+      ]
+    },
+    {
+      "id": "misstrauisch",
+      "text": "Misstrauisch nachfragen, was an den Würfeln besonders ist",
+      "ziel": "aufbruch_waldweg",
+      "folge": "Sein Lächeln zuckt kurz. „Nur, dass sie nie ganz zufällig fallen. Das ist alles, ich schwöre.“ Ihr nehmt sie trotzdem mit.",
+      "setzt": [
+        "gauner_misstrauisch"
+      ]
+    }
+  ]
+}
