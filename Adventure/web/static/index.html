@@ -53,6 +53,19 @@
     </div>
   </main>
   </div>
+  <div id="detail" class="detail" hidden role="dialog" aria-modal="true" aria-label="Klassenkarte">
+    <button id="detail-prev" class="nav" aria-label="Vorherige Klasse">‹</button>
+    <div class="detail-body">
+      <img id="detail-img" alt="">
+      <p id="detail-teaser"></p>
+      <p id="detail-note" role="status"></p>
+      <div class="detail-actions">
+        <button id="detail-close" class="secondary">Zurück</button>
+        <button id="detail-pick" class="primary">Diese Klasse wählen</button>
+      </div>
+    </div>
+    <button id="detail-next" class="nav" aria-label="Nächste Klasse">›</button>
+  </div>
   <script src="/static/app.js"></script>
 </body>
 </html>

@@ -8,8 +8,13 @@ let myClass = null;
 let changingClass = false;
 let classesLoaded = false;
 let lastState = null;
+let classList = [];
+let detailIndex = 0;
 
-function show(text) { $("message").textContent = text; }
+function show(text) {
+  $("message").textContent = text;
+  $("detail-note").textContent = text;
+}
 
 async function createRoom() {
   try {
@@ -107,14 +112,16 @@ async function loadClasses() {
     const res = await fetch("/api/classes");
     if (!res.ok) throw new Error();
     const list = await res.json();
-    $("classes").replaceChildren(...list.map((c) => {
+    classList = list;
+    $("classes").replaceChildren(...list.map((c, i) => {
       const btn = document.createElement("button");
-      const name = document.createElement("strong");
-      name.textContent = c.name;
-      const teaser = document.createElement("small");
-      teaser.textContent = c.teaser;
-      btn.append(name, teaser);
-      btn.onclick = () => socket.send(JSON.stringify({ type: "class", name: c.name }));
+      btn.className = "icon";
+      btn.setAttribute("aria-label", c.name);
+      const img = document.createElement("img");
+      img.src = c.icon;
+      img.alt = c.name;
+      btn.appendChild(img);
+      btn.onclick = () => openDetail(i);
       return btn;
     }));
     classesLoaded = true;
@@ -123,11 +130,25 @@ async function loadClasses() {
   }
 }
 
+/** Zeigt die große Klassenkarte (Detailkarte, sonst das Icon) für Index i. */
+function openDetail(i) {
+  detailIndex = (i + classList.length) % classList.length;
+  const c = classList[detailIndex];
+  $("detail-img").src = c.karte || c.icon;
+  $("detail-img").alt = c.name;
+  $("detail-teaser").textContent = c.teaser;
+  $("detail-note").textContent = "";
+  $("detail").hidden = false;
+}
+
+function closeDetail() { $("detail").hidden = true; }
+
 function render(state) {
   $("menu").hidden = true;
   $("start").hidden = true;
   const picking = !myClass || changingClass;
   $("klasse").hidden = !picking;
+  if (!picking) closeDetail();
   $("lobby").hidden = picking;
   $("class-cancel").hidden = !myClass;
   if (picking) {
@@ -152,6 +173,18 @@ $("ready").onclick = () => {
   $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
   $("ready").classList.toggle("ready-on", isReady);
 };
+$("detail-prev").onclick = () => openDetail(detailIndex - 1);
+$("detail-next").onclick = () => openDetail(detailIndex + 1);
+$("detail-close").onclick = closeDetail;
+$("detail-pick").onclick = () => {
+  socket.send(JSON.stringify({ type: "class", name: classList[detailIndex].name }));
+};
+document.addEventListener("keydown", (e) => {
+  if ($("detail").hidden) return;
+  if (e.key === "Escape") closeDetail();
+  else if (e.key === "ArrowLeft") openDetail(detailIndex - 1);
+  else if (e.key === "ArrowRight") openDetail(detailIndex + 1);
+});
 $("change-class").onclick = () => {
   if (isReady) { isReady = false; socket.send(JSON.stringify({ type: "ready", ready: false })); }
   changingClass = true;
