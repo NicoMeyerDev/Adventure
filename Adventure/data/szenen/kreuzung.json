@@ -67,6 +67,15 @@
           "fail": "kreuzung_nichts"
         }
       }
+    },
+    {
+      "id": "haendler",
+      "text": "Den Händler am Wegrand ansprechen",
+      "ziel": "kreuzung_haendler",
+      "folge": "Ihr geht zum Karren am Wegrand.",
+      "verborgen_wenn": [
+        "haendler_besucht"
+      ]
     }
   ]
 }

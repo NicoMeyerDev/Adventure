@@ -20,14 +20,15 @@ def load_scene(scene_id: str) -> dict | None:
 def visible_options(scene: dict, flags: list[str], klassen: set[str] | None = None) -> list[dict]:
     """Optionen der Szene, die laut Merkpunkten und Klassen der Gruppe sichtbar sind.
 
-    - verborgen_wenn: ein Merkpunkt (Text) blendet die Option aus
+    - verborgen_wenn: ein Merkpunkt (Text oder Liste) blendet die Option aus
     - verborgen_wenn_eines_von: eine Liste von Merkpunkten, einer genügt zum Ausblenden
     - sichtbar_wenn: Liste von Merkpunkten, alle müssen gesetzt sein
     - nur_klasse: nur sichtbar, wenn ein verbundener Spieler diese Klasse hat
     """
     sichtbar = []
     for o in scene.get("optionen", []):
-        versteckt = [o["verborgen_wenn"]] if o.get("verborgen_wenn") else []
+        einzeln = o.get("verborgen_wenn") or []
+        versteckt = [einzeln] if isinstance(einzeln, str) else list(einzeln)
         versteckt += o.get("verborgen_wenn_eines_von", [])
         if any(f in flags for f in versteckt):
             continue
