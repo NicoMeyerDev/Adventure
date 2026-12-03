@@ -6,11 +6,8 @@ CLASSES_FILE = Path(__file__).parent.parent / "data" / "classes.json"
 
 IMG_DIR = Path(__file__).parent / "static" / "img" / "klassen"
 IMG_URL = "/static/img/klassen"
-SLUG = {"Waldläufer": "waldlaeufer"}
-
-# Klassen, die schon wählbar sind, aber noch nicht in data/classes.json stehen.
-ZUSATZ = {"Bollwerk": "Ein eiserner Schild, der Hiebe auffängt."}
-
+SLUG = {"Waldläufer": "waldlaeufer", "Unterstützer": "unterstuetzer",
+        "Dämonenjäger": "daemonenjaeger", "Beschwörer": "beschwoerer"}
 
 def _slug(name: str) -> str:
     """Gibt den Dateinamen-Teil einer Klasse zurück (ohne Umlaute, klein)."""
@@ -21,14 +18,14 @@ def class_list() -> list[dict]:
     """Gibt alle wählbaren Klassen mit Teaser, Icon und optionaler Detailkarte zurück."""
     with CLASSES_FILE.open(encoding="utf-8") as f:
         data = json.load(f)
-    names = list(data) + [name for name in ZUSATZ if name not in data]
+    names = list(data)
     result = []
     for name in names:
         slug = _slug(name)
         karte = IMG_DIR / f"{slug}-karte.jpg"
         result.append({
             "name": name,
-            "teaser": data.get(name, {}).get("kurzbeschreibung") or ZUSATZ.get(name, ""),
+            "teaser": data[name].get("kurzbeschreibung", ""),
             "icon": f"{IMG_URL}/{slug}.jpg",
             "karte": f"{IMG_URL}/{slug}-karte.jpg" if karte.exists() else None,
         })
