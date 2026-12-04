@@ -20,5 +20,7 @@ Der Schluck brennt kurz, dann wird euch warm bis in die Fingerspitzen. Der Händ
 Der Trank schmeckt nach nassem Stall, und euer Magen beschließt, darüber zu verhandeln. Als es vorbei ist, grinst der Händler verlegen.
 
 3. kreuzung_haendler_schlecht_02
-„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“
+Hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor, und der Händler hebt hastig die Hände. „Das war der Trank, nicht ich! Falsche Flasche, ich schwöre.“
 
+4. kreuzung_haendler_schlecht_03
+Verlegen drückt er euch ein schimmerndes Fläschchen in die Hand. „Als Entschädigung. Das hier ... nun, es soll sehr nützlich sein. Irgendwann. Glaube ich.“
