@@ -88,31 +88,10 @@
   <!-- Würfelprobe: W20 rollt, danach Ergebnis; der Host bestätigt (oder es geht automatisch weiter) -->
   <div id="dice" class="dice" hidden>
     <p id="dice-kopf"></p>
-    <div id="dice-d20" class="d20">
-      <!-- W20 als Ikosaeder-Ansicht: Flächen mit Licht und Schatten, Zahl auf der vorderen Fläche -->
-      <svg class="d20-svg" viewBox="0 0 200 220" aria-hidden="true">
-        <defs>
-          <linearGradient id="d20-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4358"/><stop offset="1" stop-color="#1c1826"/></linearGradient>
-          <linearGradient id="d20-mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2939"/><stop offset="1" stop-color="#14111b"/></linearGradient>
-          <linearGradient id="d20-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1724"/><stop offset="1" stop-color="#0a0810"/></linearGradient>
-          <radialGradient id="d20-front" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#6a6279"/><stop offset=".55" stop-color="#2f2a3b"/><stop offset="1" stop-color="#17131f"/></radialGradient>
-        </defs>
-        <g stroke="#b9b3c9" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round">
-          <polygon points="100,6 12,56 100,48" fill="url(#d20-lit)"/>
-          <polygon points="100,6 188,56 100,48" fill="url(#d20-mid)"/>
-          <polygon points="12,56 40,152 100,48" fill="url(#d20-mid)"/>
-          <polygon points="188,56 160,152 100,48" fill="url(#d20-dark)"/>
-          <polygon points="12,56 12,164 40,152" fill="url(#d20-lit)"/>
-          <polygon points="188,56 188,164 160,152" fill="url(#d20-dark)"/>
-          <polygon points="12,164 100,214 40,152" fill="url(#d20-mid)"/>
-          <polygon points="188,164 100,214 160,152" fill="url(#d20-dark)"/>
-          <polygon points="40,152 160,152 100,214" fill="url(#d20-dark)"/>
-          <polygon points="100,48 40,152 160,152" fill="url(#d20-front)" stroke-opacity=".85"/>
-        </g>
-        <polygon class="d20-glanz" points="100,6 12,56 100,48" fill="#fff" fill-opacity=".10"/>
-        <polygon points="100,6 188,56 188,164 100,214 12,164 12,56" fill="none" stroke="#d9d4e6" stroke-opacity=".7" stroke-width="2.5" stroke-linejoin="round"/>
-      </svg>
-      <span id="dice-zahl">20</span>
+    <div id="dice-d20" class="d20" role="img" aria-label="W20">
+      <!-- W20 als echter 3D-Körper: Boden-Schatten und Körper; die 20 Dreiecks-Flächen erzeugt app.js (buildDice3d) -->
+      <div class="d20-schatten"></div>
+      <div class="d20-flug"><div class="d20-koerper"></div></div>
     </div>
     <p id="dice-rechnung"></p>
     <p id="dice-urteil"></p>

@@ -320,6 +320,145 @@ const PROBEN_NAMEN = {
 };
 const URTEILE = { success: "Erfolg", partial: "Teilerfolg", fail: "Fehlschlag" };
 
+// --- W20 als echter 3D-Körper (CSS 3D, Ikosaeder aus 20 Dreiecks-Flächen) ---
+const dice3d = { gebaut: false, flaechen: [], raf: 0, korper: null, flug: null, schatten: null, zahlen: null };
+const LICHT = [-0.45, -0.6, 0.66].map((x, _, v) => x / Math.hypot(...v));
+const vecSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const vecDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vecCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vecNorm = (a) => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/** Multipliziert zwei 3x3-Matrizen (zeilenweise als Array mit 9 Werten). */
+function matMul(a, b) {
+  const r = [];
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r.push(a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]);
+  return r;
+}
+
+/** Drehmatrix um die Achse 0 (X), 1 (Y) oder 2 (Z) mit dem Winkel w (Bogenmaß). */
+function matRot(achse, w) {
+  const c = Math.cos(w), s = Math.sin(w);
+  if (achse === 0) return [1, 0, 0, 0, c, -s, 0, s, c];
+  if (achse === 1) return [c, 0, s, 0, 1, 0, -s, 0, c];
+  return [c, -s, 0, s, c, 0, 0, 0, 1];
+}
+
+/** Wandelt eine 3x3-Drehmatrix in einen CSS-matrix3d-Wert um. */
+function matCss(m) {
+  return `matrix3d(${m[0]},${m[3]},${m[6]},0,${m[1]},${m[4]},${m[7]},0,${m[2]},${m[5]},${m[8]},0,0,0,0,1)`;
+}
+
+/** Baut die 20 Flächen des Ikosaeders (Lage per Matrix, gegenüberliegende Zahlen ergeben 21) einmalig auf. */
+function buildDice3d() {
+  if (dice3d.gebaut) return;
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const ecken = [];
+  for (const a of [-1, 1]) for (const b of [-phi, phi]) ecken.push([0, a, b], [a, b, 0], [b, 0, a]);
+  const flaechen = [];
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) {
+    const nah = (p, q) => Math.abs(vecDot(vecSub(ecken[p], ecken[q]), vecSub(ecken[p], ecken[q])) - 4) < 1e-6;
+    if (!nah(i, j) || !nah(j, k) || !nah(i, k)) continue;
+    const mitte = [0, 1, 2].map((d) => (ecken[i][d] + ecken[j][d] + ecken[k][d]) / 3);
+    const n = vecNorm(mitte);
+    const v = vecNorm(vecSub(mitte, ecken[i])); // zeigt von der Spitze zur Grundkante (CSS-unten)
+    flaechen.push({ n, v, u: vecCross(v, n) });
+  }
+  // Zahlen so verteilen, dass gegenüberliegende Flächen zusammen 21 ergeben
+  let naechste = 1;
+  flaechen.forEach((f, i) => {
+    if (f.zahl) return;
+    const gegen = flaechen.findIndex((g) => vecDot(g.n, f.n) < -0.99);
+    f.zahl = naechste;
+    flaechen[gegen].zahl = 21 - naechste;
+    naechste++;
+  });
+  dice3d.korper = document.querySelector(".d20-koerper");
+  dice3d.flug = document.querySelector(".d20-flug");
+  dice3d.schatten = document.querySelector(".d20-schatten");
+  for (const f of flaechen) {
+    const el = document.createElement("div");
+    el.className = "d20-flaeche";
+    el.style.transform = `${matCss([f.u[0], f.v[0], f.n[0], f.u[1], f.v[1], f.n[1], f.u[2], f.v[2], f.n[2]])} translateZ(var(--r))`;
+    f.f = document.createElement("div");
+    f.f.className = "f";
+    f.zahlEl = document.createElement("span");
+    f.zahlEl.className = "d20-zahl" + (f.zahl === 6 || f.zahl === 9 ? " unterstrichen" : "");
+    f.zahlEl.textContent = f.zahl;
+    f.f.appendChild(f.zahlEl);
+    el.appendChild(f.f);
+    f.el = el;
+    // Ruhelage: diese Fläche zeigt aufrecht zur Kamera, leicht von oben gesehen
+    f.ruhe = matMul(matRot(0, 0.2), [f.u[0], f.u[1], f.u[2], f.v[0], f.v[1], f.v[2], f.n[0], f.n[1], f.n[2]]);
+    dice3d.korper.appendChild(el);
+  }
+  dice3d.flaechen = flaechen;
+  dice3d.gebaut = true;
+}
+
+/** Setzt Drehung, Position und Schatten des Würfels; die Helligkeit jeder Fläche folgt ihrer Normalen zum Licht. */
+function setDicePose(r, x, y, z, sichtbar) {
+  dice3d.korper.style.transform = matCss(r);
+  dice3d.flug.style.transform = `translate3d(${x}px,${-y}px,${z}px)`;
+  dice3d.flug.style.opacity = sichtbar;
+  const h = dice3d.flug.offsetHeight || 1;
+  const k = (1 / (1 + (y / h) * 1.2)) * (800 / (800 - Math.min(z, 0)));
+  dice3d.schatten.style.transform = `translateX(${x}px) scale(${k})`;
+  dice3d.schatten.style.opacity = Math.min(1, 0.85 * k * k) * sichtbar;
+  for (const f of dice3d.flaechen) {
+    const nz = r[6] * f.n[0] + r[7] * f.n[1] + r[8] * f.n[2];
+    if (nz < 0.02) continue;
+    const w = [0, 1, 2].map((i) => r[i * 3] * f.n[0] + r[i * 3 + 1] * f.n[1] + r[i * 3 + 2] * f.n[2]);
+    const lam = Math.max(0, vecDot(w, LICHT));
+    const glanz = lam ** 6 * 40;
+    f.f.style.backgroundColor =
+      `rgb(${Math.round(18 + 70 * lam + glanz)},${Math.round(14 + 64 * lam + glanz)},${Math.round(26 + 88 * lam + glanz)})`;
+  }
+}
+
+/** Zeigt den ruhenden Würfel mit der Zahl vorne; steht text, erscheint er statt der Zahl (z. B. "?"). */
+function restDice3d(zahl, text) {
+  buildDice3d();
+  const ziel = dice3d.flaechen.find((f) => f.zahl === zahl) || dice3d.flaechen[0];
+  for (const f of dice3d.flaechen) {
+    f.el.classList.remove("ziel");
+    f.zahlEl.textContent = f.zahl;
+  }
+  ziel.el.classList.add("ziel");
+  if (text) ziel.zahlEl.textContent = text;
+  setDicePose(ziel.ruhe, 0, 0, 0, 1);
+  return ziel;
+}
+
+/** Würfel-Wurf: fällt, rollt um wechselnde Achsen, bremst ab, hüpft zweimal und endet mit der Zahl vorne. */
+function rollDice3d(zahl, dauer, ruhig, fertig) {
+  const ziel = restDice3d(zahl);
+  ziel.el.classList.remove("ziel");
+  const stop = () => { cancelAnimationFrame(dice3d.raf); dice3d.raf = 0; };
+  stop();
+  const ende = () => { stop(); setDicePose(ziel.ruhe, 0, 0, 0, 1); ziel.el.classList.add("ziel"); fertig(); };
+  if (ruhig) { ende(); return; }
+  const vorz = () => (Math.random() < 0.5 ? -1 : 1);
+  const w = [0, 1, 2].map((i) => (2.6 + Math.random() * 1.6 - i * 0.4) * 2 * Math.PI * vorz());
+  const h = dice3d.flug.offsetHeight || 1;
+  const start = performance.now();
+  const hoch = (u, max) => max * 4 * u * (1 - u);
+  const bild = (jetzt) => {
+    const t = Math.min(1, (jetzt - start) / dauer);
+    const s = (1 - t) ** 2.2;
+    const r = matMul(matMul(matMul(matRot(2, w[2] * s), matRot(1, w[1] * s)), matRot(0, w[0] * s)), ziel.ruhe);
+    let y = 0, z = 0;
+    if (t < 0.42) { const u = t / 0.42; y = 1.3 * h * (1 - u * u); z = -350 * (1 - u * u); }
+    else if (t < 0.72) y = hoch((t - 0.42) / 0.3, 0.32 * h);
+    else if (t < 0.88) y = hoch((t - 0.72) / 0.16, 0.08 * h);
+    const x = -0.7 * h * (1 - Math.min(1, t / 0.88)) ** 2;
+    setDicePose(r, x, y, z, Math.min(1, t / 0.08));
+    if (t < 1) dice3d.raf = requestAnimationFrame(bild);
+  };
+  dice3d.raf = requestAnimationFrame(bild);
+  diceTimer = setTimeout(ende, dauer);
+}
+// --- Ende W20 3D ---
+
 /** Zeigt die Würfelprobe: erst wartet sie auf den Würfler (Tippen), dann rollt der W20 und bremst ab. */
 function showDice(probe) {
   const isHost = lastState && lastState.host === myId;
@@ -338,7 +477,9 @@ function showDice(probe) {
     $("dice-urteil").textContent = "";
     $("dice-urteil").className = "";
     d20.className = "d20";
-    $("dice-zahl").textContent = "?";
+    d20.setAttribute("aria-label", "W20");
+    cancelAnimationFrame(dice3d.raf);
+    restDice3d(20, "?");
     const bonus = probe.bonus_von ? ` · Bonus durch den ${probe.bonus_von}` : "";
     $("dice-kopf").textContent =
       `${probe.wer} würfelt auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}${bonus}`;
@@ -351,32 +492,21 @@ function showDice(probe) {
   $("dice-wurf").hidden = true;
   $("dice-wartet").hidden = true;
   void d20.offsetWidth;
-  d20.style.animationDuration = `${probe.dauer}ms`;
   d20.classList.add("rollt");
-  const start = Date.now();
   const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tick = () => {
-    const t = ruhig ? probe.dauer : Date.now() - start;
-    if (t < probe.dauer) {
-      $("dice-zahl").textContent = 1 + Math.floor(Math.random() * 20);
-      // Je näher das Ende, desto langsamer wechseln die Zahlen (Spannung)
-      diceTimer = setTimeout(tick, 50 + 220 * (t / probe.dauer) ** 2);
-      return;
-    }
-    $("dice-zahl").textContent = probe.wurf;
+  rollDice3d(probe.wurf, ruhig ? 0 : probe.dauer, ruhig, () => {
     d20.classList.remove("rollt");
-    d20.style.animationDuration = "";
     d20.classList.add(`ergebnis-${probe.ergebnis}`);
     if (probe.kritisch === "erfolg") d20.classList.add("erfolg-krit");
     if (probe.kritisch === "patzer") d20.classList.add("patzer");
+    d20.setAttribute("aria-label", `W20: ${probe.wurf}`);
     const bonus = probe.bonus ? ` ${probe.bonus > 0 ? "+" : "−"} ${Math.abs(probe.bonus)}` : "";
     $("dice-rechnung").textContent = `${probe.wurf}${bonus} = ${probe.summe}`;
     $("dice-urteil").textContent = URTEILE[probe.ergebnis];
     $("dice-urteil").className = probe.ergebnis;
     $("dice-weiter").hidden = !isHost;
     if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 3500);
-  };
-  tick();
+  });
 }
 
 /** Der Host bestätigt die Probe, danach wechselt die Szene für alle. */
@@ -549,7 +679,7 @@ async function initDevButton() {
 
 function render(state) {
   if (state.probe) showDice(state.probe);
-  else { $("dice").hidden = true; clearTimeout(diceTimer); }
+  else { $("dice").hidden = true; clearTimeout(diceTimer); cancelAnimationFrame(dice3d.raf); }
   const devHost = DEV_SZENEN && state.dev && state.host === myId;
   $("dev-list").hidden = !devHost;
   $("dev-box").hidden = !(devHost && !state.scene);
