@@ -25,4 +25,4 @@ Das Geländerseil ist stark gespannt und knarzt, als trüge es mehr, als es trag
 Drüben führt ein Pfad in den Wald, frisch ausgetreten. Eine Abkürzung, denkt einer von euch. Oder der schnellste Weg in den Tod, denkt ein anderer, und keiner widerspricht.
 
 6. bruecke_06
-Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere, und zwei hängen nur noch schief in ihren Nägeln. Das Seil ist straff gespannt wie eine Sehne, es ächzt bei jedem Windstoß, und tief unten zieht das Wasser gegen den Strom.
+Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere, und zwei hängen nur noch schief in ihren Nägeln. Tief unten zieht das Wasser gegen den Strom.

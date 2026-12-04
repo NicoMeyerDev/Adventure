@@ -26,7 +26,7 @@ Düster, ruhig, leicht unheimlich. Bedrohung entsteht aus Dingen, die nicht stim
 
 ## Was wir nicht tun
 - Keine Hinweise, welche Klassen zusammenpassen.
-- Keine Spielregeln im Erzähltext (Zahlen, Boni). Die stehen in den Optionen und in der Mechanik.
+- Keine Spielregeln im Erzähltext (Zahlen, Boni). Die stehen in den Optionen und in der Mechanik. Ausnahme: das Tutorial im Aufbruch (`aufbruch_tor`, `aufbruch_rast`), dort erklärt der Hauptmann bzw. der Erzähler Leben, Kraft, Rast und Inventar bewusst.
 - Keine Witze auf Kosten der Gruppe oder des Knappen.
 - Kein Nachahmen echter Sätze oder Figuren anderer Bücher. Wir übernehmen nur die Haltung: ruhiger Weltaufbau, konkrete Details, ein wenig Trockenheit.
 
