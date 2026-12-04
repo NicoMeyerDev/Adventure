@@ -4,8 +4,8 @@
   "bild": "lager_zelte",
   "absaetze": [
     {
-      "text": "In der Kiste vor dem ordentlichen Zelt liegt Werkzeug. Zwischen Hämmern und Nägeln liegt ein schwerer Eisenkeil.",
-      "sprechtext": "In der Kiste vor dem ordentlichen Zelt liegt Werkzeug. Zwischen Hämmern und Nägeln liegt ein schwerer Eisenkeil.",
+      "text": "In der Kiste vor dem ordentlichen Zelt liegt Werkzeug. Zwischen Zangen und Nägeln liegt ein schwerer Eisenkeil.",
+      "sprechtext": "In der Kiste vor dem ordentlichen Zelt liegt Werkzeug. Zwischen Zangen und Nägeln liegt ein schwerer Eisenkeil.",
       "ton": "lager_fund_keil_01"
     },
     {
