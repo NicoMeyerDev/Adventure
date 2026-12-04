@@ -4,7 +4,7 @@ from typing import Literal, Dict
 from engine.dice import roll_d20, Rollmode, RollResult
 
 
-Difficulty = Literal["trivial", "leicht", "normal", "schwer", "sehr_schwer", "extrem"]
+Difficulty = Literal["trivial", "leicht", "normal", "schwer", "sehr_schwer", "extrem", "aussichtslos"]
 
 DC_TABLE: Dict[Difficulty, int] = {
     "trivial": 8,
@@ -13,6 +13,7 @@ DC_TABLE: Dict[Difficulty, int] = {
     "schwer": 15,
     "sehr_schwer": 17,
     "extrem": 18,
+    "aussichtslos": 19,
 }
 
 Outcome = Literal["success", "partial", "fail"]
@@ -43,7 +44,7 @@ def check(
 ) -> CheckResult:
     """
     Führt eine Probe durch:
-    - difficulty: "trivial" | "leicht" | "normal" | "schwer" | "sehr_schwer" | "extrem"
+    - difficulty: "trivial" | "leicht" | "normal" | "schwer" | "sehr_schwer" | "extrem" | "aussichtslos"
     - bonus: wird auf [-4..+4] geklemmt
     - mode: Vorteil/Nachteil
     - allow_partial: Teil-Erfolg aktivieren

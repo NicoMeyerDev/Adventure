@@ -1,0 +1,39 @@
+{
+  "id": "bruecke_fehl",
+  "titel": "Die Brücke: Durchgebrochen",
+  "bild": "bruecke_fehl",
+  "absaetze": [
+    {
+      "text": "Der erste Schritt hält, der zweite auch. Beim dritten klingt das Holz anders, dumpf, wie etwas, das schon lange nicht mehr trägt.",
+      "sprechtext": "Der erste Schritt hält, der zweite auch. Beim dritten klingt das Holz anders, dumpf, wie etwas, das schon lange nicht mehr trägt.",
+      "ton": "bruecke_fehl_01"
+    },
+    {
+      "text": "Dann ist das Brett weg. Wer vorangeht, bricht bis zur Brust durch, Splitter reißen an den Armen, und unten wartet das schwarze Wasser.",
+      "sprechtext": "Dann ist das Brett weg. Wer vorangeht, bricht bis zur Brust durch, Splitter reißen an den Armen, und unten wartet das schwarze Wasser.",
+      "ton": "bruecke_fehl_02"
+    },
+    {
+      "text": "Im letzten Augenblick gibt die Planke unter der Hand nach, und er findet Halt. Er wird zurückgerissen, kriecht auf festes Holz und bleibt unverletzt, nur der Schreck sitzt tief.",
+      "sprechtext": "Im letzten Augenblick gibt die Planke unter der Hand nach, und er findet Halt. Er wird zurückgerissen, kriecht auf festes Holz und bleibt unverletzt, nur der Schreck sitzt tief.",
+      "ton": "bruecke_fehl_03"
+    },
+    {
+      "text": "Hinter euch treibt das zerbrochene Brett gegen die Strömung davon. Ihr wisst, dass ihr hier nicht hinüberkommt.",
+      "sprechtext": "Hinter euch treibt das zerbrochene Brett gegen die Strömung davon. Ihr wisst, dass ihr hier nicht hinüberkommt.",
+      "ton": "bruecke_fehl_04"
+    }
+  ],
+  "setzt": [
+    "bruecke_gerettet",
+    "bruecke_zurueck"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zur Kreuzung zurückkehren",
+      "ziel": "kreuzung",
+      "folge": "Ihr geht zurück, und keiner sieht sich um."
+    }
+  ]
+}

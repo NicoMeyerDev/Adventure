@@ -1,0 +1,33 @@
+{
+  "id": "bruecke_erfolg",
+  "titel": "Die Brücke: Hinüber",
+  "bild": "bruecke",
+  "absaetze": [
+    {
+      "text": "Ihr wisst später nicht mehr, wie ihr es geschafft habt. Schritt um Schritt, den Atem angehalten, und jedes Knacken bleibt ohne Folgen.",
+      "sprechtext": "Ihr wisst später nicht mehr, wie ihr es geschafft habt. Schritt um Schritt, den Atem angehalten, und jedes Knacken bleibt ohne Folgen.",
+      "ton": "bruecke_erfolg_01"
+    },
+    {
+      "text": "Drüben ist der Boden fest. Hinter euch hängt die Brücke wieder still, als wäre nichts gewesen.",
+      "sprechtext": "Drüben ist der Boden fest. Hinter euch hängt die Brücke wieder still, als wäre nichts gewesen.",
+      "ton": "bruecke_erfolg_02"
+    },
+    {
+      "text": "Ein Pfad führt in den Wald. Der Wind trägt einen kalten Geruch heran, wie von altem Eisen.",
+      "sprechtext": "Ein Pfad führt in den Wald. Der Wind trägt einen kalten Geruch heran, wie von altem Eisen.",
+      "ton": "bruecke_erfolg_03"
+    }
+  ],
+  "setzt": [
+    "bruecke_lager"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Pfad in den Wald folgen",
+      "ziel": "lager",
+      "folge": "Der Pfad ist schmal, und das Licht wird schwächer."
+    }
+  ]
+}
