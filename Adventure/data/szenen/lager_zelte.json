@@ -34,6 +34,15 @@
       ]
     },
     {
+      "id": "hammer",
+      "text": "Den Hammer neben der Kiste ansehen",
+      "ziel": "lager_fund_hammer",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_hammer"
+      ]
+    },
+    {
       "id": "laterne",
       "text": "Die Laterne am Zeltpfosten ansehen",
       "ziel": "lager_fund_oel",

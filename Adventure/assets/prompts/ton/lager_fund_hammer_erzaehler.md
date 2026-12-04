@@ -1,4 +1,4 @@
-# Erzähler: Das Holz (Szene "lager_fund_fackel")
+# Erzähler: Der Hammer (Szene "lager_fund_hammer")
 
 ## Stimmvorgabe (für das KI-Sprachtool)
 - Sprache: Deutsch (Hochdeutsch)
@@ -9,8 +9,8 @@
 
 ## Sprechtexte
 
-1. lager_fund_fackel_01
-Unter dem gestapelten Holz liegen zwei Fackeln, mit Pech getränkt und noch nicht benutzt.
+1. lager_fund_hammer_01
+Neben der Werkzeugkiste lehnt ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.
 
-2. lager_fund_fackel_02
-Es sind gute Fackeln. Ihr nehmt eine mit, für die Dunkelheit, die ihr schon spürt.
+2. lager_fund_hammer_02
+Wer so einen Hammer trägt, wollte etwas bauen oder etwas brechen.

@@ -27,10 +27,10 @@
     {
       "id": "holz",
       "text": "Das gestapelte Holz durchsehen",
-      "ziel": "lager_fund_fackel",
+      "ziel": "lager_fund_feuerstein",
       "folge": "Ihr seht genauer hin.",
       "verborgen_wenn": [
-        "lager_fund_fackel"
+        "lager_fund_feuerstein"
       ]
     },
     {

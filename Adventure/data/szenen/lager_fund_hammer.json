@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_hammer",
+  "titel": "Der Hammer",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Neben der Werkzeugkiste lehnt ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
+      "sprechtext": "Neben der Werkzeugkiste lehnt ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
+      "ton": "lager_fund_hammer_01"
+    },
+    {
+      "text": "Wer so einen Hammer trägt, wollte etwas bauen oder etwas brechen.",
+      "sprechtext": "Wer so einen Hammer trägt, wollte etwas bauen oder etwas brechen.",
+      "ton": "lager_fund_hammer_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_hammer"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_zelte",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "hammer",
+    "wer": "zufall"
+  }
+}
