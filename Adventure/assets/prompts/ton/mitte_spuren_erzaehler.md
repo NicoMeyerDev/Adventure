@@ -10,10 +10,10 @@
 ## Sprechtexte
 
 1. mitte_spuren_01
-Der Boden wird weicher, und im Moos zeichnen sich Fußspuren ab. Viele, genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Keine einzige führt zurück.
+Der Boden wird weicher, und im Moos zeichnen sich Spuren ab: genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Dazwischen laufen zwei breite, tiefe Furchen, als hätte man etwas Schweres durch den Dreck gezogen.
 
 2. mitte_spuren_02
-Am Rand des Pfades liegt ein Rucksack, aufgeschlitzt und halb im Farn versunken. Darin ein zerbrochener Kompass, ein Streifen sauberer Verband, ein Abzeichen mit einem eingeprägten Wappen. Das Leder ist noch feucht.
+Am Rand des Pfades liegt ein Helm, eingedellt, das Wappen auf der Stirn noch zu erkennen. Daneben ein dunkler Umhang, zerrissen und halb im Farn versunken. Der Stoff ist noch feucht.
 
 3. mitte_spuren_03
-Wer das hier verloren hat, ist nicht lange her hier vorbeigekommen. Und er ist nicht freiwillig stehen geblieben.
+Die Schleifspuren führen weiter in den Wald. Wer das hier verloren hat, ist nicht freiwillig gegangen.

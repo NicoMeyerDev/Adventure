@@ -4,13 +4,13 @@
   "bild": "mitte_lager_blick",
   "absaetze": [
     {
-      "text": "Die Spuren enden im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
-      "sprechtext": "Die Spuren enden im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
+      "text": "Die Schleifspuren enden im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
+      "sprechtext": "Die Schleifspuren enden im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
       "ton": "mitte_lager_blick_01"
     },
     {
-      "text": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Auf einer Fahne am Zelt erkennt ihr das Wappen vom Abzeichen im Rucksack.",
-      "sprechtext": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Auf einer Fahne am Zelt erkennt ihr das Wappen vom Abzeichen im Rucksack.",
+      "text": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. An diesem Zelt hängt eine Fahne mit dem Wappen vom Helm.",
+      "sprechtext": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. An diesem Zelt hängt eine Fahne mit dem Wappen vom Helm.",
       "ton": "mitte_lager_blick_02"
     },
     {

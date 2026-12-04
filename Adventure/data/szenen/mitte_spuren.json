@@ -4,22 +4,22 @@
   "bild": "mitte_spuren",
   "absaetze": [
     {
-      "text": "Der Boden wird weicher, und im Moos zeichnen sich Fußspuren ab. Viele, genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Keine einzige führt zurück.",
-      "sprechtext": "Der Boden wird weicher, und im Moos zeichnen sich Fußspuren ab. Viele, genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Keine einzige führt zurück.",
+      "text": "Der Boden wird weicher, und im Moos zeichnen sich Spuren ab: genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Dazwischen laufen zwei breite, tiefe Furchen, als hätte man etwas Schweres durch den Dreck gezogen.",
+      "sprechtext": "Der Boden wird weicher, und im Moos zeichnen sich Spuren ab: genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Dazwischen laufen zwei breite, tiefe Furchen, als hätte man etwas Schweres durch den Dreck gezogen.",
       "ton": "mitte_spuren_01"
     },
     {
-      "text": "Am Rand des Pfades liegt ein Rucksack, aufgeschlitzt und halb im Farn versunken. Darin ein zerbrochener Kompass, ein Streifen sauberer Verband, ein Abzeichen mit einem eingeprägten Wappen. Das Leder ist noch feucht.",
-      "sprechtext": "Am Rand des Pfades liegt ein Rucksack, aufgeschlitzt und halb im Farn versunken. Darin ein zerbrochener Kompass, ein Streifen sauberer Verband, ein Abzeichen mit einem eingeprägten Wappen. Das Leder ist noch feucht.",
+      "text": "Am Rand des Pfades liegt ein Helm, eingedellt, das Wappen auf der Stirn noch zu erkennen. Daneben ein dunkler Umhang, zerrissen und halb im Farn versunken. Der Stoff ist noch feucht.",
+      "sprechtext": "Am Rand des Pfades liegt ein Helm, eingedellt, das Wappen auf der Stirn noch zu erkennen. Daneben ein dunkler Umhang, zerrissen und halb im Farn versunken. Der Stoff ist noch feucht.",
       "ton": "mitte_spuren_02"
     },
     {
-      "text": "Wer das hier verloren hat, ist nicht lange her hier vorbeigekommen. Und er ist nicht freiwillig stehen geblieben.",
-      "sprechtext": "Wer das hier verloren hat, ist nicht lange her hier vorbeigekommen. Und er ist nicht freiwillig stehen geblieben.",
+      "text": "Die Schleifspuren führen weiter in den Wald. Wer das hier verloren hat, ist nicht freiwillig gegangen.",
+      "sprechtext": "Die Schleifspuren führen weiter in den Wald. Wer das hier verloren hat, ist nicht freiwillig gegangen.",
       "ton": "mitte_spuren_03"
     }
   ],
-  "gruppenhinweis": "Sprecht euch ab: Wem gehörte das Abzeichen, und was fangt ihr damit an?",
+  "gruppenhinweis": "Sprecht euch ab: Wem gehörten Helm und Umhang, und folgt ihr den Schleifspuren?",
   "setzt": [
     "mitte_ausruestung"
   ],
@@ -28,7 +28,7 @@
       "id": "weiter",
       "text": "Den Spuren bis zum Waldrand folgen",
       "ziel": "mitte_lager_blick",
-      "folge": "Ihr steckt den Verband und das Abzeichen ein und folgt den Spuren."
+      "folge": "Ihr nehmt den Umhang an euch und folgt den Schleifspuren."
     }
   ]
 }
