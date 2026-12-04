@@ -65,38 +65,28 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .dice[hidden] { display: none; }
 .dice p { margin: 0; font-size: clamp(1rem, 2.2vw, 1.5rem); }
 #dice-kopf { letter-spacing: .08em; opacity: .9; }
-/* W20: Ikosaeder-Optik als SVG, Zahl silbern auf der vorderen Fläche */
-.dice { perspective: 900px; }
-.d20 { position: relative; width: clamp(9rem, 22vw, 14rem); aspect-ratio: 200 / 220; cursor: default; transform-style: preserve-3d; filter: drop-shadow(0 .9rem 1rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1rem rgba(139, 92, 246, .25)); }
-.d20-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.d20 span { position: absolute; left: 50%; top: 53.5%; transform: translate(-50%, -50%); font-size: clamp(2rem, 6vw, 3.8rem); font-weight: bold; line-height: 1; color: #e9e6f2; text-shadow: 0 0 .5rem rgba(200, 190, 255, .55), 0 2px 3px #000; }
-.d20.rollt { animation: wuerfeln 1.5s cubic-bezier(.22, .7, .3, 1) both; }
-.d20.rollt .d20-glanz { animation: glanz 1.5s ease-out; }
+/* W20: echter 3D-Ikosaeder aus 20 Dreiecks-Flächen (CSS 3D), Lage und Licht setzt app.js */
+.d20 { --a: clamp(5.5rem, 13vw, 8.5rem); --r: calc(var(--a) * .7558); position: relative; width: calc(var(--a) * 2); height: calc(var(--a) * 2); cursor: default; perspective: 800px; filter: drop-shadow(0 0 1rem rgba(139, 92, 246, .25)); }
+.d20-schatten { position: absolute; left: 50%; top: 88%; width: calc(var(--a) * 1.6); height: calc(var(--a) * .38); margin-left: calc(var(--a) * -.8); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0)); will-change: transform, opacity; }
+.d20-flug, .d20-koerper { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.d20-flaeche { position: absolute; left: calc(50% - var(--a) / 2); top: calc(50% - var(--a) * .5774); width: var(--a); height: calc(var(--a) * .866); transform-origin: 50% 66.667%; backface-visibility: hidden; clip-path: polygon(50% 0, 0 100%, 100% 100%); background: #c9c4d8; }
+.d20-flaeche .f { position: absolute; inset: 0; clip-path: polygon(50% 11.5%, 8.7% 94.2%, 91.3% 94.2%); background: #1c1826; }
+.d20-zahl { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: calc(var(--a) * .34); font-weight: bold; line-height: 1; color: #bdb6d6; text-shadow: 0 0 .4rem rgba(200, 190, 255, .45), 0 1px 2px #000; }
+.d20-zahl.unterstrichen { text-decoration: underline; text-underline-offset: .12em; }
+.d20-flaeche.ziel .d20-zahl { color: #f1eefb; text-shadow: 0 0 .6rem rgba(200, 190, 255, .85), 0 1px 2px #000; }
 .d20.ergebnis-success { animation: puls-erfolg .9s ease-out; }
 .d20.ergebnis-partial { animation: puls-teil .9s ease-out; }
-.d20.ergebnis-fail { animation: puls-fehl .9s ease-out; filter: drop-shadow(0 .9rem 1rem rgba(0, 0, 0, .8)) saturate(.6) brightness(.85); }
-.d20.erfolg-krit { animation: puls-krit 1.3s ease-out; filter: drop-shadow(0 .9rem 1rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1.6rem rgba(212, 175, 106, .9)); }
-.d20.erfolg-krit span { color: #f7e3ae; text-shadow: 0 0 .8rem rgba(212, 175, 106, .95), 0 2px 3px #000; }
-.d20.patzer { animation: puls-fehl 1.3s ease-out; filter: drop-shadow(0 .9rem 1rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1.2rem rgba(200, 50, 45, .8)) saturate(.7); }
-.d20.patzer span { color: #e88a86; text-shadow: 0 0 .6rem rgba(200, 50, 45, .8), 0 2px 3px #000; }
-/* Taumeln mit Abbremsen, dann Aufsetzen mit kleinem Bounce */
-@keyframes wuerfeln {
-  0% { transform: translateY(-3rem) scale(.55) rotateX(0) rotateY(0) rotateZ(0); }
-  15% { transform: translateY(-4rem) scale(.85) rotateX(220deg) rotateY(160deg) rotateZ(90deg); }
-  40% { transform: translateY(0) scale(1.05) rotateX(520deg) rotateY(380deg) rotateZ(230deg); }
-  55% { transform: translateY(-1.6rem) scale(1.05) rotateX(640deg) rotateY(470deg) rotateZ(300deg); }
-  72% { transform: translateY(0) scale(1) rotateX(700deg) rotateY(540deg) rotateZ(340deg); }
-  82% { transform: translateY(-.7rem) scale(1) rotateX(715deg) rotateY(555deg) rotateZ(352deg); }
-  92% { transform: translateY(0) scale(1.02, .98) rotateX(720deg) rotateY(360deg) rotateZ(360deg); }
-  100% { transform: translateY(0) scale(1) rotateX(720deg) rotateY(720deg) rotateZ(360deg); }
-}
-@keyframes glanz { 0%, 100% { fill-opacity: .10; } 50% { fill-opacity: .45; } }
-@keyframes puls-erfolg { 0% { filter: drop-shadow(0 .9rem 1rem #000) drop-shadow(0 0 0 rgba(110, 231, 168, 0)); } 35% { filter: drop-shadow(0 .9rem 1rem #000) drop-shadow(0 0 1.6rem rgba(110, 231, 168, .85)); } 100% { filter: drop-shadow(0 .9rem 1rem #000) drop-shadow(0 0 .6rem rgba(110, 231, 168, .3)); } }
-@keyframes puls-teil { 0% { filter: drop-shadow(0 .9rem 1rem #000) drop-shadow(0 0 0 rgba(212, 175, 106, 0)); } 35% { filter: drop-shadow(0 .9rem 1rem #000) drop-shadow(0 0 1.4rem rgba(212, 175, 106, .75)); } 100% { filter: drop-shadow(0 .9rem 1rem #000) drop-shadow(0 0 .5rem rgba(212, 175, 106, .25)); } }
+.d20.ergebnis-fail { animation: puls-fehl .9s ease-out; filter: saturate(.6) brightness(.85); }
+.d20.erfolg-krit { animation: puls-krit 1.3s ease-out; filter: drop-shadow(0 0 1.6rem rgba(212, 175, 106, .9)); }
+.d20.erfolg-krit .d20-flaeche.ziel .d20-zahl { color: #f7e3ae; text-shadow: 0 0 .8rem rgba(212, 175, 106, .95), 0 1px 2px #000; }
+.d20.patzer { animation: puls-fehl 1.3s ease-out; filter: drop-shadow(0 0 1.2rem rgba(200, 50, 45, .8)) saturate(.7); }
+.d20.patzer .d20-flaeche.ziel .d20-zahl { color: #e88a86; text-shadow: 0 0 .6rem rgba(200, 50, 45, .8), 0 1px 2px #000; }
+@keyframes puls-erfolg { 0% { filter: drop-shadow(0 0 0 rgba(110, 231, 168, 0)); } 35% { filter: drop-shadow(0 0 1.6rem rgba(110, 231, 168, .85)); } 100% { filter: drop-shadow(0 0 .6rem rgba(110, 231, 168, .3)); } }
+@keyframes puls-teil { 0% { filter: drop-shadow(0 0 0 rgba(212, 175, 106, 0)); } 35% { filter: drop-shadow(0 0 1.4rem rgba(212, 175, 106, .75)); } 100% { filter: drop-shadow(0 0 .5rem rgba(212, 175, 106, .25)); } }
 @keyframes puls-fehl { 0% { transform: translateX(0); } 20% { transform: translateX(-.4rem); } 40% { transform: translateX(.35rem); } 60% { transform: translateX(-.2rem); } 100% { transform: translateX(0); } }
 @keyframes puls-krit { 0% { transform: scale(1); } 30% { transform: scale(1.14); } 60% { transform: scale(.98); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .d20.rollt, .d20.rollt .d20-glanz, .d20.ergebnis-success, .d20.ergebnis-partial, .d20.ergebnis-fail, .d20.erfolg-krit, .d20.patzer { animation: dice-ein .3s ease-out; }
+  .d20.rollt, .d20.ergebnis-success, .d20.ergebnis-partial, .d20.ergebnis-fail, .d20.erfolg-krit, .d20.patzer { animation: dice-ein .3s ease-out; }
   @keyframes dice-ein { from { opacity: 0; } to { opacity: 1; } }
 }
 #dice-urteil { font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: bold; letter-spacing: .1em; }
