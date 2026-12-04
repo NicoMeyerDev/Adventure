@@ -4,8 +4,8 @@
   "bild": "lager_karte",
   "absaetze": [
     {
-      "text": "Die Karte ist selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.",
-      "sprechtext": "Die Karte ist selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.",
+      "text": "Auf dem Klapptisch im roten Zelt liegt eine Karte, selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.",
+      "sprechtext": "Auf dem Klapptisch im roten Zelt liegt eine Karte, selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.",
       "ton": "lager_karte_01"
     },
     {
@@ -22,10 +22,13 @@
   "optionen": [
     {
       "id": "zurueck",
-      "text": "Zurück ins Lager",
-      "ziel": "lager",
+      "text": "Zurück zum Tisch",
+      "ziel": "lager_zelt_rot",
       "ziel_schritt": "optionen",
       "folge": "Ihr faltet die Karte zusammen und legt sie zurück."
     }
+  ],
+  "setzt": [
+    "lager_karte_gesehen"
   ]
 }

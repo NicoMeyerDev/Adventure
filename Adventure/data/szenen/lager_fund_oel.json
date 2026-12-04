@@ -1,16 +1,16 @@
 {
   "id": "lager_fund_oel",
-  "titel": "Das rote Zelt",
+  "titel": "Das Lampenöl",
   "bild": "lager_zelte",
   "absaetze": [
     {
-      "text": "Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd durch den Spalt. Niemand ist darin. Auf einem Klapptisch steht ein Tonfläschchen mit Lampenöl, fast voll.",
-      "sprechtext": "Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd durch den Spalt. Niemand ist darin. Auf einem Klapptisch steht ein Tonfläschchen mit Lampenöl, fast voll.",
+      "text": "Das Tonfläschchen ist fast voll. Das Öl riecht süßlich und brennt lange und sauber, das sieht man an der Laterne daneben.",
+      "sprechtext": "Das Tonfläschchen ist fast voll. Das Öl riecht süßlich und brennt lange und sauber, das sieht man an der Laterne daneben.",
       "ton": "lager_fund_oel_01"
     },
     {
-      "text": "Die Laterne brennt weiter, jemand muss sie vor Kurzem entzündet haben. Ihr nehmt das Öl und geht rasch wieder hinaus.",
-      "sprechtext": "Die Laterne brennt weiter, jemand muss sie vor Kurzem entzündet haben. Ihr nehmt das Öl und geht rasch wieder hinaus.",
+      "text": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt auf vielem.",
+      "sprechtext": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt auf vielem.",
       "ton": "lager_fund_oel_02"
     }
   ],
@@ -20,8 +20,8 @@
   "optionen": [
     {
       "id": "zurueck",
-      "text": "Weitersuchen",
-      "ziel": "lager_zelte",
+      "text": "Zurück zum Tisch",
+      "ziel": "lager_zelt_rot",
       "ziel_schritt": "optionen",
       "folge": "Ihr steckt den Fund ein."
     }

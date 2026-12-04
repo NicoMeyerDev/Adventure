@@ -45,11 +45,8 @@
     {
       "id": "laterne",
       "text": "Das rote Zelt betreten, in dem noch Licht brennt",
-      "ziel": "lager_fund_oel",
-      "folge": "Ihr schiebt die Zeltbahn beiseite.",
-      "verborgen_wenn": [
-        "lager_fund_oel"
-      ]
+      "ziel": "lager_zelt_rot",
+      "folge": "Ihr schiebt die Zeltbahn beiseite."
     },
     {
       "id": "zurueck",

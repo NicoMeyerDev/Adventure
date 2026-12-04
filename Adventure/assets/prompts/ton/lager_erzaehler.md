@@ -16,7 +16,7 @@ Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch 
 Das Lager ist echt. Kein altes, überwuchertes, sondern eines, das erst vor kurzer Zeit verlassen wurde. Ein Feuer glimmt noch, zwei Zelte stehen daneben, das eine halb eingestürzt, das andere zu ordentlich.
 
 3. lager_03
-Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Auf einem flachen Stein liegt eine Karte, daneben eine zusammengefaltete Notiz.
+Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Im roten Zelt flackert noch Licht.
 
 4. lager_04
 Der Wald ist still. Nicht ruhig. Still. So, als würde er abwarten, ob ihr den Mut habt, näher zu treten.

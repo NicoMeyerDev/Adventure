@@ -1,0 +1,45 @@
+{
+  "id": "lager_zelt_rot",
+  "titel": "Das rote Zelt",
+  "bild": "lager_karte",
+  "absaetze": [
+    {
+      "text": "Ihr schiebt die Zeltbahn beiseite. Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd über einen Klapptisch. Niemand ist darin.",
+      "sprechtext": "Ihr schiebt die Zeltbahn beiseite. Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd über einen Klapptisch. Niemand ist darin.",
+      "ton": "lager_zelt_rot_01"
+    },
+    {
+      "text": "Auf dem Tisch liegen eine Karte und ein Tonfläschchen mit Lampenöl. Jemand muss die Laterne vor Kurzem entzündet haben.",
+      "sprechtext": "Auf dem Tisch liegen eine Karte und ein Tonfläschchen mit Lampenöl. Jemand muss die Laterne vor Kurzem entzündet haben.",
+      "ton": "lager_zelt_rot_02"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wie lange bleibt ihr in einem Zelt, in dem noch Licht brennt?",
+  "optionen": [
+    {
+      "id": "karte",
+      "text": "Die Karte auf dem Tisch ansehen",
+      "ziel": "lager_karte",
+      "folge": "Ihr beugt euch über den Tisch.",
+      "verborgen_wenn": [
+        "lager_karte_gesehen"
+      ]
+    },
+    {
+      "id": "oel",
+      "text": "Das Tonfläschchen mit Lampenöl nehmen",
+      "ziel": "lager_fund_oel",
+      "folge": "Ihr greift nach dem Fläschchen.",
+      "verborgen_wenn": [
+        "lager_fund_oel"
+      ]
+    },
+    {
+      "id": "zurueck",
+      "text": "Das Zelt verlassen",
+      "ziel": "lager_zelte",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr tretet wieder hinaus in die Dämmerung."
+    }
+  ]
+}

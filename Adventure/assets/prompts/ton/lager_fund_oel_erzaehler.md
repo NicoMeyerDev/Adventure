@@ -1,4 +1,4 @@
-# Erzähler: Das rote Zelt (Szene "lager_fund_oel")
+# Erzähler: Das Lampenöl (Szene "lager_fund_oel")
 
 ## Stimmvorgabe (für das KI-Sprachtool)
 - Sprache: Deutsch (Hochdeutsch)
@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. lager_fund_oel_01
-Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd durch den Spalt. Niemand ist darin. Auf einem Klapptisch steht ein Tonfläschchen mit Lampenöl, fast voll.
+Das Tonfläschchen ist fast voll. Das Öl riecht süßlich und brennt lange und sauber, das sieht man an der Laterne daneben.
 
 2. lager_fund_oel_02
-Die Laterne brennt weiter, jemand muss sie vor Kurzem entzündet haben. Ihr nehmt das Öl und geht rasch wieder hinaus.
+Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt auf vielem.

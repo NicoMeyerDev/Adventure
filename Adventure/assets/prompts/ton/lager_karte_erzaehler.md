@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. lager_karte_01
-Die Karte ist selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.
+Auf dem Klapptisch im roten Zelt liegt eine Karte, selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.
 
 2. lager_karte_02
 Von diesem Lager aus führt eine neue Linie, frisch gezogen, zu einem großen Berg. Mehr Beschriftung gibt es nicht.

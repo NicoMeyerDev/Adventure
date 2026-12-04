@@ -14,8 +14,8 @@
       "ton": "lager_02"
     },
     {
-      "text": "Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Auf einem flachen Stein liegt eine Karte, daneben eine zusammengefaltete Notiz.",
-      "sprechtext": "Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Auf einem flachen Stein liegt eine Karte, daneben eine zusammengefaltete Notiz.",
+      "text": "Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Im roten Zelt flackert noch Licht.",
+      "sprechtext": "Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Im roten Zelt flackert noch Licht.",
       "ton": "lager_03"
     },
     {
@@ -26,18 +26,6 @@
   ],
   "gruppenhinweis": "Sprecht euch ab: Was schaut ihr euch zuerst an? Ihr müsst nicht alles ansehen, aber die Dämmerung wartet nicht.",
   "optionen": [
-    {
-      "id": "karte",
-      "text": "Die Karte auf dem Stein ansehen",
-      "ziel": "lager_karte",
-      "folge": "Ihr tretet an den flachen Stein.",
-      "verborgen_wenn": [
-        "lager_karte_besucht"
-      ],
-      "setzt": [
-        "lager_karte_besucht"
-      ]
-    },
     {
       "id": "feuer",
       "text": "Zur Feuerstelle gehen",
