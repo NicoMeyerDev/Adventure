@@ -4,5 +4,11 @@
     "art": "trank",
     "heilt": 4,
     "text": "Tiefrot und warm. Heilt 4 Leben, einmalig."
+  },
+  "raetseltrank": {
+    "name": "Unbekannter Trank",
+    "art": "trank",
+    "effekt": "ressource_voll",
+    "text": "Eine schimmernde Flüssigkeit, die ihre Farbe wechselt. Der Händler weiß selbst nicht genau, was sie kann."
   }
 }

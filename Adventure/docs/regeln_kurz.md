@@ -69,6 +69,7 @@ Lücken: Bollwerk (Eiserne Haut ist nur ein Kampf-Passiv) und freies Überzeugen
 - **4 Plätze pro Spieler.** Schlüssel und Story-Gegenstände (Karten, Briefe) belegen keinen Platz.
 - **Arten:** *Trank* (heilt 4, einmalig), *Werkzeug* (Seil, Fackel, Öl, Keil: +2 auf die passende Probe, verbraucht sich bei Nutzung), *Schlüssel/Fundstück* (kein Platz, wird von der Story geprüft).
 - **Benutzen:** Außerhalb des Kampfes frei, im Kampf kostet es die Aktion. Man darf einem anderen Spieler etwas geben.
+- **Rätseltrank:** Der "Unbekannte Trank" (Geschenk des Händlers) füllt beim Trinken die Ressource des Trinkers auf das Maximum, heilt aber kein Leben. Ist die Ressource schon voll, wird er nicht verbraucht ("Du spürst gerade nichts."). Er belegt einen Platz und lässt sich reichen. Hat der Empfänger keinen Platz, geht er privat an den nächsten Mitspieler mit freiem Platz, sonst verfällt er.
 - **Start:** Gruppe hat 2 Tränke. Wer im Kapitel keinen Priester hat, findet unauffällig einen dritten.
 - **Kein Gold.** Es gibt keine Läden in 60 bis 90 Minuten, Gold wäre toter Ballast. Belohnungen sind Gegenstände und Story-Folgen.
 
