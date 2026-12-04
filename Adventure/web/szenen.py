@@ -24,6 +24,7 @@ def visible_options(scene: dict, flags: list[str], klassen: set[str] | None = No
     - verborgen_wenn_eines_von: eine Liste von Merkpunkten, einer genügt zum Ausblenden
     - sichtbar_wenn: Liste von Merkpunkten, alle müssen gesetzt sein
     - nur_klasse: nur sichtbar, wenn ein verbundener Spieler diese Klasse hat
+    - nicht_klasse: nur sichtbar, wenn kein verbundener Spieler diese Klasse hat
     """
     sichtbar = []
     for o in scene.get("optionen", []):
@@ -35,6 +36,8 @@ def visible_options(scene: dict, flags: list[str], klassen: set[str] | None = No
         if not all(f in flags for f in o.get("sichtbar_wenn", [])):
             continue
         if o.get("nur_klasse") and o["nur_klasse"] not in (klassen or set()):
+            continue
+        if o.get("nicht_klasse") and o["nicht_klasse"] in (klassen or set()):
             continue
         sichtbar.append(o)
     return sichtbar

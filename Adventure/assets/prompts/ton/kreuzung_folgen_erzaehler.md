@@ -12,7 +12,7 @@ Bild: kreuzung (wiederverwendet)
 ## Sprechtexte
 
 1. kreuzung_mitte_entdeckt_01
-Der Waldläufer geht in die Hocke, streicht über Moos und Gräser. Dann zeigt er zwischen zwei Bäume: ein enger, dunkler Tierpfad, den das Unterholz fast verschluckt hat.
+Ihr geht in die Hocke und streicht über Moos und Gräser. Dann seht ihr es, zwischen zwei Bäumen: ein enger, dunkler Tierpfad, den das Unterholz fast verschluckt hat.
 
 2. kreuzung_nichts_01
-Der Waldläufer sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.
+Ihr sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.
