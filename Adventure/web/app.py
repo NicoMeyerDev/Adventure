@@ -13,7 +13,11 @@ import os
 
 from web.proben import probe_vorbereiten, probe_wuerfeln
 from web.status import item_bewegen, makel_weiter, neuer_status, wirkung_anwenden
-from web.szenen import load_scene, paragraph_count
+from web.szenen import dev_uebersicht, load_scene, paragraph_count
+
+# Entwickler-Szenentest: False schaltet die Dev-Endpunkte und -Aktionen auf dem Server ab
+DEV_SZENEN = True
+DEFAULT_KLASSE = "Bollwerk"
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
 START_SZENE = os.environ.get("SCHATTENMOND_START", "einleitung")
@@ -27,12 +31,23 @@ manager = RoomManager()
 class RoomRequest(BaseModel):
     """Wunsch beim Erstellen: online (jeder am eigenen Gerät) oder lokal (Tisch + Handys)."""
     mode: Literal["online", "local"] = "online"
+    dev: bool = False  # Entwickler-Raum (nur wenn DEV_SZENEN an ist)
 
 
 @app.post("/api/rooms")
 def create_room(request: RoomRequest) -> dict:
-    """Erstellt einen neuen Raum und gibt den Raumcode zurück."""
-    return {"code": manager.create(request.mode).code}
+    """Erstellt einen neuen Raum und gibt den Raumcode zurück (dev nur bei DEV_SZENEN)."""
+    if request.dev and not DEV_SZENEN:
+        raise HTTPException(status_code=403, detail="Szenentest ist abgeschaltet")
+    return {"code": manager.create(request.mode, request.dev).code}
+
+
+@app.get("/api/dev/szenen")
+def dev_szenen() -> dict:
+    """Entwickler-Szenentest: Szenenliste (nach Kapitel gruppiert) und alle Merkpunkte."""
+    if not DEV_SZENEN:
+        raise HTTPException(status_code=404, detail="Nicht gefunden")
+    return dev_uebersicht()
 
 
 @app.get("/api/classes")
@@ -71,6 +86,25 @@ def enter_scene(room, scene_id: str, wuerfler_id: str | None = None) -> None:
     for flag in (data or {}).get("setzt", []):
         if flag not in room.flags:
             room.flags.append(flag)
+
+
+def dev_szene_starten(room, scene_id: str, flags: list) -> bool:
+    """Entwickler-Szenentest: startet den Raum direkt in einer Szene mit gewünschten Merkpunkten.
+
+    Spieler ohne Klasse werden Bollwerk, fehlende Status werden angelegt. Gibt False zurück,
+    wenn die Szene unbekannt ist (dann bleibt alles unverändert).
+    """
+    if not isinstance(scene_id, str) or load_scene(scene_id) is None:
+        return False
+    bekannt = set(dev_uebersicht()["flags"])
+    room.started = True
+    room.probe, room.votes = None, {}
+    for p in room.players.values():
+        p.klasse = p.klasse or DEFAULT_KLASSE
+        p.status = p.status or neuer_status(p.klasse)
+    room.flags = [f for f in dict.fromkeys(flags if isinstance(flags, list) else []) if f in bekannt]
+    enter_scene(room, scene_id)
+    return True
 
 
 def resolve_votes(room) -> None:
@@ -148,6 +182,8 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                         return
                     name = str(message.get("name", "")).strip()[:20] or "Spieler"
                     player = room.add(name, socket)
+                    if room.dev and DEV_SZENEN and player.id == room.host_id:
+                        player.klasse = DEFAULT_KLASSE  # Standardklasse im Dev-Raum, bleibt änderbar
                 await socket.send_json({"type": "joined", "id": player.id, "token": player.token,
                                         "class": player.klasse})
             elif player is not None and kind == "class" and not room.started and not player.ready:
@@ -170,6 +206,15 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                         p.status = p.status or neuer_status(p.klasse)
                 if room.started and room.scene is None and load_scene(START_SZENE):
                     enter_scene(room, START_SZENE)
+            elif (DEV_SZENEN and room.dev and player is not None and player.id == room.host_id
+                  and kind == "dev_scene"):
+                # Szenentest: direkt in eine beliebige Szene springen (nur Host, nur Dev-Raum)
+                if not dev_szene_starten(room, message.get("scene"), message.get("flags")):
+                    await socket.send_json({"type": "notice", "message": "Szene nicht gefunden."})
+            elif (DEV_SZENEN and room.dev and player is not None and player.id == room.host_id
+                  and kind == "dev_liste"):
+                # Szenentest: zurück zur Szenenliste (Lobby), Spielstand und Status bleiben
+                room.scene, room.step, room.votes, room.probe = None, 0, {}, None
             elif (player is not None and kind == "advance" and player.id == room.host_id
                   and room.scene and message.get("step") == room.step):
                 # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.

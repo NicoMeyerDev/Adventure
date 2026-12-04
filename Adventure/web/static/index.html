@@ -23,6 +23,7 @@
     <section id="menu">
       <button id="go-online" class="primary">Online spielen</button>
       <a class="button" href="/table">Lokal spielen</a>
+      <button id="go-dev" class="secondary" hidden>Szenen testen</button>
     </section>
 
     <section id="start" hidden>
@@ -52,6 +53,15 @@
 
     <p id="message" role="status"></p>
     </div>
+    <!-- Entwickler-Szenentest: nur für den Host im Dev-Raum, Szene wählen und Merkpunkte setzen -->
+    <section id="dev-box" class="dev-box" hidden>
+      <h2>Szenen testen</h2>
+      <div id="dev-scenes"></div>
+      <details id="dev-flags">
+        <summary>Merkpunkte setzen</summary>
+        <div id="dev-flag-list"></div>
+      </details>
+    </section>
   </main>
   <!-- Szene: Bild im Hintergrund, Erzähltext unten, Weiter nur für den Host -->
   <div id="scene" class="scene" hidden>
@@ -70,6 +80,7 @@
       <div id="scene-options" class="options" hidden></div>
       <div class="scene-actions">
         <button id="sound" class="link" aria-label="Ton an oder aus">Ton an</button>
+        <button id="dev-list" class="secondary" hidden>Szenenliste</button>
         <button id="scene-next" class="primary" hidden>Weiter</button>
       </div>
     </div>
