@@ -10,10 +10,10 @@
 ## Sprechtexte
 
 1. lager_karte_01
-Auf dem Klapptisch im roten Zelt liegt eine Karte, selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.
+Auf dem Klapptisch im roten Zelt liegt eine Karte, sorgfältig gezeichnet, im Schein der Laterne. Ihr erkennt das Dorf Dornthal, den Fluss, die Brücke und das Lager, in dem ihr steht.
 
 2. lager_karte_02
-Von diesem Lager aus führt eine neue Linie, frisch gezogen, zu einem großen Berg. Mehr Beschriftung gibt es nicht.
+An der Brücke hat jemand an den Rand geschrieben: Brücke gefährlich, aber schnell! Vom Lager führt eine gestrichelte Linie über Hügel und durch Wald zu einer Burg auf einem Berg.
 
 3. lager_karte_03
-Die Notiz daneben ist vom Regen aufgeweicht. Die Tinte ist verlaufen, nur ein einziges Wort ist noch lesbar: Berg.
+Unten links stehen ein paar Zeilen, vom Regen aufgeweicht. Die Tinte ist verlaufen, nur ein einziges Wort ist noch lesbar: Berg.
