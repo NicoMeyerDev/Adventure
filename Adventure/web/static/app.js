@@ -507,7 +507,7 @@ async function renderScene(state) {
   const para = data.absaetze[Math.min(state.step, total - 1)];
   // Bild pro Absatz möglich ("bild" im Absatz); fehlt es, gilt das Szenenbild, sonst das Tor-Bild
   const bild = para.bild || data.bild;
-  el.style.backgroundImage = `url("/static/img/szenen/${bild}.jpg"), url("/static/img/szenen/einleitung.jpg")`;
+  el.style.setProperty("--bild", `url("/static/img/szenen/${bild}.jpg"), url("/static/img/szenen/einleitung.jpg")`);
   const shown = voting ? (data.gruppenhinweis || para.text) : atEnd ? "Fortsetzung folgt..." : para.text;
   text.classList.add("aus");
   setTimeout(() => {

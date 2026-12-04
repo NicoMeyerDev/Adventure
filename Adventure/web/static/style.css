@@ -21,8 +21,12 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .moon, .tagline { display: none; }
 
 /* Szene: Bild als Hintergrund, Text unten */
-.scene { position: absolute; inset: 0; z-index: 3; background: center top / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; }
+.scene { position: absolute; inset: 0; z-index: 3; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
 .scene[hidden] { display: none; }
+/* Bild in Originalgröße ganz sichtbar (contain), dahinter derselbe Ausschnitt abgedunkelt und unscharf */
+.scene::before, .scene::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--bild); background-repeat: no-repeat; }
+.scene::before { background-position: center; background-size: cover; filter: blur(28px) brightness(.55); transform: scale(1.08); }
+.scene::after { background-position: center top; background-size: contain; }
 .status { position: absolute; top: .8rem; right: .8rem; z-index: 2; display: flex; flex-direction: column; gap: .35rem; width: min(15rem, 40vw); }
 .status[hidden] { display: none; }
 .toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 9; margin: 0; padding: .7rem 1.1rem; background: rgba(20, 16, 28, .95); border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; text-align: center; max-width: 90vw; }
