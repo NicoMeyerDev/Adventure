@@ -29,7 +29,7 @@
     },
     {
       "id": "licht",
-      "text": "Eine Fackel entzünden und hochhalten",
+      "text": "Die Fackel höher halten",
       "ziel": "mitte_spuren",
       "folge": "Das Licht reißt Äste aus der Dunkelheit. Die Augen sind verschwunden, die Stille bleibt."
     }

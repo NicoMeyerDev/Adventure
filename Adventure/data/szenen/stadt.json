@@ -62,11 +62,10 @@
       "id": "umkehren",
       "text": "Zur Kreuzung zurückkehren",
       "ziel": "kreuzung",
-      "folge": "Ihr geht zurück, und niemand hält euch auf. Niemand sieht euch nach. An der Kreuzung fällt euch zwischen zwei Bäumen ein dunkler Pfad auf, den ihr vorher übersehen habt.",
+      "folge": "Ihr geht zurück, und niemand hält euch auf. Niemand sieht euch nach.",
       "ziel_schritt": "optionen",
       "setzt": [
-        "stadt_zurueck",
-        "weg_mitte_offen"
+        "stadt_zurueck"
       ]
     },
     {
