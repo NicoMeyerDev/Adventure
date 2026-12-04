@@ -386,11 +386,19 @@ function confirmProbe(id) {
 }
 
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
+/** Versteckt die Optionen und leert sie, damit nie Buttons einer früheren Szene stehen bleiben. */
+function hideOptions() {
+  const box = $("scene-options");
+  box.replaceChildren();
+  box.hidden = true;
+}
+
+/** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
   // Welche Optionen sichtbar sind, entscheidet der Server (Merkpunkte und Klassen der Gruppe)
   const options = (data.optionen || []).filter((o) => state.optionen.includes(o.id));
-  if (!options.length) { box.hidden = true; return; }
+  if (!options.length) { hideOptions(); return; }
   if (myVote && myVote.key !== key) myVote = null;
   const voted = state.voted.includes(myId) || (myVote && myVote.key === key);
   const waiting = state.players.filter((p) => p.online && p.id !== myId && !state.voted.includes(p.id)).length;
@@ -447,7 +455,7 @@ async function renderScene(state) {
   $("sound").textContent = soundOn ? "Ton an" : "Ton aus";
   const key = `${state.scene}:${state.step}`;
   const voting = state.step >= total && hasOptions;
-  if (voting) renderOptions(state, data, key); else $("scene-options").hidden = true;
+  if (voting) renderOptions(state, data, key); else hideOptions();
   if (key === shownKey) return;
   shownKey = key;
   stopNarration();
