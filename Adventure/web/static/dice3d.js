@@ -222,7 +222,8 @@ export function createDice(canvas, platz) {
     const H = Math.max(1, Math.round(box.height));
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
-    const pixelProEinheit = Math.max(40, Math.min(pb.height * 0.82, pb.width * 0.5)) / 2.1;
+    const WUERFEL_GROESSE = 0.7; // Anteil der Platzhaltergröße, kleiner = kleinerer Würfel
+    const pixelProEinheit = Math.max(40, Math.min(pb.height * 0.82, pb.width * 0.5) * WUERFEL_GROESSE) / 2.1;
     const sichtH = H / pixelProEinheit;
     const dist = sichtH / (2 * Math.tan((kamera.fov * Math.PI) / 360));
     kamera.aspect = W / H;
