@@ -13,4 +13,4 @@
 Ein Krachen im Unterholz, dann ein Schnauben, tief und wütend. Zwischen den Stämmen bricht ein gewaltiger Eber hervor, die Borsten verfilzt, die Augen rot unterlaufen.
 
 2. aufbruch_eber_02
-Er ist kein Tier, das hungert. Er ist ein Tier, das etwas gesehen hat. Die Hauer sind lang wie Dolche, und rasend vor Wut hält er direkt auf euch zu.
+Die Hauer sind lang wie Dolche, und rasend vor Wut hält er direkt auf euch zu.
