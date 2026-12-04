@@ -6,12 +6,14 @@
     {
       "text": "Der Markt riecht nach Gewürzen, Blumen, altem Fisch und rohem Fleisch, und alles daran ist ein wenig zu frisch. Die Händler rufen im selben Takt, als hätten sie es geübt.",
       "sprechtext": "Der Markt riecht nach Gewürzen, Blumen, altem Fisch und rohem Fleisch, und alles daran ist ein wenig zu frisch. Die Händler rufen im selben Takt, als hätten sie es geübt.",
-      "ton": "stadt_markt_01"
+      "ton": "stadt_markt_01",
+      "bild": "stadt"
     },
     {
       "text": "Ein Marktbesitzer hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“ Er sieht euch dabei nicht an, sondern über eure Schultern nach Westen.",
       "sprechtext": "Ein Marktbesitzer hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“ Er sieht euch dabei nicht an, sondern über eure Schultern nach Westen.",
-      "ton": "stadt_markt_02"
+      "ton": "stadt_markt_02",
+      "bild": "stadt"
     },
     {
       "text": "Dann zerreißt ein Schrei den Takt. „Dieb! Haltet ihn auf! Den Dieb!“ Ein dürrer Mann hat einen Stand geleert, stößt beinahe mit euch zusammen und rennt in eine Gasse.",

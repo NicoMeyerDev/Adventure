@@ -6,12 +6,14 @@
     {
       "text": "Der Weg wird breiter, dann ebener, dann hat ihn jemand mit viel Mühe gepflastert. Rauch steigt aus einem Dutzend Schornsteinen, gerade und still, als hätte ihn jemand mit dem Lineal gezogen.",
       "sprechtext": "Der Weg wird breiter, dann ebener, dann hat ihn jemand mit viel Mühe gepflastert. Rauch steigt aus einem Dutzend Schornsteinen, gerade und still, als hätte ihn jemand mit dem Lineal gezogen.",
-      "ton": "stadt_01"
+      "ton": "stadt_01",
+      "bild": "stadt_ankunft"
     },
     {
       "text": "Menschen kommen euch entgegen: Holzfäller, ein Kutscher, zwei Frauen mit Körben. Alle grüßen, alle lächeln, und keines dieser Lächeln hört auf, wenn ihr schon vorbei seid.",
       "sprechtext": "Menschen kommen euch entgegen: Holzfäller, ein Kutscher, zwei Frauen mit Körben. Alle grüßen, alle lächeln, und keines dieser Lächeln hört auf, wenn ihr schon vorbei seid.",
-      "ton": "stadt_02"
+      "ton": "stadt_02",
+      "bild": "stadt_ankunft"
     },
     {
       "text": "Niemand im Dorf fragt, wohin ihr wollt. Alle sehen nur kurz nach Westen und lächeln.",
