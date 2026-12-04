@@ -4,18 +4,18 @@
   "bild": "mitte_lager_blick",
   "absaetze": [
     {
-      "text": "Der Pfad endet im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
-      "sprechtext": "Der Pfad endet im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
+      "text": "Die Spuren enden im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
+      "sprechtext": "Die Spuren enden im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
       "ton": "mitte_lager_blick_01"
     },
     {
-      "text": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Niemand ist zu sehen, und niemand weiß, dass ihr hier seid.",
-      "sprechtext": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Niemand ist zu sehen, und niemand weiß, dass ihr hier seid.",
+      "text": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Auf einer Fahne am Zelt erkennt ihr das Wappen vom Abzeichen im Rucksack.",
+      "sprechtext": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Auf einer Fahne am Zelt erkennt ihr das Wappen vom Abzeichen im Rucksack.",
       "ton": "mitte_lager_blick_02"
     },
     {
-      "text": "Das ist euer Vorsprung. Ihr habt Zeit, das Lager in Ruhe zu betrachten, bevor es euch bemerkt, falls es etwas bemerkt.",
-      "sprechtext": "Das ist euer Vorsprung. Ihr habt Zeit, das Lager in Ruhe zu betrachten, bevor es euch bemerkt, falls es etwas bemerkt.",
+      "text": "Niemand ist zu sehen, und niemand weiß, dass ihr hier seid. Das ist euer Vorsprung. Ihr habt Zeit, das Lager in Ruhe zu betrachten, bevor es euch bemerkt, falls es etwas bemerkt.",
+      "sprechtext": "Niemand ist zu sehen, und niemand weiß, dass ihr hier seid. Das ist euer Vorsprung. Ihr habt Zeit, das Lager in Ruhe zu betrachten, bevor es euch bemerkt, falls es etwas bemerkt.",
       "ton": "mitte_lager_blick_03"
     }
   ],

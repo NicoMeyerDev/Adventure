@@ -1,0 +1,34 @@
+{
+  "id": "mitte_spuren",
+  "titel": "Spuren im Moos",
+  "bild": "mitte_spuren",
+  "absaetze": [
+    {
+      "text": "Der Boden wird weicher, und im Moos zeichnen sich Fußspuren ab. Viele, genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Keine einzige führt zurück.",
+      "sprechtext": "Der Boden wird weicher, und im Moos zeichnen sich Fußspuren ab. Viele, genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Keine einzige führt zurück.",
+      "ton": "mitte_spuren_01"
+    },
+    {
+      "text": "Am Rand des Pfades liegt ein Rucksack, aufgeschlitzt und halb im Farn versunken. Darin ein zerbrochener Kompass, ein Streifen sauberer Verband, ein Abzeichen mit einem eingeprägten Wappen. Das Leder ist noch feucht.",
+      "sprechtext": "Am Rand des Pfades liegt ein Rucksack, aufgeschlitzt und halb im Farn versunken. Darin ein zerbrochener Kompass, ein Streifen sauberer Verband, ein Abzeichen mit einem eingeprägten Wappen. Das Leder ist noch feucht.",
+      "ton": "mitte_spuren_02"
+    },
+    {
+      "text": "Wer das hier verloren hat, ist nicht lange her hier vorbeigekommen. Und er ist nicht freiwillig stehen geblieben.",
+      "sprechtext": "Wer das hier verloren hat, ist nicht lange her hier vorbeigekommen. Und er ist nicht freiwillig stehen geblieben.",
+      "ton": "mitte_spuren_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wem gehörte das Abzeichen, und was fangt ihr damit an?",
+  "setzt": [
+    "mitte_ausruestung"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Den Spuren bis zum Waldrand folgen",
+      "ziel": "mitte_lager_blick",
+      "folge": "Ihr steckt den Verband und das Abzeichen ein und folgt den Spuren."
+    }
+  ]
+}

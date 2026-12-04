@@ -4,28 +4,28 @@
   "bild": "mitte",
   "absaetze": [
     {
-      "text": "Der Pfad ist so schmal, dass ihr hintereinander gehen müsst. Äste streifen die Schultern, und das Unterholz schließt sich hinter dem Letzten, als wäre hier nie jemand gewesen.",
-      "sprechtext": "Der Pfad ist so schmal, dass ihr hintereinander gehen müsst. Äste streifen die Schultern, und das Unterholz schließt sich hinter dem Letzten, als wäre hier nie jemand gewesen.",
+      "text": "Der Pfad ist so schmal, dass ihr hintereinander gehen müsst. Das Dickicht drückt von beiden Seiten heran, und hinter dem Letzten schließt sich das Unterholz, als wäre hier nie jemand gewesen.",
+      "sprechtext": "Der Pfad ist so schmal, dass ihr hintereinander gehen müsst. Das Dickicht drückt von beiden Seiten heran, und hinter dem Letzten schließt sich das Unterholz, als wäre hier nie jemand gewesen.",
       "ton": "mitte_01"
     },
     {
-      "text": "Es ist still. Kein Vogel, kein Wind. Nur euer Atem und das weiche Knacken von Moos unter den Stiefeln.",
-      "sprechtext": "Es ist still. Kein Vogel, kein Wind. Nur euer Atem und das weiche Knacken von Moos unter den Stiefeln.",
+      "text": "Tote Bäume ragen aus dem Nebel, schwarz und verdreht, die Äste wie Finger. Ihr seht genauer hin. Einer von ihnen steht anders als vorhin. Oder war es nur ein Baum?",
+      "sprechtext": "Tote Bäume ragen aus dem Nebel, schwarz und verdreht, die Äste wie Finger. Ihr seht genauer hin. Einer von ihnen steht anders als vorhin. Oder war es nur ein Baum?",
       "ton": "mitte_02"
     },
     {
-      "text": "An einer Wurzel hängt ein Fetzen grauer Stoff. Daneben, im feuchten Boden, ein Abdruck, der zu keinem Tier passt, das ihr kennt. Er zeigt in dieselbe Richtung wie euer Pfad.",
-      "sprechtext": "An einer Wurzel hängt ein Fetzen grauer Stoff. Daneben, im feuchten Boden, ein Abdruck, der zu keinem Tier passt, das ihr kennt. Er zeigt in dieselbe Richtung wie euer Pfad.",
+      "text": "Kein Vogel, kein Wind. Nur euer Atem, und das Gefühl, dass der Wald ihn mitzählt.",
+      "sprechtext": "Kein Vogel, kein Wind. Nur euer Atem, und das Gefühl, dass der Wald ihn mitzählt.",
       "ton": "mitte_03"
     }
   ],
-  "gruppenhinweis": "Ein kurzer Moment zum Durchatmen: Wollt ihr dem Pfad wirklich folgen, und wer geht vorn?",
+  "gruppenhinweis": "Ein Moment zum Durchatmen: Wollt ihr dem Pfad wirklich folgen, und wer geht vorn?",
   "optionen": [
     {
       "id": "weiter",
-      "text": "Dem Pfad weiter folgen",
-      "ziel": "mitte_lager_blick",
-      "folge": "Ihr geht tiefer in den Wald, leiser als zuvor."
+      "text": "Dem Pfad tiefer in den Wald folgen",
+      "ziel": "mitte_augen",
+      "folge": "Ihr geht weiter, näher beieinander als zuvor."
     },
     {
       "id": "zurueck",
