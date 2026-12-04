@@ -1,0 +1,38 @@
+{
+  "id": "lager_spuren_vorsprung",
+  "titel": "Spuren im Schlamm",
+  "bild": "lager_spuren",
+  "absaetze": [
+    {
+      "text": "Ihr geht in die Hocke. Neben den Zelten findet ihr Fußspuren im Schlamm, von wie vielen, könnt ihr nicht sagen. Einige sind verwischt, andere mit Absicht unkenntlich gemacht.",
+      "sprechtext": "Ihr geht in die Hocke. Neben den Zelten findet ihr Fußspuren im Schlamm, von wie vielen, könnt ihr nicht sagen. Einige sind verwischt, andere mit Absicht unkenntlich gemacht.",
+      "ton": "lager_spuren_01"
+    },
+    {
+      "text": "Mit den Augen folgt ihr den Spuren. Sie führen in den Wald. Ihr bildet euch ein, dass dort etwas flüstert, ganz leise.",
+      "sprechtext": "Mit den Augen folgt ihr den Spuren. Sie führen in den Wald. Ihr bildet euch ein, dass dort etwas flüstert, ganz leise.",
+      "ton": "lager_spuren_02"
+    },
+    {
+      "text": "Die Abdrücke sind frisch, ihre Ränder scharf, noch kein Tropfen Regen hat sie berührt. Wer dorthin ging, hatte es eilig, und einer von ihnen ist gestolpert.",
+      "sprechtext": "Die Abdrücke sind frisch, ihre Ränder scharf, noch kein Tropfen Regen hat sie berührt. Wer dorthin ging, hatte es eilig, und einer von ihnen ist gestolpert.",
+      "ton": "lager_spuren_vorsprung_01"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Folgt ihr den Spuren sofort, oder durchsucht ihr zuerst das Lager?",
+  "optionen": [
+    {
+      "id": "folgen",
+      "text": "Den Spuren in den Wald folgen",
+      "ziel": "lager_lichtung",
+      "folge": "Ihr folgt den Spuren einen Hang hinab, tiefer in den Wald."
+    },
+    {
+      "id": "zurueck",
+      "text": "Erst das Lager weiter durchsuchen",
+      "ziel": "lager",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr kehrt zu den Zelten zurück."
+    }
+  ]
+}

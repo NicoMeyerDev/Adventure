@@ -1,0 +1,31 @@
+{
+  "id": "lager_karte",
+  "titel": "Die Karte",
+  "bild": "lager_karte",
+  "absaetze": [
+    {
+      "text": "Die Karte ist selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.",
+      "sprechtext": "Die Karte ist selbst gezeichnet, mit Kohle und wenig Sorgfalt. Ihr erkennt das Lager, das Dorf, die Brücke und die Burg, von der eure Reise ausging.",
+      "ton": "lager_karte_01"
+    },
+    {
+      "text": "Von diesem Lager aus führt eine neue Linie, frisch gezogen, zu einem großen Berg. Mehr Beschriftung gibt es nicht.",
+      "sprechtext": "Von diesem Lager aus führt eine neue Linie, frisch gezogen, zu einem großen Berg. Mehr Beschriftung gibt es nicht.",
+      "ton": "lager_karte_02"
+    },
+    {
+      "text": "Die Notiz daneben ist vom Regen aufgeweicht. Die Tinte ist verlaufen, nur ein einziges Wort ist noch lesbar: Berg.",
+      "sprechtext": "Die Notiz daneben ist vom Regen aufgeweicht. Die Tinte ist verlaufen, nur ein einziges Wort ist noch lesbar: Berg.",
+      "ton": "lager_karte_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Lager",
+      "ziel": "lager",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr faltet die Karte zusammen und legt sie zurück."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "lager_zelte_mitte",
+  "titel": "Die Zelte",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Ihr geht zu den Unterkünften. Einige Zelte sind zusammengefallen, andere stehen noch. Es sieht nach schnellem Aufbruch aus, hastig gepackt und doch nicht mitgenommen.",
+      "sprechtext": "Ihr geht zu den Unterkünften. Einige Zelte sind zusammengefallen, andere stehen noch. Es sieht nach schnellem Aufbruch aus, hastig gepackt und doch nicht mitgenommen.",
+      "ton": "lager_zelte_01"
+    },
+    {
+      "text": "Neben einem Zelt liegt noch Ausrüstung, eine leichte Rüstung und ein Kurzschwert. Ihr fragt euch, wem diese Dinge gehören.",
+      "sprechtext": "Neben einem Zelt liegt noch Ausrüstung, eine leichte Rüstung und ein Kurzschwert. Ihr fragt euch, wem diese Dinge gehören.",
+      "ton": "lager_zelte_02"
+    },
+    {
+      "text": "Das Tuch des eingestürzten Zeltes ist von innen noch warm. Hier wurde vor wenigen Minuten gepackt, und jemand hat die Ausrüstung liegen lassen, ohne dass er sie je zurücklassen wollte.",
+      "sprechtext": "Das Tuch des eingestürzten Zeltes ist von innen noch warm. Hier wurde vor wenigen Minuten gepackt, und jemand hat die Ausrüstung liegen lassen, ohne dass er sie je zurücklassen wollte.",
+      "ton": "lager_zelte_mitte_01"
+    },
+    {
+      "text": "Am ordentlichen Zelt hängt die Fahne mit dem Wappen vom Helm im Moos. Der Saum des Umhangs in euren Händen passt dazu. Wer ihn trug, gehörte hierher, und er hat dieses Lager nicht verlassen. Er wurde weggezogen.",
+      "sprechtext": "Am ordentlichen Zelt hängt die Fahne mit dem Wappen vom Helm im Moos. Der Saum des Umhangs in euren Händen passt dazu. Wer ihn trug, gehörte hierher, und er hat dieses Lager nicht verlassen. Er wurde weggezogen.",
+      "ton": "lager_zelte_mitte_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Lager",
+      "ziel": "lager",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr verlasst die Zelte, den Umhang noch in der Hand."
+    }
+  ]
+}
