@@ -9,8 +9,8 @@
       "ton": "aufbruch_gauner_01"
     },
     {
-      "text": "„Reisende ins Tal? Keine Sorge, ich verkaufe nichts mehr.“ Er räuspert sich verlegen. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
-      "sprechtext": "„Reisende ins Tal? Keine Sorge, ich verkaufe nichts mehr.“ Er räuspert sich verlegen. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
+      "text": "„Reisende ins Tal? Keine Sorge, eure Beutel sind sicher, ich bestehle euch nicht mehr, und etwas aufschwatzen will ich euch auch nicht.“ Er räuspert sich verlegen und zieht die Hand hastig von eurem Gürtel zurück. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
+      "sprechtext": "„Reisende ins Tal? Keine Sorge, eure Beutel sind sicher, ich bestehle euch nicht mehr, und etwas aufschwatzen will ich euch auch nicht.“ Er räuspert sich verlegen und zieht die Hand hastig von eurem Gürtel zurück. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
       "ton": "aufbruch_gauner_02"
     },
     {
@@ -19,18 +19,18 @@
       "ton": "aufbruch_gauner_03"
     },
     {
-      "text": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ohne Handel.“",
-      "sprechtext": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ohne Handel.“",
+      "text": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ihr könnt sie vermutlich besser gebrauchen als ich.“",
+      "sprechtext": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ihr könnt sie vermutlich besser gebrauchen als ich.“",
       "ton": "aufbruch_gauner_04"
     },
     {
-      "text": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Wollt ihr ein Schloss knacken, einen Sprung wagen oder einen Feind bezwingen, fällt ein Zwanziger. Erreicht er das Ziel, gelingt es, und bleibt er knapp darunter, gelingt es mit Preis.“",
-      "sprechtext": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Wollt ihr ein Schloss knacken, einen Sprung wagen oder einen Feind bezwingen, fällt ein Zwanziger. Erreicht er das Ziel, gelingt es, und bleibt er knapp darunter, gelingt es mit Preis.“",
+      "text": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Nutzt sie vor wichtigen Entscheidungen. Sie werden euch helfen, oder sie ziehen euch tiefer ins Verderben.“",
+      "sprechtext": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Nutzt sie vor wichtigen Entscheidungen. Sie werden euch helfen, oder sie ziehen euch tiefer ins Verderben.“",
       "ton": "aufbruch_gauner_05"
     },
     {
-      "text": "„Euer Können zählt als Bonus obendrauf. Bei Gruppenproben würfelt der Host für alle, bei Einzelproben wirft jeder selbst.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
-      "sprechtext": "„Euer Können zählt als Bonus obendrauf. Bei Gruppenproben würfelt der Host für alle, bei Einzelproben wirft jeder selbst.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+      "text": "„Mal führen sie euch sicher durch die Nacht, mal lachen sie euch aus.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+      "sprechtext": "„Mal führen sie euch sicher durch die Nacht, mal lachen sie euch aus.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
       "ton": "aufbruch_gauner_06"
     }
   ],

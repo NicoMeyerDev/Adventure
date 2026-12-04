@@ -9,7 +9,7 @@
 - `data/` Klassen, Items, Szenendaten (JSON)
 - `web/` Web-Schicht und Frontend
 - `utils/` Hilfsfunktionen
-- `assets/prompts/` Bildprompts, später auch die Bilder
+- `assets/prompts/bild/` Bildprompts, `assets/prompts/ton/` Tonprompts (Erzähler), später auch die Bilder
 - `agents/` die Rollen-Dateien
 
 **Agenten:** Code, Reviewer, Story, Git, Klassen, Mechanik, Todo. Jeder Agent hält sich an seine Grenzen und fasst nur seinen Bereich an.

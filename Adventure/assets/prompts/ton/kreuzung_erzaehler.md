@@ -16,7 +16,7 @@ Dann erreicht ihr eine Kreuzung. Der Weg teilt sich, und das Gefühl von Sicherh
 Links führt eine alte, ausgetretene Straße zwischen die Hügel. Weit hinten glaubt ihr, das Plätschern eines Flusses zu hören.
 
 3. kreuzung_03
-Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch erzählen von Menschen.
+Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch, erzählen von Menschen.
 
 4. kreuzung_04
-Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen.
+Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen. # eher optional wenn ein Waldläufer dabei ist

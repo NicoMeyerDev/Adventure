@@ -16,4 +16,4 @@ Je tiefer ihr geht, desto fremder wird der Wald. Die Vögel verstummen, der Wind
 Dann versperrt euch ein riesiger umgestürzter Baum den Pfad. Seine Wurzeln ragen wie verkrampfte Finger in die Luft, das Holz ist schwarz und nass.
 
 3. aufbruch_waldweg_03
-Drumherum ist das Unterholz dicht und tückisch. Irgendetwas hat diesen Baum nicht einfach umgeweht.
+Drumherum ist das Unterholz dicht und tückisch.
