@@ -193,3 +193,16 @@ button.link { min-height: 36px; }
 #lobby .avatar { width: 1.6rem; height: 1.6rem; font-size: .85rem; }
 #room-code { font-size: 1.6rem; margin-top: .1rem; }
 #lobby .code-label { font-size: .7rem; }
+
+/* Entwickler-Szenentest (DEV_SZENEN): Szenenliste rechts neben dem Lobby-Menü */
+.dev-box { position: absolute; left: 38%; right: 3%; top: 4%; bottom: 4%; z-index: 2; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .8rem; background: rgba(10, 6, 18, .88); border: 1px solid var(--line); border-radius: .5rem; }
+.dev-box[hidden] { display: none; }
+.dev-box h2 { margin: 0; font-size: 1.1rem; letter-spacing: .1em; }
+.dev-box h3 { margin: .6rem 0 .3rem; font-size: .85rem; color: var(--gold); text-transform: uppercase; letter-spacing: .12em; }
+.dev-scenes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .4rem; }
+.dev-scene { display: grid; gap: .1rem; min-height: 48px; padding: .4rem 1.8rem; text-align: center; }
+.dev-scene small { color: var(--muted); font-size: .7rem; }
+.dev-box summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent-soft); }
+.dev-flag { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.dev-flag input { width: 1.6rem; min-height: 0; height: 1.6rem; flex: none; }
+@media (max-aspect-ratio: 4/3) { .dev-box { position: static; margin: 1rem 0 0; } }

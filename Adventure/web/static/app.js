@@ -1,4 +1,7 @@
 // Spieler-Client (PC oder Handy): Raum erstellen/beitreten, Lobby, automatisches Wiederverbinden.
+// Entwickler-Szenentest: auf false setzen, um den Button und die Szenenliste auszublenden
+// (der Server hat dafür ein eigenes DEV_SZENEN in web/app.py).
+const DEV_SZENEN = true;
 const $ = (id) => document.getElementById(id);
 let socket = null;
 let myId = null;
@@ -24,12 +27,13 @@ function show(text) {
   $("detail-note").textContent = text;
 }
 
-async function createRoom() {
+/** Legt einen Online-Raum an und tritt bei; dev=true erzeugt einen Raum für den Szenentest. */
+async function createRoom(dev = false) {
   try {
     const res = await fetch("/api/rooms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "online" }),
+      body: JSON.stringify({ mode: "online", dev }),
     });
     if (!res.ok) throw new Error();
     connect((await res.json()).code);
@@ -467,9 +471,77 @@ async function renderScene(state) {
   else if (isHost && advance) stepTimer = setTimeout(next, Math.max(6000, para.text.length * 70));
 }
 
+let devData = null;     // Szenenliste und Merkpunkte vom Server (nur Dev)
+
+/** Baut Szenenliste (nach Kapitel gruppiert) und Merkpunkt-Checkboxen einmalig auf. */
+function buildDevBox(data) {
+  const box = $("dev-scenes");
+  box.replaceChildren();
+  for (const g of data.gruppen) {
+    const h = document.createElement("h3");
+    h.textContent = g.name;
+    const grid = document.createElement("div");
+    grid.className = "dev-scenes-grid";
+    for (const s of g.szenen) {
+      const btn = document.createElement("button");
+      btn.className = "dev-scene";
+      btn.textContent = s.titel;
+      const id = document.createElement("small");
+      id.textContent = s.id;
+      btn.appendChild(id);
+      btn.onclick = () => {
+        const flags = [...document.querySelectorAll("#dev-flag-list input:checked")].map((i) => i.value);
+        socket.send(JSON.stringify({ type: "dev_scene", scene: s.id, flags }));
+      };
+      grid.append(btn);
+    }
+    box.append(h, grid);
+  }
+  $("dev-flag-list").replaceChildren(...data.flags.map((f) => {
+    const label = document.createElement("label");
+    label.className = "dev-flag";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.value = f;
+    label.append(cb, document.createTextNode(f));
+    return label;
+  }));
+}
+
+/** Lädt die Dev-Daten einmal und baut die Szenenliste. */
+async function loadDevData() {
+  if (devData) return;
+  try {
+    const res = await fetch("/api/dev/szenen");
+    if (!res.ok) throw new Error();
+    devData = await res.json();
+    buildDevBox(devData);
+  } catch {
+    show("Verbindung unterbrochen, bitte erneut versuchen.");
+  }
+}
+
+/** Zeigt den Button "Szenen testen" im Menü, wenn der Server den Szenentest erlaubt. */
+async function initDevButton() {
+  if (!DEV_SZENEN) return;
+  try {
+    const res = await fetch("/api/dev/szenen");
+    if (!res.ok) return;
+    devData = await res.json();
+    buildDevBox(devData);
+    $("go-dev").hidden = false;
+  } catch {
+    // ohne Server-Freigabe bleibt der Button einfach weg
+  }
+}
+
 function render(state) {
   if (state.probe) showDice(state.probe);
   else { $("dice").hidden = true; clearTimeout(diceTimer); }
+  const devHost = DEV_SZENEN && state.dev && state.host === myId;
+  $("dev-list").hidden = !devHost;
+  $("dev-box").hidden = !(devHost && !state.scene);
+  if (devHost) loadDevData();
   if (state.scene) {
     $("menu").hidden = $("start").hidden = $("klasse").hidden = $("lobby").hidden = true;
     $("back-top").hidden = false;
@@ -485,6 +557,7 @@ function render(state) {
   const picking = !myClass || changingClass;
   $("klasse").hidden = !picking;
   if (!picking) closeDetail();
+  $("dev-box").hidden = !devHost || picking;
   $("lobby").hidden = picking;
   if (picking) {
     show("");
@@ -495,8 +568,8 @@ function render(state) {
   $("players").replaceChildren(...state.players.map((p) => playerRow(p, state)));
   $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
   $("ready").classList.toggle("ready-on", isReady);
-  $("begin").hidden = state.host !== myId || state.started;
-  show(state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
+  $("begin").hidden = state.host !== myId || state.started || (DEV_SZENEN && state.dev);
+  show(DEV_SZENEN && state.dev ? `Szenentest · ${state.players.length} von ${state.max} Spielern` : state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
 }
 
 /** Zeigt wieder das Startmenü (ohne Raum). */
@@ -546,7 +619,9 @@ $("back-top").onclick = () => {
   else leaveRoom();
 };
 $("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("back-top").hidden = false; $("name").focus(); };
-$("create").onclick = createRoom;
+$("create").onclick = () => createRoom();
+$("go-dev").onclick = () => { $("name").value = "Entwickler"; createRoom(true); };
+$("dev-list").onclick = () => socket.send(JSON.stringify({ type: "dev_liste" }));
 $("join").onclick = joinRoom;
 $("ready").onclick = () => {
   isReady = !isReady;
@@ -588,5 +663,6 @@ $("dice-weiter").onclick = () => confirmProbe(shownProbe);
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
 restore();
+initDevButton();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");

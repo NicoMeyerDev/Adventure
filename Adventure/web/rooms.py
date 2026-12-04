@@ -49,6 +49,7 @@ class Room:
     votes: dict[str, str] = field(default_factory=dict)  # Spieler-ID -> gewählte Option
     probe: dict | None = None  # laufende Würfelprobe (wartet auf die Bestätigung durch den Host)
     probe_zaehler: int = 0
+    dev: bool = False  # Entwickler-Szenentest-Raum (Szenen frei wählbar)
     created: float = field(default_factory=time.monotonic)
 
     def is_full(self) -> bool:
@@ -126,6 +127,7 @@ class Room:
             "optionen": self.sichtbare_optionen(),
             "voted": [pid for pid in self.votes if pid in self.players],
             "host": self.host_id,
+            "dev": self.dev,
             "max": MAX_PLAYERS,
             "players": [
                 {"id": p.id, "name": p.name, "ready": p.ready, "online": p.socket is not None}
@@ -137,7 +139,7 @@ class Room:
         """Gibt den Zustand zum Speichern auf der Platte zurück (mit Tokens)."""
         return {
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
-            "scene": self.scene, "step": self.step, "flags": self.flags,
+            "scene": self.scene, "step": self.step, "flags": self.flags, "dev": self.dev,
             "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
                          "klasse": p.klasse, "status": p.status, "meldungen": p.meldungen}
                         for p in self.players.values()],
@@ -148,7 +150,7 @@ class Room:
         """Baut einen Raum aus gespeicherten Daten wieder auf (alle Spieler offline)."""
         room = cls(code=data["code"], mode=data["mode"], started=data["started"],
                    host_id=data["host"], scene=data.get("scene"), step=data.get("step", 0),
-                   flags=list(data.get("flags", [])))
+                   flags=list(data.get("flags", [])), dev=bool(data.get("dev", False)))
         for p in data["players"]:
             room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
                                            p.get("klasse"), status=p.get("status"),
@@ -182,8 +184,8 @@ class RoomManager:
     def __init__(self) -> None:
         self.rooms: dict[str, Room] = {}
 
-    def create(self, mode: str) -> Room:
-        """Legt einen neuen Raum an und verwirft vorher alte, ungenutzte Räume."""
+    def create(self, mode: str, dev: bool = False) -> Room:
+        """Legt einen neuen Raum an (optional als Entwickler-Raum) und verwirft vorher alte, ungenutzte Räume."""
         now = time.monotonic()
         for old in [r for r in self.rooms.values()
                     if not r.has_connections() and not r.started and now - r.created > ROOM_TTL]:
@@ -192,7 +194,7 @@ class RoomManager:
             code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(5))
             if code not in self.rooms and not self._path(code).exists():
                 break
-        room = Room(code=code, mode=mode)
+        room = Room(code=code, mode=mode, dev=dev)
         self.rooms[code] = room
         return room
 

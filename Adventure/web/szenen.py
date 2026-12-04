@@ -47,3 +47,21 @@ def paragraph_count(scene_id: str) -> int:
     """Anzahl der Absätze einer Szene (0, wenn sie fehlt)."""
     scene = load_scene(scene_id)
     return len(scene["absaetze"]) if scene else 0
+
+
+def dev_uebersicht() -> dict:
+    """Übersicht für den Entwickler-Szenentest: Szenen nach ID-Präfix gruppiert, plus alle Merkpunkte.
+
+    Merkpunkte stammen aus "setzt" der Szenen und ihrer Optionen; alles ist stabil sortiert.
+    """
+    gruppen: dict[str, list[dict]] = {}
+    flags: set[str] = set()
+    for path in sorted(SZENEN_DIR.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        flags.update(data.get("setzt", []))
+        for option in data.get("optionen", []):
+            flags.update(option.get("setzt", []))
+        gruppen.setdefault(path.stem.split("_")[0], []).append(
+            {"id": path.stem, "titel": data.get("titel", path.stem)})
+    return {"gruppen": [{"name": name, "szenen": gruppen[name]} for name in sorted(gruppen)],
+            "flags": sorted(flags)}
