@@ -29,56 +29,8 @@
       "ton": "bruecke_05"
     }
   ],
-  "gruppenhinweis": "Sprecht euch ab: Wer geht zuerst, wer sichert, und ist euch die Brücke das Risiko wert? Zurück zur Kreuzung könnt ihr jederzeit.",
+  "gruppenhinweis": "Sprecht euch ab: Ist euch diese Brücke das Risiko wert? Zurück zur Kreuzung könnt ihr jederzeit.",
   "optionen": [
-    {
-      "id": "wagen",
-      "text": "Die Brücke einzeln und schnell überqueren",
-      "ziel": "bruecke_erfolg",
-      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
-      "probe": {
-        "art": "geschick",
-        "schwierigkeit": "normal",
-        "modus": "gruppe",
-        "ziele": {
-          "success": "bruecke_erfolg",
-          "partial": "bruecke_teil",
-          "fail": "bruecke_fehl"
-        }
-      }
-    },
-    {
-      "id": "sichern",
-      "text": "Gemeinsam gehen, sich gegenseitig sichern und stützen",
-      "ziel": "bruecke_erfolg",
-      "folge": "Eine Gruppenprobe auf Standhalten, die Schwierigkeit ist normal.",
-      "probe": {
-        "art": "standhalten",
-        "schwierigkeit": "normal",
-        "modus": "gruppe",
-        "ziele": {
-          "success": "bruecke_erfolg",
-          "partial": "bruecke_teil",
-          "fail": "bruecke_fehl"
-        }
-      }
-    },
-    {
-      "id": "pruefen",
-      "text": "Erst die Lage prüfen: Holz, Seile, Pfeiler",
-      "ziel": "bruecke_pruefen_gut",
-      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist leicht. Das kostet Zeit.",
-      "probe": {
-        "art": "wahrnehmung",
-        "schwierigkeit": "leicht",
-        "modus": "gruppe",
-        "ziele": {
-          "success": "bruecke_pruefen_gut",
-          "partial": "bruecke_pruefen_schlecht",
-          "fail": "bruecke_pruefen_schlecht"
-        }
-      }
-    },
     {
       "id": "zurueck",
       "text": "Umkehren und zur Kreuzung zurückgehen",
@@ -86,6 +38,47 @@
       "folge": "Ihr wendet euch ab. Niemand widerspricht.",
       "setzt": [
         "bruecke_zurueck"
+      ]
+    },
+    {
+      "id": "pruefen",
+      "text": "Die Brücke prüfen: Holz, Seile, Pfeiler",
+      "ziel": "bruecke_erfolg",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist extrem. Die Brücke sieht nicht aus, als würde sie halten.",
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "extrem",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_erfolg",
+          "partial": "bruecke_fehl",
+          "fail": "bruecke_fehl"
+        }
+      },
+      "setzt": [
+        "bruecke_geprueft"
+      ]
+    },
+    {
+      "id": "wagen",
+      "text": "Die Brücke direkt überqueren",
+      "ziel": "bruecke_erfolg",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist extrem. Die Brücke sieht nicht aus, als würde sie halten.",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "extrem",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_erfolg",
+          "partial": "bruecke_fehl",
+          "fail": "bruecke_fehl"
+        }
+      },
+      "setzt": [
+        "bruecke_gewagt"
+      ],
+      "verborgen_wenn": [
+        "bruecke_geprueft"
       ]
     }
   ]

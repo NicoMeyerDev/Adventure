@@ -4,41 +4,36 @@
   "bild": "bruecke_fehl",
   "absaetze": [
     {
-      "text": "Der Schritt klingt nicht anders als die anderen, bis das Brett unter einem von euch einfach nicht mehr da ist. Ein trockenes Bersten, dann Leere.",
-      "sprechtext": "Der Schritt klingt nicht anders als die anderen, bis das Brett unter einem von euch einfach nicht mehr da ist. Ein trockenes Bersten, dann Leere.",
+      "text": "Der erste Schritt hält, der zweite auch. Beim dritten klingt das Holz anders, dumpf, wie etwas, das schon lange nicht mehr trägt.",
+      "sprechtext": "Der erste Schritt hält, der zweite auch. Beim dritten klingt das Holz anders, dumpf, wie etwas, das schon lange nicht mehr trägt.",
       "ton": "bruecke_fehl_01"
     },
     {
-      "text": "Er stürzt bis zur Brust durch, Holz reißt an Armen und Rippen, und unter ihm schwarzes Wasser, das nach ihm zu greifen scheint.",
-      "sprechtext": "Er stürzt bis zur Brust durch, Holz reißt an Armen und Rippen, und unter ihm schwarzes Wasser, das nach ihm zu greifen scheint.",
+      "text": "Dann ist das Brett weg. Wer vorangeht, bricht bis zur Brust durch, Splitter reißen an den Armen, und unten wartet das schwarze Wasser.",
+      "sprechtext": "Dann ist das Brett weg. Wer vorangeht, bricht bis zur Brust durch, Splitter reißen an den Armen, und unten wartet das schwarze Wasser.",
       "ton": "bruecke_fehl_02"
     },
     {
-      "text": "Eine Hand packt ihn am Kragen, eine zweite am Gürtel. Ihr zieht, bis er keuchend auf den Planken liegt.",
-      "sprechtext": "Eine Hand packt ihn am Kragen, eine zweite am Gürtel. Ihr zieht, bis er keuchend auf den Planken liegt.",
+      "text": "Im letzten Augenblick gibt die Planke unter der Hand nach, und er findet Halt. Er wird zurückgerissen, kriecht auf festes Holz und bleibt unverletzt, nur der Schreck sitzt tief.",
+      "sprechtext": "Im letzten Augenblick gibt die Planke unter der Hand nach, und er findet Halt. Er wird zurückgerissen, kriecht auf festes Holz und bleibt unverletzt, nur der Schreck sitzt tief.",
       "ton": "bruecke_fehl_03"
     },
     {
-      "text": "Keiner spricht, bis ihr drüben seid. Hinter euch fällt das zerbrochene Brett ins Wasser, und es treibt gegen die Strömung davon.",
-      "sprechtext": "Keiner spricht, bis ihr drüben seid. Hinter euch fällt das zerbrochene Brett ins Wasser, und es treibt gegen die Strömung davon.",
+      "text": "Hinter euch treibt das zerbrochene Brett gegen die Strömung davon. Ihr wisst, dass ihr hier nicht hinüberkommt.",
+      "sprechtext": "Hinter euch treibt das zerbrochene Brett gegen die Strömung davon. Ihr wisst, dass ihr hier nicht hinüberkommt.",
       "ton": "bruecke_fehl_04"
     }
   ],
   "setzt": [
-    "bruecke_gewagt",
     "bruecke_gerettet",
-    "bruecke_lager"
+    "bruecke_zurueck"
   ],
   "optionen": [
     {
-      "id": "weiter",
-      "text": "Dem Pfad in den Wald folgen",
-      "ziel": "lager",
-      "folge": "Der Pfad ist schmal, und es riecht nach altem Eisen."
+      "id": "zurueck",
+      "text": "Zur Kreuzung zurückkehren",
+      "ziel": "kreuzung",
+      "folge": "Ihr geht zurück, und keiner sieht sich um."
     }
-  ],
-  "wirkung": {
-    "leben": -2,
-    "wer": "wuerfler"
-  }
+  ]
 }
