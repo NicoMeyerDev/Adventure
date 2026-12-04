@@ -30,7 +30,7 @@ Warum: Die Spanne ist klein (9 bis 16), damit sich keine Klasse zerbrechlich anf
 
 ## 3. Würfel und Proben
 
-**W20 + Bonus gegen Schwierigkeit** (so in `checks.py`): trivial 8, leicht 10, normal 12, schwer 15, sehr_schwer 17, extrem 18.
+**W20 + Bonus gegen Schwierigkeit** (so in `checks.py`): trivial 8, leicht 10, normal 12, schwer 15, sehr_schwer 17, extrem 18, aussichtslos 19 (nur 10 % ohne Bonus).
 - **Nat 20** ist immer Erfolg, **Nat 1** immer Fehlschlag.
 - **Teilerfolg:** 1 bis 2 Punkte unter der Schwierigkeit. Es gelingt mit Preis (Zeit, Leben, Lärm, Ressource).
 - **Vorteil/Nachteil:** zwei Würfel, besserer bzw. schlechterer zählt. Beides zusammen hebt sich auf.

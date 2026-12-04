@@ -49,10 +49,10 @@
       "id": "pruefen",
       "text": "Die Brücke prüfen: Holz, Seile, Pfeiler",
       "ziel": "bruecke_erfolg",
-      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist extrem. Die Brücke sieht nicht aus, als würde sie halten.",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist aussichtslos. Die Brücke sieht nicht aus, als würde sie halten.",
       "probe": {
         "art": "wahrnehmung",
-        "schwierigkeit": "extrem",
+        "schwierigkeit": "aussichtslos",
         "modus": "gruppe",
         "ziele": {
           "success": "bruecke_erfolg",
@@ -68,10 +68,10 @@
       "id": "wagen",
       "text": "Die Brücke direkt überqueren",
       "ziel": "bruecke_erfolg",
-      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist extrem. Die Brücke sieht nicht aus, als würde sie halten.",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist aussichtslos. Die Brücke sieht nicht aus, als würde sie halten.",
       "probe": {
         "art": "geschick",
-        "schwierigkeit": "extrem",
+        "schwierigkeit": "aussichtslos",
         "modus": "gruppe",
         "ziele": {
           "success": "bruecke_erfolg",
