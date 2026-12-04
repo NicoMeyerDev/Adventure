@@ -9,8 +9,8 @@
       "ton": "kreuzung_haendler_schlecht_01"
     },
     {
-      "text": "„Falsche Flasche. Aber hier, als Entschädigung.“ Er schiebt euch einen geringelten Schweineschwanz in die Hand. „Bringt Glück. Irgendwem.“",
-      "sprechtext": "„Falsche Flasche. Aber hier, als Entschädigung.“ Er schiebt euch einen geringelten Schweineschwanz in die Hand. „Bringt Glück. Irgendwem.“",
+      "text": "„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“",
+      "sprechtext": "„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“",
       "ton": "kreuzung_haendler_schlecht_02"
     }
   ],
@@ -18,7 +18,7 @@
     "haendler_besucht"
   ],
   "wirkung": {
-    "item": "schweineschwanz",
+    "makel": "schweineschwanz",
     "wer": "wuerfler"
   },
   "optionen": [

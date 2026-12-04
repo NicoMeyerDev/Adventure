@@ -31,6 +31,7 @@ class Player:
     socket: WebSocket | None = None
     left: float | None = None  # Zeitpunkt der Trennung (monotonic), None solange verbunden
     status: dict | None = None  # Leben, Ressource, Inventar (privat, erst ab Spielstart)
+    meldungen: list[str] = field(default_factory=list)  # private Einblendungen, werden mit dem Status gesendet
 
 
 @dataclass
@@ -154,11 +155,13 @@ class Room:
         return room
 
     async def send_status(self) -> None:
-        """Schickt jedem verbundenen Spieler nur seine eigenen Werte (privat)."""
+        """Schickt jedem verbundenen Spieler nur seine eigenen Werte und privaten Meldungen."""
         for p in self.players.values():
             if p.socket and p.status:
                 try:
                     await p.socket.send_json(fuer_spieler(p))
+                    while p.meldungen:
+                        await p.socket.send_json({"type": "notice", "message": p.meldungen.pop(0)})
                 except Exception:
                     pass  # tote Verbindung, wird beim Disconnect aufgeräumt
 
