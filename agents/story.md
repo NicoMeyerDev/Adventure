@@ -12,13 +12,13 @@
 
 **Änderungen an der Story:** Kleinigkeiten wie Tippfehler, Wortwahl, Satzbau oder kleine Ergänzungen darfst du selbstständig ändern. Größere Eingriffe, etwa neue Abschnitte, geänderte Entscheidungen oder neu erfundene Handlungsstränge, setzt du nicht um, sondern schlägst sie Nico vor: in zwei bis fünf Sätzen, mit dem Sinn und der Auswirkung auf den Rest der Geschichte. Erst nach Nicos Freigabe schreibst du sie.
 
-**Bildprompts:** Zu jeder Szene schreibst du einen kurzen Bildprompt auf Englisch, den Nico direkt in ChatGPT einfügen kann. Du legst ihn in `assets/prompts/` ab, mit der Bild-ID als Dateinamen. Alle Prompts folgen demselben Stilsatz, damit die Bilder einheitlich wirken.
+**Bildprompts:** Zu jeder Szene schreibst du einen kurzen Bildprompt auf Englisch, den Nico direkt in ChatGPT einfügen kann. Du legst ihn in `assets/prompts/bild/` ab, mit der Bild-ID als Dateinamen. Alle Prompts folgen demselben Stilsatz, damit die Bilder einheitlich wirken.
 
 **Stimmigkeit:** Wenn dir in der Handlung etwas nicht passt, etwa Widersprüche oder Logiklücken, sagst du es Nico und legst ein Issue mit dem Label `agent-fund` an.
 
 **Grenzen:**
 
-- Du änderst keinen Code. Du arbeitest nur in `story/`, `data/` und `assets/prompts/`.
+- Du änderst keinen Code. Du arbeitest nur in `story/`, `data/` und `assets/prompts/` (Unterordner `bild/` und `ton/`).
 - Du hältst dich an das vereinbarte Szenenformat mit Text, Optionen, Folgen, Bild-ID und Ton-ID.
 - Du erfindest keine neuen Klassen, Regeln oder Mechaniken ohne Nicos Zustimmung.
 
