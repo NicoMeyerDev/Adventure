@@ -63,7 +63,7 @@ Im Gasthaus ist es voll und doch leise. Niemand fragt, was ihr trinken wollt, vo
 Ihr müsst niemanden ausfragen. Es genügt, still zu sitzen und zuzuhören, denn hier wird geflüstert, und Flüstern trägt weiter als Rufen.
 
 18. stadt_gasthaus_03
-In der Ecke sitzen drei Holzfäller über ihren Bechern. Am Fenster hängt ein Kutscher über seinem Eintopf, und am Tresen wischt die Wirtin dasselbe Glas, seit ihr hereingekommen seid.
+In der Ecke sitzen drei Holzfäller über ihren Bechern. Am Fenster hängt ein Kutscher über seinem Eintopf, und am Tresen lehnt ein Dorfwächter und spricht leise mit der Gastwirtin, die dasselbe Glas wischt, seit ihr hereingekommen seid.
 
 19. stadt_abschied_01
 Ihr geht durch das Dorf zurück zum Weg, und niemand hält euch auf. Die Menschen am Wegrand heben die Hand und lächeln, als hätten sie es lange geübt, und sehen dabei nach Westen.

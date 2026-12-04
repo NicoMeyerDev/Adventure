@@ -4,13 +4,13 @@
   "bild": "stadt_gasthaus",
   "absaetze": [
     {
-      "text": "„… seit dem Frühjahr der Geruch“, murmelt einer der Holzfäller. „Kalter Rauch. Altes Eisen. Der Wind trägt ihn aus dem Westen, und die Hunde wollen nicht mehr hinaus.“",
-      "sprechtext": "„… seit dem Frühjahr der Geruch“, murmelt einer der Holzfäller. „Kalter Rauch. Altes Eisen. Der Wind trägt ihn aus dem Westen, und die Hunde wollen nicht mehr hinaus.“",
+      "text": "„… Stimmen im tiefen Wald“, murmelt einer der Holzfäller. „Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen.“",
+      "sprechtext": "„… Stimmen im tiefen Wald“, murmelt einer der Holzfäller. „Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen.“",
       "ton": "stadt_gasthaus_holz_gut_01"
     },
     {
-      "text": "„Dort hinten, wo wir nicht mehr schlagen, brennt ein Feuer“, sagt ein anderer, leiser, „und keiner hat es angezündet.“ Dann sehen sie auf, und das Gespräch ist zu Ende.",
-      "sprechtext": "„Dort hinten, wo wir nicht mehr schlagen, brennt ein Feuer“, sagt ein anderer, leiser, „und keiner hat es angezündet.“ Dann sehen sie auf, und das Gespräch ist zu Ende.",
+      "text": "„Ach, das bildest du dir doch ein“, winkt sein Kollege ab. „Du musst mehr schlafen oder weniger trinken.“ Der Erste starrt in seinen Becher, und keiner widerspricht.",
+      "sprechtext": "„Ach, das bildest du dir doch ein“, winkt sein Kollege ab. „Du musst mehr schlafen oder weniger trinken.“ Der Erste starrt in seinen Becher, und keiner widerspricht.",
       "ton": "stadt_gasthaus_holz_gut_02"
     }
   ],

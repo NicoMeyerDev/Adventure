@@ -4,25 +4,26 @@
   "bild": "stadt_gasse",
   "absaetze": [
     {
-      "text": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Vielleicht hilft es euch. Vielleicht auch nicht“, keucht er. Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt.",
-      "sprechtext": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Vielleicht hilft es euch. Vielleicht auch nicht“, keucht er. Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt.",
+      "text": "Ihr erwischt ihn am Ärmel, aber nicht fest. „An der Kreuzung gibt es noch einen dritten Pfad“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
+      "sprechtext": "Ihr erwischt ihn am Ärmel, aber nicht fest. „An der Kreuzung gibt es noch einen dritten Pfad“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
       "ton": "stadt_gasse_teil_01"
     },
     {
-      "text": "Dann reißt er sich los, und ihr bleibt mit einem Stück Stoff und mehr Rätseln zurück. An der Mauer hat er mit dem Nagel etwas eingekratzt, das aussieht wie ein Pfeil.",
-      "sprechtext": "Dann reißt er sich los, und ihr bleibt mit einem Stück Stoff und mehr Rätseln zurück. An der Mauer hat er mit dem Nagel etwas eingekratzt, das aussieht wie ein Pfeil.",
+      "text": "Dann reißt er sich los und ist fort, und ihr bleibt mit einem Stück Stoff in der Hand zurück.",
+      "sprechtext": "Dann reißt er sich los und ist fort, und ihr bleibt mit einem Stück Stoff in der Hand zurück.",
       "ton": "stadt_gasse_teil_02"
     }
   ],
   "setzt": [
-    "dieb_hinweis"
+    "dieb_hinweis",
+    "weg_mitte_offen"
   ],
   "optionen": [
     {
       "id": "zurueck",
       "text": "Zurück auf den Markt",
       "ziel": "stadt_markt",
-      "folge": "Ihr geht mit mehr Fragen, als ihr gekommen seid.",
+      "folge": "Ihr geht zurück und denkt an die Kreuzung.",
       "ziel_schritt": "optionen"
     }
   ]

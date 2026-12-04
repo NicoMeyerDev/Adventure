@@ -14,8 +14,8 @@
       "ton": "stadt_gasthaus_02"
     },
     {
-      "text": "In der Ecke sitzen drei Holzfäller über ihren Bechern. Am Fenster hängt ein Kutscher über seinem Eintopf, und am Tresen wischt die Wirtin dasselbe Glas, seit ihr hereingekommen seid.",
-      "sprechtext": "In der Ecke sitzen drei Holzfäller über ihren Bechern. Am Fenster hängt ein Kutscher über seinem Eintopf, und am Tresen wischt die Wirtin dasselbe Glas, seit ihr hereingekommen seid.",
+      "text": "In der Ecke sitzen drei Holzfäller über ihren Bechern. Am Fenster hängt ein Kutscher über seinem Eintopf, und am Tresen lehnt ein Dorfwächter und spricht leise mit der Gastwirtin, die dasselbe Glas wischt, seit ihr hereingekommen seid.",
+      "sprechtext": "In der Ecke sitzen drei Holzfäller über ihren Bechern. Am Fenster hängt ein Kutscher über seinem Eintopf, und am Tresen lehnt ein Dorfwächter und spricht leise mit der Gastwirtin, die dasselbe Glas wischt, seit ihr hereingekommen seid.",
       "ton": "stadt_gasthaus_03"
     }
   ],
@@ -66,24 +66,24 @@
       }
     },
     {
-      "id": "wirtin",
-      "text": "Am Tresen bleiben und die Wirtin belauschen",
-      "ziel": "stadt_gasthaus_wirtin_gut",
+      "id": "wache",
+      "text": "Der Dorfwache und der Gastwirtin am Tresen zuhören",
+      "ziel": "stadt_gasthaus_wache_gut",
       "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist normal.",
       "verborgen_wenn": [
-        "tisch_wirtin"
+        "tisch_wache"
       ],
       "setzt": [
-        "tisch_wirtin"
+        "tisch_wache"
       ],
       "probe": {
         "art": "wahrnehmung",
         "schwierigkeit": "normal",
         "modus": "gruppe",
         "ziele": {
-          "success": "stadt_gasthaus_wirtin_gut",
-          "partial": "stadt_gasthaus_wirtin_fehl",
-          "fail": "stadt_gasthaus_wirtin_fehl"
+          "success": "stadt_gasthaus_wache_gut",
+          "partial": "stadt_gasthaus_wache_fehl",
+          "fail": "stadt_gasthaus_wache_fehl"
         }
       }
     },

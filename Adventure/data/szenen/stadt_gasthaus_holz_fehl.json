@@ -4,25 +4,22 @@
   "bild": "stadt_gasthaus",
   "absaetze": [
     {
-      "text": "„… sicher, die Brücke hält“, sagt einer der Holzfäller laut. „Ich bin gestern drübergegangen, mit dem Wagen.“ Die anderen nicken, alle gleichzeitig.",
-      "sprechtext": "„… sicher, die Brücke hält“, sagt einer der Holzfäller laut. „Ich bin gestern drübergegangen, mit dem Wagen.“ Die anderen nicken, alle gleichzeitig.",
+      "text": "Die Holzfäller reden alle gleichzeitig und aneinander vorbei. „… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …“ Nichts davon ergibt zusammen einen Satz.",
+      "sprechtext": "Die Holzfäller reden alle gleichzeitig und aneinander vorbei. „… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …“ Nichts davon ergibt zusammen einen Satz.",
       "ton": "stadt_gasthaus_holz_fehl_01"
     },
     {
-      "text": "Ihr könnt nicht sagen, ob er lügt oder sich irrt. Es klingt zu glatt, und das Wort „gestern“ kommt dreimal vor.",
-      "sprechtext": "Ihr könnt nicht sagen, ob er lügt oder sich irrt. Es klingt zu glatt, und das Wort „gestern“ kommt dreimal vor.",
+      "text": "Ihr hört Wörter, aber keine Auskunft. Als einer von ihnen lacht, lachen alle, eine Spur zu spät.",
+      "sprechtext": "Ihr hört Wörter, aber keine Auskunft. Als einer von ihnen lacht, lachen alle, eine Spur zu spät.",
       "ton": "stadt_gasthaus_holz_fehl_02"
     }
-  ],
-  "setzt": [
-    "gasthaus_gelauscht"
   ],
   "optionen": [
     {
       "id": "zurueck",
       "text": "Zurück an euren Tisch",
       "ziel": "stadt_gasthaus",
-      "folge": "Ihr trinkt und merkt euch, was gesagt wurde.",
+      "folge": "Ihr trinkt und lasst es gut sein.",
       "ziel_schritt": "optionen"
     }
   ]

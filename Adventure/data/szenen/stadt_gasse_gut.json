@@ -9,13 +9,13 @@
       "ton": "stadt_gasse_gut_01"
     },
     {
-      "text": "„Ihr seid keine Händler, und ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Der Geruch, kalter Rauch, altes Eisen: Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“",
-      "sprechtext": "„Ihr seid keine Händler, und ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Der Geruch, kalter Rauch, altes Eisen: Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“",
+      "text": "„Ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft.“",
+      "sprechtext": "„Ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft.“",
       "ton": "stadt_gasse_gut_02"
     },
     {
-      "text": "Ihr lasst ihn gehen. Er rennt nicht, er geht, und an der Ecke sagt er, ohne sich umzudrehen: „Dorthin gehe ich nicht zurück. Nicht für Gold.“",
-      "sprechtext": "Ihr lasst ihn gehen. Er rennt nicht, er geht, und an der Ecke sagt er, ohne sich umzudrehen: „Dorthin gehe ich nicht zurück. Nicht für Gold.“",
+      "text": "Er sieht dabei nicht euch an, sondern die Straße hinunter, aus der ihr gekommen seid. Dann geht er, ohne zu rennen, und an der Ecke sagt er, ohne sich umzudrehen: „In den Wald gehe ich nicht zurück. Nicht für Gold.“",
+      "sprechtext": "Er sieht dabei nicht euch an, sondern die Straße hinunter, aus der ihr gekommen seid. Dann geht er, ohne zu rennen, und an der Ecke sagt er, ohne sich umzudrehen: „In den Wald gehe ich nicht zurück. Nicht für Gold.“",
       "ton": "stadt_gasse_gut_03"
     }
   ],
@@ -28,7 +28,7 @@
       "id": "zurueck",
       "text": "Zurück auf den Markt",
       "ziel": "stadt_markt",
-      "folge": "Ihr behaltet jedes Wort.",
+      "folge": "Ihr behaltet jedes Wort und wisst nicht, was es bedeutet.",
       "ziel_schritt": "optionen"
     }
   ]

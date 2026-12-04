@@ -22,16 +22,16 @@ Der Marktbesitzer ist ein breiter Mann mit rotem Gesicht, und er schimpft schon,
 Ihr holt ihn in einer Gasse hinter dem Markt ein, wo sie an einer Mauer endet. Der Dieb dreht sich um, die Beute an die Brust gedrückt, und hebt die Hände, atemlos und seltsam ruhig.
 
 4. stadt_gasse_gut_02
-„Ihr seid keine Händler, und ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Der Geruch, kalter Rauch, altes Eisen: Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“
+„Ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft.“
 
 5. stadt_gasse_gut_03
-Ihr lasst ihn gehen. Er rennt nicht, er geht, und an der Ecke sagt er, ohne sich umzudrehen: „Dorthin gehe ich nicht zurück. Nicht für Gold.“
+Er sieht dabei nicht euch an, sondern die Straße hinunter, aus der ihr gekommen seid. Dann geht er, ohne zu rennen, und an der Ecke sagt er, ohne sich umzudrehen: „In den Wald gehe ich nicht zurück. Nicht für Gold.“
 
 6. stadt_gasse_teil_01
-Ihr erwischt ihn am Ärmel, aber nicht fest. „Vielleicht hilft es euch. Vielleicht auch nicht“, keucht er. Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt.
+Ihr erwischt ihn am Ärmel, aber nicht fest. „An der Kreuzung gibt es noch einen dritten Pfad“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.
 
 7. stadt_gasse_teil_02
-Dann reißt er sich los, und ihr bleibt mit einem Stück Stoff und mehr Rätseln zurück. An der Mauer hat er mit dem Nagel etwas eingekratzt, das aussieht wie ein Pfeil.
+Dann reißt er sich los und ist fort, und ihr bleibt mit einem Stück Stoff in der Hand zurück.
 
 8. stadt_gasse_fehl_01
 Er kennt die Gassen besser als ihr. Zwei Ecken, ein Zaun, ein Hof voller Wäsche, und er ist fort. Ihr steht allein und hört nur euren eigenen Atem.
@@ -67,40 +67,40 @@ Die Zeichen sind alt und gedrängt, und je länger ihr sie ansieht, desto mehr g
 Mehr als ein ungutes Gefühl bleibt nicht. Ihr wisst nur, dass ihr beim Wegsehen kurz Angst hattet, und dass das Gefühl nicht von euch kam.
 
 19. stadt_gasthaus_holz_gut_01
-„… seit dem Frühjahr der Geruch“, murmelt einer der Holzfäller. „Kalter Rauch. Altes Eisen. Der Wind trägt ihn aus dem Westen, und die Hunde wollen nicht mehr hinaus.“
+„… Stimmen im tiefen Wald“, murmelt einer der Holzfäller. „Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen.“
 
 20. stadt_gasthaus_holz_gut_02
-„Dort hinten, wo wir nicht mehr schlagen, brennt ein Feuer“, sagt ein anderer, leiser, „und keiner hat es angezündet.“ Dann sehen sie auf, und das Gespräch ist zu Ende.
+„Ach, das bildest du dir doch ein“, winkt sein Kollege ab. „Du musst mehr schlafen oder weniger trinken.“ Der Erste starrt in seinen Becher, und keiner widerspricht.
 
 21. stadt_gasthaus_holz_fehl_01
-„… sicher, die Brücke hält“, sagt einer der Holzfäller laut. „Ich bin gestern drübergegangen, mit dem Wagen.“ Die anderen nicken, alle gleichzeitig.
+Die Holzfäller reden alle gleichzeitig und aneinander vorbei. „… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …“ Nichts davon ergibt zusammen einen Satz.
 
 22. stadt_gasthaus_holz_fehl_02
-Ihr könnt nicht sagen, ob er lügt oder sich irrt. Es klingt zu glatt, und das Wort „gestern“ kommt dreimal vor.
+Ihr hört Wörter, aber keine Auskunft. Als einer von ihnen lacht, lachen alle, eine Spur zu spät.
 
 23. stadt_gasthaus_kutscher_gut_01
 „… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“
 
 24. stadt_gasthaus_kutscher_gut_02
-„Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen“, fährt er fort, „und kein einziger Wagen kam zurück.“ Er schiebt den Teller von sich, als hätte er keinen Hunger mehr.
+„Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen, und kein einziger Wagen kam zurück.“ Er schnaubt. „Und der König verlangt so viele Steuern. Er sollte davon mal die Wege reparieren.“
 
 25. stadt_gasthaus_kutscher_fehl_01
-Der Kutscher spricht mit sich selbst, halblaut, und widerspricht sich im selben Atemzug. „Einen dritten Weg gibt es nicht. Doch, einen gibt es, aber den kennen nur die Tiere. Nein, das ist Unsinn.“
+Der Kutscher spricht halblaut mit sich selbst und widerspricht sich im selben Atemzug. „Die Straße ist sicher. Nein, ist sie nicht. Die Truppen kommen zurück, bald, gestern schon.“
 
 26. stadt_gasthaus_kutscher_fehl_02
 Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.
 
-27. stadt_gasthaus_wirtin_gut_01
-Die Wirtin spricht mit einem Gast, ohne die Lippen viel zu bewegen. „Nachts rufen sie. Im Wald, ganz leise, und mit Stimmen, die man kennt. Die Kinder wachen davon auf.“
+27. stadt_gasthaus_wache_gut_01
+Der Dorfwächter hat den Helm neben seinen Becher gestellt und spricht leise mit der Gastwirtin. „Ich höre nachts Stimmen“, sagt er. „Die klingen wie die von meinen Nachbarn. Von meinen Kindern. Oder von meiner toten Frau.“
 
-28. stadt_gasthaus_wirtin_gut_02
-„Wer antwortet, ist am Morgen nicht mehr da“, sagt sie. Das Glas in ihrer Hand dreht sich weiter. „Und wir? Wir haben gelernt, nicht hinzuhören.“
+28. stadt_gasthaus_wache_gut_02
+Die Gastwirtin legt ihm die Hand auf den Arm und schweigt lange. „Antworte nicht“, sagt sie schließlich. „Das machen alle so, die noch hier sind.“
 
-29. stadt_gasthaus_wirtin_fehl_01
-Die Wirtin merkt, dass ihr lauscht, und lächelt, sehr breit. „Noch einen Eintopf? Gern geschehen, der Wald gibt uns, was wir brauchen.“
+29. stadt_gasthaus_wache_fehl_01
+Der Wächter und die Gastwirtin reden über das Fass im Keller, über den Preis für Hafer und über jemanden, der Schulden hat. Zwischendurch sagt einer einen Satz, der zu nichts passt, und der andere nickt ernst.
 
-30. stadt_gasthaus_wirtin_fehl_02
-Mehr hört ihr nicht. Sie spricht von Wetter, vom Preis für Holz und von nichts, was irgendwohin führt, und sie sieht dabei kein einziges Mal nach Westen. Das fällt euch erst später auf.
+30. stadt_gasthaus_wache_fehl_02
+Ihr lauscht lange, aber der Faden reißt immer wieder ab. Was bleibt, ist das Gefühl, dass etwas Wichtiges gesagt und wieder verschluckt wurde.
 
 31. stadt_gasthaus_witterung_01
 Ihr lasst den Blick wandern und zählt, statt zu lauschen. Jahre auf der Jagd haben euch gelehrt, dass nicht das Laute verdächtig ist, sondern das, was zusammenpasst.
