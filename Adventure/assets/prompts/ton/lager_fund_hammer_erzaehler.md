@@ -1,4 +1,4 @@
-# Erzähler: Der Hammer (Szene "lager_fund_hammer")
+# Erzähler: Die Kiste beim Zelt (Szene "lager_fund_hammer")
 
 ## Stimmvorgabe (für das KI-Sprachtool)
 - Sprache: Deutsch (Hochdeutsch)
@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. lager_fund_hammer_01
-Neben der Werkzeugkiste lehnt ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.
+In der Kiste beim zerrissenen Zelt liegen Lumpen, rostige Nägel und ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.
 
 2. lager_fund_hammer_02
 Wer so einen Hammer trägt, wollte etwas bauen oder etwas brechen.

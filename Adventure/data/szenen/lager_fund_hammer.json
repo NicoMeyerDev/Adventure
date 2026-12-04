@@ -1,11 +1,11 @@
 {
   "id": "lager_fund_hammer",
-  "titel": "Der Hammer",
+  "titel": "Die Kiste beim Zelt",
   "bild": "lager_zelte",
   "absaetze": [
     {
-      "text": "Neben der Werkzeugkiste lehnt ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
-      "sprechtext": "Neben der Werkzeugkiste lehnt ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
+      "text": "In der Kiste beim zerrissenen Zelt liegen Lumpen, rostige Nägel und ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
+      "sprechtext": "In der Kiste beim zerrissenen Zelt liegen Lumpen, rostige Nägel und ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
       "ton": "lager_fund_hammer_01"
     },
     {

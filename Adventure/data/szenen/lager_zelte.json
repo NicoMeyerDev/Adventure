@@ -26,7 +26,7 @@
     },
     {
       "id": "kiste",
-      "text": "Die Werkzeugkiste öffnen",
+      "text": "Die Kiste vor dem ordentlichen Zelt öffnen",
       "ziel": "lager_fund_keil",
       "folge": "Ihr seht genauer hin.",
       "verborgen_wenn": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "hammer",
-      "text": "Den Hammer neben der Kiste ansehen",
+      "text": "In der Kiste beim zerrissenen Zelt nachsehen",
       "ziel": "lager_fund_hammer",
       "folge": "Ihr seht genauer hin.",
       "verborgen_wenn": [
