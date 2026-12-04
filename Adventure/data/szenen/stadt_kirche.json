@@ -1,0 +1,67 @@
+{
+  "id": "stadt_kirche",
+  "titel": "Die Kirche",
+  "bild": "stadt_kirche",
+  "absaetze": [
+    {
+      "text": "Drinnen ist es kalt, obwohl draußen die Sonne scheint, und das Licht der bunten Fenster fällt nicht auf den Boden, sondern bleibt an den Wänden hängen.",
+      "sprechtext": "Drinnen ist es kalt, obwohl draußen die Sonne scheint, und das Licht der bunten Fenster fällt nicht auf den Boden, sondern bleibt an den Wänden hängen.",
+      "ton": "stadt_kirche_01"
+    },
+    {
+      "text": "Am Altar kniet ein Pastor in schwarzer Robe und betet leise, einen Namen nach dem anderen. Er hat euch bemerkt, ohne sich umzudrehen.",
+      "sprechtext": "Am Altar kniet ein Pastor in schwarzer Robe und betet leise, einen Namen nach dem anderen. Er hat euch bemerkt, ohne sich umzudrehen.",
+      "ton": "stadt_kirche_02"
+    },
+    {
+      "text": "„Wer seid ihr?“, fragt er in die Stille. „Seid ihr auch im Auftrag der Krone hier, wie die anderen?“ Er wartet nicht auf eine Antwort.",
+      "sprechtext": "„Wer seid ihr?“, fragt er in die Stille. „Seid ihr auch im Auftrag der Krone hier, wie die anderen?“ Er wartet nicht auf eine Antwort.",
+      "ton": "stadt_kirche_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Sprecht ihr mit dem Pastor, oder geht ihr? Er wird euch etwas sagen, das euch nicht gefällt.",
+  "optionen": [
+    {
+      "id": "pastor",
+      "text": "Zu dem Pastor treten",
+      "ziel": "stadt_pastor",
+      "folge": "Ihr geht leise den Gang hinunter.",
+      "verborgen_wenn": [
+        "pastor_gehoert"
+      ]
+    },
+    {
+      "id": "runen",
+      "text": "Die Zeichen am Altar lesen",
+      "ziel": "stadt_runen_gut",
+      "folge": "Eine Gruppenprobe auf Wissen, die Schwierigkeit ist normal.",
+      "nur_klasse": "Zauberer",
+      "verborgen_wenn": [
+        "runen_versucht"
+      ],
+      "setzt": [
+        "runen_versucht"
+      ],
+      "probe": {
+        "art": "wissen",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_runen_gut",
+          "partial": "stadt_runen_fehl",
+          "fail": "stadt_runen_fehl"
+        }
+      }
+    },
+    {
+      "id": "weiter",
+      "text": "Die Kirche verlassen",
+      "ziel": "stadt",
+      "folge": "Die Tür schließt sich hinter euch, leiser, als sie sollte.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "kirche_besucht"
+      ]
+    }
+  ]
+}

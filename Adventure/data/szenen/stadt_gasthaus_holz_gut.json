@@ -1,0 +1,30 @@
+{
+  "id": "stadt_gasthaus_holz_gut",
+  "titel": "Gasthaus: Die Holzfäller",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "„… Stimmen im tiefen Wald“, murmelt einer der Holzfäller. „Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen.“",
+      "sprechtext": "„… Stimmen im tiefen Wald“, murmelt einer der Holzfäller. „Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen.“",
+      "ton": "stadt_gasthaus_holz_gut_01"
+    },
+    {
+      "text": "„Ach, das bildest du dir doch ein“, winkt sein Kollege ab. „Du musst mehr schlafen oder weniger trinken.“ Der Erste starrt in seinen Becher, und keiner widerspricht.",
+      "sprechtext": "„Ach, das bildest du dir doch ein“, winkt sein Kollege ab. „Du musst mehr schlafen oder weniger trinken.“ Der Erste starrt in seinen Becher, und keiner widerspricht.",
+      "ton": "stadt_gasthaus_holz_gut_02"
+    }
+  ],
+  "setzt": [
+    "gasthaus_gelauscht",
+    "lager_eisen_hinweis"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr trinkt, ohne zu schmecken.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

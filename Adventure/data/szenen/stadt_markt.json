@@ -1,0 +1,93 @@
+{
+  "id": "stadt_markt",
+  "titel": "Der Markt",
+  "bild": "stadt_markt",
+  "absaetze": [
+    {
+      "text": "Der Markt riecht nach Gewürzen, Blumen, altem Fisch und rohem Fleisch, und alles daran ist ein wenig zu frisch. Die Händler rufen im selben Takt, als hätten sie es geübt.",
+      "sprechtext": "Der Markt riecht nach Gewürzen, Blumen, altem Fisch und rohem Fleisch, und alles daran ist ein wenig zu frisch. Die Händler rufen im selben Takt, als hätten sie es geübt.",
+      "ton": "stadt_markt_01"
+    },
+    {
+      "text": "Ein Marktbesitzer hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“ Er sieht euch dabei nicht an, sondern über eure Schultern nach Westen.",
+      "sprechtext": "Ein Marktbesitzer hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“ Er sieht euch dabei nicht an, sondern über eure Schultern nach Westen.",
+      "ton": "stadt_markt_02"
+    },
+    {
+      "text": "Dann zerreißt ein Schrei den Takt. „Dieb! Haltet ihn auf! Den Dieb!“ Ein dürrer Mann hat einen Stand geleert, stößt beinahe mit euch zusammen und rennt in eine Gasse.",
+      "sprechtext": "Dann zerreißt ein Schrei den Takt. „Dieb! Haltet ihn auf! Den Dieb!“ Ein dürrer Mann hat einen Stand geleert, stößt beinahe mit euch zusammen und rennt in eine Gasse.",
+      "ton": "stadt_markt_03"
+    },
+    {
+      "text": "Der Marktbesitzer steht vor seinem leeren Tisch. „Hilfe! So helft doch!“ Nur ihr rührt euch. Die anderen Händler rufen weiter ihre Ware aus, im selben Takt, als wäre nichts geschehen.",
+      "sprechtext": "Der Marktbesitzer steht vor seinem leeren Tisch. „Hilfe! So helft doch!“ Nur ihr rührt euch. Die anderen Händler rufen weiter ihre Ware aus, im selben Takt, als wäre nichts geschehen.",
+      "ton": "stadt_markt_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Setzt ihr dem Dieb nach, hört ihr dem Marktbesitzer zu, oder geht ihr weiter? Nachsetzen könnt ihr nur einmal.",
+  "optionen": [
+    {
+      "id": "nachsetzen",
+      "text": "Dem Dieb hinterherrennen",
+      "ziel": "stadt_gasse_gut",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
+      "verborgen_wenn": [
+        "dieb_verfolgt"
+      ],
+      "setzt": [
+        "dieb_verfolgt"
+      ],
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_gasse_gut",
+          "partial": "stadt_gasse_teil",
+          "fail": "stadt_gasse_fehl"
+        }
+      }
+    },
+    {
+      "id": "spur",
+      "text": "Seiner Spur durch die Gassen folgen",
+      "ziel": "stadt_gasse_gut",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist normal.",
+      "verborgen_wenn": [
+        "dieb_verfolgt"
+      ],
+      "setzt": [
+        "dieb_verfolgt"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_gasse_gut",
+          "partial": "stadt_gasse_teil",
+          "fail": "stadt_gasse_fehl"
+        }
+      }
+    },
+    {
+      "id": "zuhoeren",
+      "text": "Dem Marktbesitzer zuhören",
+      "ziel": "stadt_marktbesitzer",
+      "folge": "Ihr tretet an den leeren Tisch.",
+      "verborgen_wenn": [
+        "markt_zugehoert"
+      ]
+    },
+    {
+      "id": "weiter",
+      "text": "Den Markt verlassen",
+      "ziel": "stadt",
+      "folge": "Ihr lasst den Markt hinter euch. Der Takt der Rufe bleibt noch lange im Ohr.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "markt_besucht"
+      ]
+    }
+  ]
+}

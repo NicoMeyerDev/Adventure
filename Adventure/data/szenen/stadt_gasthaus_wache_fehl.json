@@ -1,0 +1,26 @@
+{
+  "id": "stadt_gasthaus_wache_fehl",
+  "titel": "Gasthaus: Fassgespräch",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Der Wächter und die Gastwirtin reden über das Fass im Keller, über den Preis für Hafer und über jemanden, der Schulden hat. Zwischendurch sagt einer einen Satz, der zu nichts passt, und der andere nickt ernst.",
+      "sprechtext": "Der Wächter und die Gastwirtin reden über das Fass im Keller, über den Preis für Hafer und über jemanden, der Schulden hat. Zwischendurch sagt einer einen Satz, der zu nichts passt, und der andere nickt ernst.",
+      "ton": "stadt_gasthaus_wache_fehl_01"
+    },
+    {
+      "text": "Ihr lauscht lange, aber der Faden reißt immer wieder ab. Was bleibt, ist das Gefühl, dass etwas Wichtiges gesagt und wieder verschluckt wurde.",
+      "sprechtext": "Ihr lauscht lange, aber der Faden reißt immer wieder ab. Was bleibt, ist das Gefühl, dass etwas Wichtiges gesagt und wieder verschluckt wurde.",
+      "ton": "stadt_gasthaus_wache_fehl_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr bedankt euch bei niemandem und trinkt aus.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

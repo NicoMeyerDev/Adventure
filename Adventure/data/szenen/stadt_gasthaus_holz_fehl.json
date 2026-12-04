@@ -1,0 +1,26 @@
+{
+  "id": "stadt_gasthaus_holz_fehl",
+  "titel": "Gasthaus: Gerede",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Die Holzfäller reden alle gleichzeitig und aneinander vorbei. „… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …“ Nichts davon ergibt zusammen einen Satz.",
+      "sprechtext": "Die Holzfäller reden alle gleichzeitig und aneinander vorbei. „… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …“ Nichts davon ergibt zusammen einen Satz.",
+      "ton": "stadt_gasthaus_holz_fehl_01"
+    },
+    {
+      "text": "Ihr hört Wörter, aber keine Auskunft. Als einer von ihnen lacht, lachen alle, eine Spur zu spät.",
+      "sprechtext": "Ihr hört Wörter, aber keine Auskunft. Als einer von ihnen lacht, lachen alle, eine Spur zu spät.",
+      "ton": "stadt_gasthaus_holz_fehl_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr trinkt und lasst es gut sein.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

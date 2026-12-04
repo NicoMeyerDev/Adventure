@@ -1,0 +1,76 @@
+{
+  "id": "stadt",
+  "titel": "Das Dorf",
+  "bild": "stadt",
+  "absaetze": [
+    {
+      "text": "Der Weg wird breiter, dann ebener, dann hat ihn jemand mit viel Mühe gepflastert. Rauch steigt aus einem Dutzend Schornsteinen, gerade und still, als hätte ihn jemand mit dem Lineal gezogen.",
+      "sprechtext": "Der Weg wird breiter, dann ebener, dann hat ihn jemand mit viel Mühe gepflastert. Rauch steigt aus einem Dutzend Schornsteinen, gerade und still, als hätte ihn jemand mit dem Lineal gezogen.",
+      "ton": "stadt_01"
+    },
+    {
+      "text": "Menschen kommen euch entgegen: Holzfäller, ein Kutscher, zwei Frauen mit Körben. Alle grüßen, alle lächeln, und keines dieser Lächeln hört auf, wenn ihr schon vorbei seid.",
+      "sprechtext": "Menschen kommen euch entgegen: Holzfäller, ein Kutscher, zwei Frauen mit Körben. Alle grüßen, alle lächeln, und keines dieser Lächeln hört auf, wenn ihr schon vorbei seid.",
+      "ton": "stadt_02"
+    },
+    {
+      "text": "Niemand im Dorf fragt, wohin ihr wollt. Alle sehen nur kurz nach Westen und lächeln.",
+      "sprechtext": "Niemand im Dorf fragt, wohin ihr wollt. Alle sehen nur kurz nach Westen und lächeln.",
+      "ton": "stadt_03"
+    },
+    {
+      "text": "Irgendwo läutet eine Glocke, einmal, zweimal, dann gar nicht mehr. Vor euch liegen der Markt, die Kirche und ein Gasthaus mit rauchenden Fenstern, und alles wirkt, als hätte man es für euren Besuch aufgeräumt.",
+      "sprechtext": "Irgendwo läutet eine Glocke, einmal, zweimal, dann gar nicht mehr. Vor euch liegen der Markt, die Kirche und ein Gasthaus mit rauchenden Fenstern, und alles wirkt, als hätte man es für euren Besuch aufgeräumt.",
+      "ton": "stadt_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was wollt ihr euch ansehen, und wie lange wollt ihr bleiben? Jeder Ort ist nur einmal offen, umkehren könnt ihr jederzeit.",
+  "setzt": [
+    "stadt_besucht"
+  ],
+  "optionen": [
+    {
+      "id": "markt",
+      "text": "Über den Markt gehen",
+      "ziel": "stadt_markt",
+      "folge": "Ihr geht dem Geruch nach Fleisch und Blumen nach.",
+      "verborgen_wenn": [
+        "markt_besucht"
+      ]
+    },
+    {
+      "id": "kirche",
+      "text": "Zur Kirche gehen",
+      "ziel": "stadt_kirche",
+      "folge": "Der Turm ragt wie ein stummer Finger in den Himmel.",
+      "verborgen_wenn": [
+        "kirche_besucht"
+      ]
+    },
+    {
+      "id": "gasthaus",
+      "text": "Ins Gasthaus gehen",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr stoßt die schwere Tür auf.",
+      "verborgen_wenn": [
+        "gasthaus_besucht"
+      ]
+    },
+    {
+      "id": "umkehren",
+      "text": "Zur Kreuzung zurückkehren",
+      "ziel": "kreuzung",
+      "folge": "Ihr geht zurück, und niemand hält euch auf. Niemand sieht euch nach.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "stadt_zurueck"
+      ]
+    },
+    {
+      "id": "weiter",
+      "text": "Das Dorf verlassen und weiterziehen",
+      "ziel": "stadt_abschied",
+      "folge": "Ihr wendet euch zum Waldrand, im Westen."
+    }
+  ]
+}

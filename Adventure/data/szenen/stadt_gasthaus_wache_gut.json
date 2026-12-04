@@ -1,0 +1,30 @@
+{
+  "id": "stadt_gasthaus_wache_gut",
+  "titel": "Gasthaus: Die Dorfwache",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Der Dorfwächter hat den Helm neben seinen Becher gestellt und spricht leise mit der Gastwirtin. „Ich höre nachts Stimmen“, sagt er. „Die klingen wie die von meinen Nachbarn. Von meinen Kindern. Oder von meiner toten Frau.“",
+      "sprechtext": "Der Dorfwächter hat den Helm neben seinen Becher gestellt und spricht leise mit der Gastwirtin. „Ich höre nachts Stimmen“, sagt er. „Die klingen wie die von meinen Nachbarn. Von meinen Kindern. Oder von meiner toten Frau.“",
+      "ton": "stadt_gasthaus_wache_gut_01"
+    },
+    {
+      "text": "Die Gastwirtin legt ihm die Hand auf den Arm und schweigt lange. „Antworte nicht“, sagt sie schließlich. „Das machen alle so, die noch hier sind.“",
+      "sprechtext": "Die Gastwirtin legt ihm die Hand auf den Arm und schweigt lange. „Antworte nicht“, sagt sie schließlich. „Das machen alle so, die noch hier sind.“",
+      "ton": "stadt_gasthaus_wache_gut_02"
+    }
+  ],
+  "setzt": [
+    "gasthaus_gelauscht",
+    "stimmen_gewarnt"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr haltet den Krug fest, damit er nicht zittert.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

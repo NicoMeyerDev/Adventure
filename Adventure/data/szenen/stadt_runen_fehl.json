@@ -1,0 +1,26 @@
+{
+  "id": "stadt_runen_fehl",
+  "titel": "Der Altar: Ein Gesicht im Stein",
+  "bild": "stadt_kirche",
+  "absaetze": [
+    {
+      "text": "Die Zeichen sind alt und gedrängt, und je länger ihr sie ansieht, desto mehr gleichen sie einem Gesicht. Ihr zieht den Blick zurück, bevor es zurücksieht.",
+      "sprechtext": "Die Zeichen sind alt und gedrängt, und je länger ihr sie ansieht, desto mehr gleichen sie einem Gesicht. Ihr zieht den Blick zurück, bevor es zurücksieht.",
+      "ton": "stadt_runen_fehl_01"
+    },
+    {
+      "text": "Mehr als ein ungutes Gefühl bleibt nicht. Ihr wisst nur, dass ihr beim Wegsehen kurz Angst hattet, und dass das Gefühl nicht von euch kam.",
+      "sprechtext": "Mehr als ein ungutes Gefühl bleibt nicht. Ihr wisst nur, dass ihr beim Wegsehen kurz Angst hattet, und dass das Gefühl nicht von euch kam.",
+      "ton": "stadt_runen_fehl_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr geht zurück, ohne euch noch einmal umzudrehen.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

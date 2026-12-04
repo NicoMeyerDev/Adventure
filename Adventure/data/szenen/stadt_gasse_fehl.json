@@ -1,0 +1,26 @@
+{
+  "id": "stadt_gasse_fehl",
+  "titel": "Die Gasse: Entkommen",
+  "bild": "stadt_gasse",
+  "absaetze": [
+    {
+      "text": "Er kennt die Gassen besser als ihr. Zwei Ecken, ein Zaun, ein Hof voller Wäsche, und er ist fort. Ihr steht allein und hört nur euren eigenen Atem.",
+      "sprechtext": "Er kennt die Gassen besser als ihr. Zwei Ecken, ein Zaun, ein Hof voller Wäsche, und er ist fort. Ihr steht allein und hört nur euren eigenen Atem.",
+      "ton": "stadt_gasse_fehl_01"
+    },
+    {
+      "text": "Als ihr zum Markt zurückkommt, wartet der Marktbesitzer und lächelt. „Ach, lasst ihn“, sagt er. „Er kommt ja jeden Tag.“",
+      "sprechtext": "Als ihr zum Markt zurückkommt, wartet der Marktbesitzer und lächelt. „Ach, lasst ihn“, sagt er. „Er kommt ja jeden Tag.“",
+      "ton": "stadt_gasse_fehl_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück auf den Markt",
+      "ziel": "stadt_markt",
+      "folge": "Ihr geht zurück, und niemand fragt, wie es war.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}
