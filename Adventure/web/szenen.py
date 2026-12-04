@@ -49,6 +49,12 @@ def paragraph_count(scene_id: str) -> int:
     return len(scene["absaetze"]) if scene else 0
 
 
+# Szenen, die in der Dev-Liste VOR einer Anker-Szene stehen sollen (Anker -> Szenen-IDs in Reihenfolge)
+VOR_ANKER = {
+    "kreuzung": ["kreuzung_haendler", "kreuzung_haendler_gut", "kreuzung_haendler_schlecht"],
+}
+
+
 def _ziele(data: dict) -> list[str]:
     """Alle Zielszenen einer Szene in der Reihenfolge ihres Auftretens (Optionen "ziel", Proben "ziele")."""
     ziele: list[str] = []
@@ -64,6 +70,7 @@ def _spielreihenfolge(daten: dict[str, dict]) -> list[str]:
 
     Eine Szene wird direkt gefolgt von ihren noch unbekannten Zielen (Folge-Szenen wie _erfolg/_teil/_fehl),
     danach wird jedes dieser Ziele weiterverfolgt. Nicht erreichbare Szenen kommen alphabetisch ans Ende.
+    Ausnahme: Szenen aus VOR_ANKER werden direkt vor ihre Anker-Szene gesetzt.
     """
     from web.app import START_SZENE  # Import hier, um einen Zirkelbezug zu vermeiden
 
@@ -82,6 +89,12 @@ def _spielreihenfolge(daten: dict[str, dict]) -> list[str]:
         if start in daten and start not in reihenfolge:
             reihenfolge.append(start)
             besuche(start)
+    for anker, vorgezogen in VOR_ANKER.items():  # feste Ausnahme: diese Szenen vor ihren Anker setzen
+        vorgezogen = [i for i in vorgezogen if i in reihenfolge]
+        if anker in reihenfolge:
+            reihenfolge = [i for i in reihenfolge if i not in vorgezogen]
+            pos = reihenfolge.index(anker)
+            reihenfolge[pos:pos] = vorgezogen
     return reihenfolge
 
 
