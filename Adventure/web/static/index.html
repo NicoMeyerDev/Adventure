@@ -87,12 +87,10 @@
   </div>
   <!-- Würfelprobe: W20 rollt, danach Ergebnis; der Host bestätigt (oder es geht automatisch weiter) -->
   <div id="dice" class="dice" hidden>
+    <!-- Der Würfel wird per Three.js auf das Canvas gezeichnet (dice3d.js, erst beim ersten Wurf geladen); #dice-d20 ist Platzhalter und Fallback -->
+    <canvas id="dice-canvas" aria-hidden="true"></canvas>
     <p id="dice-kopf"></p>
-    <div id="dice-d20" class="d20" role="img" aria-label="W20">
-      <!-- W20 als echter 3D-Körper: Boden-Schatten und Körper; die 20 Dreiecks-Flächen erzeugt app.js (buildDice3d) -->
-      <div class="d20-schatten"></div>
-      <div class="d20-flug"><div class="d20-koerper"></div></div>
-    </div>
+    <div id="dice-d20" class="d20" role="img" aria-label="W20"><span class="d20-zahl"></span></div>
     <p id="dice-rechnung"></p>
     <p id="dice-urteil"></p>
     <button id="dice-wurf" class="primary" hidden>Würfeln</button>

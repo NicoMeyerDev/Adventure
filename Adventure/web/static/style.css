@@ -61,34 +61,21 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .scene-actions .primary { min-width: 12rem; min-height: 52px; margin-left: auto; }
 
 /* Würfelprobe: Overlay über der Szene */
-.dice { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; background: rgba(5, 3, 10, .97); text-shadow: 0 2px 8px #000; text-align: center; }
+.dice { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: clamp(1rem, 7vh, 4rem); gap: .8rem; background: rgba(5, 3, 10, .97); text-shadow: 0 2px 8px #000; text-align: center; }
 .dice[hidden] { display: none; }
 .dice p { margin: 0; font-size: clamp(1rem, 2.2vw, 1.5rem); }
 #dice-kopf { letter-spacing: .08em; opacity: .9; }
-/* W20: echter 3D-Ikosaeder aus 20 Dreiecks-Flächen (CSS 3D), Lage und Licht setzt app.js */
-.d20 { --a: clamp(5.5rem, 13vw, 8.5rem); --r: calc(var(--a) * .7558); position: relative; width: calc(var(--a) * 2); height: calc(var(--a) * 2); cursor: default; perspective: 800px; filter: drop-shadow(0 0 1rem rgba(139, 92, 246, .25)); }
-.d20-schatten { position: absolute; left: 50%; top: 88%; width: calc(var(--a) * 1.6); height: calc(var(--a) * .38); margin-left: calc(var(--a) * -.8); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0)); will-change: transform, opacity; }
-.d20-flug, .d20-koerper { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
-.d20-flaeche { position: absolute; left: calc(50% - var(--a) / 2); top: calc(50% - var(--a) * .5774); width: var(--a); height: calc(var(--a) * .866); transform-origin: 50% 66.667%; backface-visibility: hidden; clip-path: polygon(50% 0, 0 100%, 100% 100%); background: #c9c4d8; }
-.d20-flaeche .f { position: absolute; inset: 0; clip-path: polygon(50% 11.5%, 8.7% 94.2%, 91.3% 94.2%); background: #1c1826; }
-.d20-zahl { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: calc(var(--a) * .34); font-weight: bold; line-height: 1; color: #bdb6d6; text-shadow: 0 0 .4rem rgba(200, 190, 255, .45), 0 1px 2px #000; }
-.d20-zahl.unterstrichen { text-decoration: underline; text-underline-offset: .12em; }
-.d20-flaeche.ziel .d20-zahl { color: #f1eefb; text-shadow: 0 0 .6rem rgba(200, 190, 255, .85), 0 1px 2px #000; }
-.d20.ergebnis-success { animation: puls-erfolg .9s ease-out; }
-.d20.ergebnis-partial { animation: puls-teil .9s ease-out; }
-.d20.ergebnis-fail { animation: puls-fehl .9s ease-out; filter: saturate(.6) brightness(.85); }
-.d20.erfolg-krit { animation: puls-krit 1.3s ease-out; filter: drop-shadow(0 0 1.6rem rgba(212, 175, 106, .9)); }
-.d20.erfolg-krit .d20-flaeche.ziel .d20-zahl { color: #f7e3ae; text-shadow: 0 0 .8rem rgba(212, 175, 106, .95), 0 1px 2px #000; }
-.d20.patzer { animation: puls-fehl 1.3s ease-out; filter: drop-shadow(0 0 1.2rem rgba(200, 50, 45, .8)) saturate(.7); }
-.d20.patzer .d20-flaeche.ziel .d20-zahl { color: #e88a86; text-shadow: 0 0 .6rem rgba(200, 50, 45, .8), 0 1px 2px #000; }
-@keyframes puls-erfolg { 0% { filter: drop-shadow(0 0 0 rgba(110, 231, 168, 0)); } 35% { filter: drop-shadow(0 0 1.6rem rgba(110, 231, 168, .85)); } 100% { filter: drop-shadow(0 0 .6rem rgba(110, 231, 168, .3)); } }
-@keyframes puls-teil { 0% { filter: drop-shadow(0 0 0 rgba(212, 175, 106, 0)); } 35% { filter: drop-shadow(0 0 1.4rem rgba(212, 175, 106, .75)); } 100% { filter: drop-shadow(0 0 .5rem rgba(212, 175, 106, .25)); } }
-@keyframes puls-fehl { 0% { transform: translateX(0); } 20% { transform: translateX(-.4rem); } 40% { transform: translateX(.35rem); } 60% { transform: translateX(-.2rem); } 100% { transform: translateX(0); } }
-@keyframes puls-krit { 0% { transform: scale(1); } 30% { transform: scale(1.14); } 60% { transform: scale(.98); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) {
-  .d20.rollt, .d20.ergebnis-success, .d20.ergebnis-partial, .d20.ergebnis-fail, .d20.erfolg-krit, .d20.patzer { animation: dice-ein .3s ease-out; }
-  @keyframes dice-ein { from { opacity: 0; } to { opacity: 1; } }
-}
+/* W20: Three.js-Canvas über dem ganzen Overlay (dice3d.js); .d20 ist Platzhalter für Größe und Position, ohne WebGL zeigt es die Zahl */
+#dice-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dice > :not(#dice-canvas) { position: relative; }
+.d20 { width: min(34rem, 80vw); height: min(40vh, 21rem); cursor: default; display: flex; align-items: center; justify-content: center; }
+.d20-zahl { display: none; font-size: clamp(5rem, 22vh, 9rem); font-weight: bold; line-height: 1; color: #f1eefb; text-shadow: 0 0 .6rem rgba(200, 190, 255, .85), 0 1px 2px #000; }
+.d20.ohne-3d .d20-zahl { display: block; }
+.d20.ohne-3d.ergebnis-success .d20-zahl { color: #b9e6a0; text-shadow: 0 0 1.2rem rgba(110, 231, 168, .85); }
+.d20.ohne-3d.ergebnis-partial .d20-zahl { color: #f0d58c; text-shadow: 0 0 1rem rgba(212, 175, 106, .75); }
+.d20.ohne-3d.ergebnis-fail .d20-zahl { color: #e88a86; text-shadow: 0 0 .8rem rgba(200, 50, 45, .6); }
+.d20.ohne-3d.erfolg-krit .d20-zahl { color: #f7e3ae; text-shadow: 0 0 1.4rem rgba(212, 175, 106, .95); }
+.d20.ohne-3d.patzer .d20-zahl { color: #e88a86; text-shadow: 0 0 1.2rem rgba(200, 50, 45, .8); }
 #dice-urteil { font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: bold; letter-spacing: .1em; }
 #dice-urteil.success { color: #b9e6a0; }
 #dice-urteil.partial { color: #f0d58c; }
@@ -173,7 +160,7 @@ li.offline { opacity: .55; }
 .badge.ready { color: var(--ok); border-color: var(--ok); }
 #message { text-align: center; color: var(--muted); min-height: 1.5rem; margin: 1rem 0 0; }
 @keyframes einblenden { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { *:not(.d20):not(.d20 *) { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* Klassenwahl */
 .hint { margin: 0; color: var(--muted); font-size: .9rem; font-style: italic; }
