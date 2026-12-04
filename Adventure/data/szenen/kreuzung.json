@@ -4,23 +4,23 @@
   "bild": "kreuzung",
   "absaetze": [
     {
-      "text": "Dann erreicht ihr eine Kreuzung. Der Weg teilt sich, und das Gefühl von Sicherheit teilt sich mit ihm.",
-      "sprechtext": "Dann erreicht ihr eine Kreuzung. Der Weg teilt sich, und das Gefühl von Sicherheit teilt sich mit ihm.",
+      "text": "Dann teilt sich der Weg, und mit ihm das Gefühl von Sicherheit. Mitten auf der Kreuzung steht ein Wegweiser, dessen Arme sauber abgesägt sind. Jemand wollte nicht, dass man hier weiß, wohin man geht.",
+      "sprechtext": "Dann teilt sich der Weg, und mit ihm das Gefühl von Sicherheit. Mitten auf der Kreuzung steht ein Wegweiser, dessen Arme sauber abgesägt sind. Jemand wollte nicht, dass man hier weiß, wohin man geht.",
       "ton": "kreuzung_01"
     },
     {
-      "text": "Links führt eine alte, ausgetretene Straße zwischen die Hügel. Weit hinten glaubt ihr, das Plätschern eines Flusses zu hören.",
-      "sprechtext": "Links führt eine alte, ausgetretene Straße zwischen die Hügel. Weit hinten glaubt ihr, das Plätschern eines Flusses zu hören.",
+      "text": "Links zieht sich eine alte Straße zwischen die Hügel, das Pflaster längst vom Moos erobert. Weit hinten, unter dem Wind, glaubt ihr einen Fluss zu hören. Er klingt nicht einladend.",
+      "sprechtext": "Links zieht sich eine alte Straße zwischen die Hügel, das Pflaster längst vom Moos erobert. Weit hinten, unter dem Wind, glaubt ihr einen Fluss zu hören. Er klingt nicht einladend.",
       "ton": "kreuzung_02"
     },
     {
-      "text": "Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch erzählen von Menschen.",
-      "sprechtext": "Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch erzählen von Menschen.",
+      "text": "Rechts ist der Weg breit und zerfurcht von Rädern und Hufen. In der Luft hängt der Geruch von Rauch, Brot und etwas Süßlichem, das ihr lieber nicht einordnet.",
+      "sprechtext": "Rechts ist der Weg breit und zerfurcht von Rädern und Hufen. In der Luft hängt der Geruch von Rauch, Brot und etwas Süßlichem, das ihr lieber nicht einordnet.",
       "ton": "kreuzung_03"
     },
     {
-      "text": "Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen.",
-      "sprechtext": "Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen.",
+      "text": "Zwischen den Bäumen, wo kein Weg sein sollte, ist das Gras ein wenig niedriger getreten, als es sein dürfte. Man sieht es nur, wenn man nicht hinsieht. Am Wegrand steht ein Karren mit schiefem Dach, und der Mann daneben winkt, als wärt ihr alte Freunde.",
+      "sprechtext": "Zwischen den Bäumen, wo kein Weg sein sollte, ist das Gras ein wenig niedriger getreten, als es sein dürfte. Man sieht es nur, wenn man nicht hinsieht. Am Wegrand steht ein Karren mit schiefem Dach, und der Mann daneben winkt, als wärt ihr alte Freunde.",
       "ton": "kreuzung_04"
     }
   ],
