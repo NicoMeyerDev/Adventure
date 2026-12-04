@@ -21,7 +21,8 @@
   ],
   "gruppenhinweis": "Sprecht euch ab: Was fällt euch am Lager auf, und wer betritt es zuerst?",
   "setzt": [
-    "mitte_vorsprung"
+    "mitte_vorsprung",
+    "lager_vorsprung"
   ],
   "optionen": [
     {
