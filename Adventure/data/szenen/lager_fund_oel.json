@@ -1,16 +1,16 @@
 {
   "id": "lager_fund_oel",
-  "titel": "Die Laterne",
+  "titel": "Das rote Zelt",
   "bild": "lager_zelte",
   "absaetze": [
     {
-      "text": "Am Zeltpfosten hängt eine Laterne, daneben ein Tonfläschchen mit Lampenöl, fast voll.",
-      "sprechtext": "Am Zeltpfosten hängt eine Laterne, daneben ein Tonfläschchen mit Lampenöl, fast voll.",
+      "text": "Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd durch den Spalt. Niemand ist darin. Auf einem Klapptisch steht ein Tonfläschchen mit Lampenöl, fast voll.",
+      "sprechtext": "Im roten Zelt brennt noch eine Laterne, ihr Licht fällt flackernd durch den Spalt. Niemand ist darin. Auf einem Klapptisch steht ein Tonfläschchen mit Lampenöl, fast voll.",
       "ton": "lager_fund_oel_01"
     },
     {
-      "text": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt lange, und es brennt auf vielem.",
-      "sprechtext": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt lange, und es brennt auf vielem.",
+      "text": "Die Laterne brennt weiter, jemand muss sie vor Kurzem entzündet haben. Ihr nehmt das Öl und geht rasch wieder hinaus.",
+      "sprechtext": "Die Laterne brennt weiter, jemand muss sie vor Kurzem entzündet haben. Ihr nehmt das Öl und geht rasch wieder hinaus.",
       "ton": "lager_fund_oel_02"
     }
   ],

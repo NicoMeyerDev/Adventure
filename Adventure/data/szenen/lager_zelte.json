@@ -44,9 +44,9 @@
     },
     {
       "id": "laterne",
-      "text": "Die Laterne am Zeltpfosten ansehen",
+      "text": "Das rote Zelt betreten, in dem noch Licht brennt",
       "ziel": "lager_fund_oel",
-      "folge": "Ihr seht genauer hin.",
+      "folge": "Ihr schiebt die Zeltbahn beiseite.",
       "verborgen_wenn": [
         "lager_fund_oel"
       ]
