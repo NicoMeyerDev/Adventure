@@ -1,0 +1,38 @@
+{
+  "id": "mitte",
+  "titel": "Der Tierpfad",
+  "bild": "mitte",
+  "absaetze": [
+    {
+      "text": "Der Pfad ist so schmal, dass ihr hintereinander gehen müsst. Äste streifen die Schultern, und das Unterholz schließt sich hinter dem Letzten, als wäre hier nie jemand gewesen.",
+      "sprechtext": "Der Pfad ist so schmal, dass ihr hintereinander gehen müsst. Äste streifen die Schultern, und das Unterholz schließt sich hinter dem Letzten, als wäre hier nie jemand gewesen.",
+      "ton": "mitte_01"
+    },
+    {
+      "text": "Es ist still. Kein Vogel, kein Wind. Nur euer Atem und das weiche Knacken von Moos unter den Stiefeln.",
+      "sprechtext": "Es ist still. Kein Vogel, kein Wind. Nur euer Atem und das weiche Knacken von Moos unter den Stiefeln.",
+      "ton": "mitte_02"
+    },
+    {
+      "text": "An einer Wurzel hängt ein Fetzen grauer Stoff. Daneben, im feuchten Boden, ein Abdruck, der zu keinem Tier passt, das ihr kennt. Er zeigt in dieselbe Richtung wie euer Pfad.",
+      "sprechtext": "An einer Wurzel hängt ein Fetzen grauer Stoff. Daneben, im feuchten Boden, ein Abdruck, der zu keinem Tier passt, das ihr kennt. Er zeigt in dieselbe Richtung wie euer Pfad.",
+      "ton": "mitte_03"
+    }
+  ],
+  "gruppenhinweis": "Ein kurzer Moment zum Durchatmen: Wollt ihr dem Pfad wirklich folgen, und wer geht vorn?",
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Pfad weiter folgen",
+      "ziel": "mitte_lager_blick",
+      "folge": "Ihr geht tiefer in den Wald, leiser als zuvor."
+    },
+    {
+      "id": "zurueck",
+      "text": "Zurück zur Kreuzung",
+      "ziel": "kreuzung",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr kehrt um. Der Pfad bleibt, wo er ist."
+    }
+  ]
+}

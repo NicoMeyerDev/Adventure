@@ -1,0 +1,34 @@
+{
+  "id": "mitte_lager_blick",
+  "titel": "Der Blick aus dem Dickicht",
+  "bild": "mitte_lager_blick",
+  "absaetze": [
+    {
+      "text": "Der Pfad endet im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
+      "sprechtext": "Der Pfad endet im Dickicht, und durch die Zweige schimmert Licht. Ihr bleibt stehen, die Hände an den Waffen.",
+      "ton": "mitte_lager_blick_01"
+    },
+    {
+      "text": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Niemand ist zu sehen, und niemand weiß, dass ihr hier seid.",
+      "sprechtext": "Vor euch liegt ein Lager, und ihr seht es von hinten. Ein Feuer glimmt noch, zwei Zelte stehen im Halbdunkel, eines halb eingestürzt, das andere zu ordentlich. Niemand ist zu sehen, und niemand weiß, dass ihr hier seid.",
+      "ton": "mitte_lager_blick_02"
+    },
+    {
+      "text": "Das ist euer Vorsprung. Ihr habt Zeit, das Lager in Ruhe zu betrachten, bevor es euch bemerkt, falls es etwas bemerkt.",
+      "sprechtext": "Das ist euer Vorsprung. Ihr habt Zeit, das Lager in Ruhe zu betrachten, bevor es euch bemerkt, falls es etwas bemerkt.",
+      "ton": "mitte_lager_blick_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was fällt euch am Lager auf, und wer betritt es zuerst?",
+  "setzt": [
+    "mitte_vorsprung"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Aus dem Dickicht treten und das Lager betreten",
+      "ziel": "lager",
+      "folge": "Ihr tretet zwischen den Zweigen hervor, aufmerksamer als jede andere Gruppe vor euch."
+    }
+  ]
+}
