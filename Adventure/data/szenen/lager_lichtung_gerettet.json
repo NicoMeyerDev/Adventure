@@ -4,8 +4,8 @@
   "bild": "lager_lichtung_gerettet",
   "absaetze": [
     {
-      "text": "Der letzte Wolf weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
-      "sprechtext": "Der letzte Wolf weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
+      "text": "Zwei Wölfe liegen reglos im Gras, der dritte weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
+      "sprechtext": "Zwei Wölfe liegen reglos im Gras, der dritte weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
       "ton": "lager_lichtung_gerettet_01"
     },
     {

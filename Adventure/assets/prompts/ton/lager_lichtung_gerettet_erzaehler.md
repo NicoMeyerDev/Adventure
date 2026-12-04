@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. lager_lichtung_gerettet_01
-Der letzte Wolf weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.
+Zwei Wölfe liegen reglos im Gras, der dritte weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.
 
 2. lager_lichtung_gerettet_02
 Der Knappe rutscht am Felsen zu Boden. Sein Arm blutet, aber er lebt. Er starrt euch an, als hätte er seit Tagen keinen Menschen gesehen.
