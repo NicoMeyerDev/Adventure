@@ -1,0 +1,40 @@
+{
+  "id": "lager_lichtung_gerettet",
+  "titel": "Ein Überlebender",
+  "bild": "lager_lichtung_gerettet",
+  "absaetze": [
+    {
+      "text": "Der letzte Wolf weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
+      "sprechtext": "Der letzte Wolf weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
+      "ton": "lager_lichtung_gerettet_01"
+    },
+    {
+      "text": "Der Knappe rutscht am Felsen zu Boden. Sein Arm blutet, aber er lebt. Er starrt euch an, als hätte er seit Tagen keinen Menschen gesehen.",
+      "sprechtext": "Der Knappe rutscht am Felsen zu Boden. Sein Arm blutet, aber er lebt. Er starrt euch an, als hätte er seit Tagen keinen Menschen gesehen.",
+      "ton": "lager_lichtung_gerettet_02"
+    },
+    {
+      "text": "„Mein Herr ist vor zwei Nächten in den Wald gegangen“, flüstert er. „Er sagte, im Berg rufe etwas nach ihm.“ Er schluckt. „Geht nicht im Dunkeln hinein. Sie rufen mit Stimmen, die ihr kennt. Antwortet nicht.“",
+      "sprechtext": "„Mein Herr ist vor zwei Nächten in den Wald gegangen“, flüstert er. „Er sagte, im Berg rufe etwas nach ihm.“ Er schluckt. „Geht nicht im Dunkeln hinein. Sie rufen mit Stimmen, die ihr kennt. Antwortet nicht.“",
+      "ton": "lager_lichtung_gerettet_03"
+    },
+    {
+      "text": "Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.",
+      "sprechtext": "Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.",
+      "ton": "lager_lichtung_gerettet_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Nehmt ihr die Warnung ernst, und was fragt ihr ihn noch, bevor ihr geht?",
+  "setzt": [
+    "knappe_gerettet",
+    "knappe_hinweis"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Weg zum Berg folgen",
+      "ziel": "ruine",
+      "folge": "Ihr lasst den Knappen im Schutz des Felsens zurück und geht weiter."
+    }
+  ]
+}

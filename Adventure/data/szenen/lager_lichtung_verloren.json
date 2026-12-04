@@ -1,0 +1,34 @@
+{
+  "id": "lager_lichtung_verloren",
+  "titel": "Zu spät",
+  "bild": "lager_lichtung_verloren",
+  "absaetze": [
+    {
+      "text": "Der erste Wolf springt.",
+      "sprechtext": "Der erste Wolf springt.",
+      "ton": "lager_lichtung_verloren_01"
+    },
+    {
+      "text": "Es dauert nicht lange. Als die Wölfe von ihm ablassen und zwischen den Bäumen verschwinden, liegt der Ast zerbrochen am Boden, und der weiße Baum auf seiner Brust ist nicht mehr weiß.",
+      "sprechtext": "Es dauert nicht lange. Als die Wölfe von ihm ablassen und zwischen den Bäumen verschwinden, liegt der Ast zerbrochen am Boden, und der weiße Baum auf seiner Brust ist nicht mehr weiß.",
+      "ton": "lager_lichtung_verloren_02"
+    },
+    {
+      "text": "Ihr seid zu spät gekommen, oder ihr seid stehen geblieben, das weiß am Ende nur ihr. Von seinem Herrn wisst ihr nichts. Nur, dass der Berg auf der Karte weiter wartet.",
+      "sprechtext": "Ihr seid zu spät gekommen, oder ihr seid stehen geblieben, das weiß am Ende nur ihr. Von seinem Herrn wisst ihr nichts. Nur, dass der Berg auf der Karte weiter wartet.",
+      "ton": "lager_lichtung_verloren_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Bleibt ihr noch einen Augenblick, oder geht ihr weiter?",
+  "setzt": [
+    "knappe_verloren"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Weg zum Berg folgen",
+      "ziel": "ruine",
+      "folge": "Ihr lasst die Lichtung hinter euch. Niemand spricht."
+    }
+  ]
+}
