@@ -1,0 +1,33 @@
+{
+  "id": "bruecke_teil",
+  "titel": "Die Brücke: Es knackt",
+  "bild": "bruecke",
+  "absaetze": [
+    {
+      "text": "Mitten auf der Brücke gibt das Holz ein langes, bedrohliches Knacken von sich. Alle erstarren, und einer verliert für einen Atemzug den Halt.",
+      "sprechtext": "Mitten auf der Brücke gibt das Holz ein langes, bedrohliches Knacken von sich. Alle erstarren, und einer verliert für einen Atemzug den Halt.",
+      "ton": "bruecke_teil_01"
+    },
+    {
+      "text": "Mit zitternden Beinen kommt ihr drüben an. Eine Handfläche brennt von splitterndem Holz, und niemand redet.",
+      "sprechtext": "Mit zitternden Beinen kommt ihr drüben an. Eine Handfläche brennt von splitterndem Holz, und niemand redet.",
+      "ton": "bruecke_teil_02"
+    }
+  ],
+  "setzt": [
+    "bruecke_gewagt",
+    "bruecke_lager"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Pfad in den Wald folgen",
+      "ziel": "lager",
+      "folge": "Der Pfad ist schmal, und es riecht nach altem Eisen."
+    }
+  ],
+  "wirkung": {
+    "leben": -1,
+    "wer": "wuerfler"
+  }
+}

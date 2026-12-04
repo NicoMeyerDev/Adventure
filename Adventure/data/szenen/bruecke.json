@@ -1,0 +1,92 @@
+{
+  "id": "bruecke",
+  "titel": "Die Brücke",
+  "bild": "bruecke",
+  "absaetze": [
+    {
+      "text": "Die Straße endet an einem Fluss. Zuerst hört ihr nur das Plätschern, dann seht ihr das Wasser, schwarz und träge zwischen den Ufern.",
+      "sprechtext": "Die Straße endet an einem Fluss. Zuerst hört ihr nur das Plätschern, dann seht ihr das Wasser, schwarz und träge zwischen den Ufern.",
+      "ton": "bruecke_01"
+    },
+    {
+      "text": "Das Wasser bewegt sich nicht mit der Strömung, sondern gegen sie. Niemand spricht es aus, aber alle haben es gesehen.",
+      "sprechtext": "Das Wasser bewegt sich nicht mit der Strömung, sondern gegen sie. Niemand spricht es aus, aber alle haben es gesehen.",
+      "ton": "bruecke_02"
+    },
+    {
+      "text": "Vor euch spannt sich eine alte Brücke über den Fluss. Das Holz ist grau und rissig, Planken fehlen, und der Wind lässt das Ganze leise schwanken.",
+      "sprechtext": "Vor euch spannt sich eine alte Brücke über den Fluss. Das Holz ist grau und rissig, Planken fehlen, und der Wind lässt das Ganze leise schwanken.",
+      "ton": "bruecke_03"
+    },
+    {
+      "text": "Es ist still geworden. Kein Vogel, kein Insekt, nur ein Geländerseil, das knarrt, obwohl sich nichts rührt.",
+      "sprechtext": "Es ist still geworden. Kein Vogel, kein Insekt, nur ein Geländerseil, das knarrt, obwohl sich nichts rührt.",
+      "ton": "bruecke_04"
+    },
+    {
+      "text": "Drüben führt ein Pfad in den Wald, frisch ausgetreten. Dabei sieht die Brücke aus, als hätte sie seit Jahren niemand mehr getragen.",
+      "sprechtext": "Drüben führt ein Pfad in den Wald, frisch ausgetreten. Dabei sieht die Brücke aus, als hätte sie seit Jahren niemand mehr getragen.",
+      "ton": "bruecke_05"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wer geht zuerst, wer sichert, und ist euch die Brücke das Risiko wert? Zurück zur Kreuzung könnt ihr jederzeit.",
+  "optionen": [
+    {
+      "id": "wagen",
+      "text": "Die Brücke einzeln und schnell überqueren",
+      "ziel": "bruecke_erfolg",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_erfolg",
+          "partial": "bruecke_teil",
+          "fail": "bruecke_fehl"
+        }
+      }
+    },
+    {
+      "id": "sichern",
+      "text": "Gemeinsam gehen, sich gegenseitig sichern und stützen",
+      "ziel": "bruecke_erfolg",
+      "folge": "Eine Gruppenprobe auf Standhalten, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "standhalten",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_erfolg",
+          "partial": "bruecke_teil",
+          "fail": "bruecke_fehl"
+        }
+      }
+    },
+    {
+      "id": "pruefen",
+      "text": "Erst die Lage prüfen: Holz, Seile, Pfeiler",
+      "ziel": "bruecke_pruefen_gut",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist leicht. Das kostet Zeit.",
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_pruefen_gut",
+          "partial": "bruecke_pruefen_schlecht",
+          "fail": "bruecke_pruefen_schlecht"
+        }
+      }
+    },
+    {
+      "id": "zurueck",
+      "text": "Umkehren und zur Kreuzung zurückgehen",
+      "ziel": "kreuzung",
+      "folge": "Ihr wendet euch ab. Niemand widerspricht.",
+      "setzt": [
+        "bruecke_zurueck"
+      ]
+    }
+  ]
+}

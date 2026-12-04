@@ -1,0 +1,29 @@
+{
+  "id": "bruecke_erfolg",
+  "titel": "Die Brücke: Hinüber",
+  "bild": "bruecke",
+  "absaetze": [
+    {
+      "text": "Planke um Planke geht ihr hinüber. Es knackt, aber es hält, und keiner von euch wagt, zurückzusehen.",
+      "sprechtext": "Planke um Planke geht ihr hinüber. Es knackt, aber es hält, und keiner von euch wagt, zurückzusehen.",
+      "ton": "bruecke_erfolg_01"
+    },
+    {
+      "text": "Drüben ist der Boden fest. Hinter euch wiegt sich die Brücke noch einen Moment, dann hängt sie wieder still.",
+      "sprechtext": "Drüben ist der Boden fest. Hinter euch wiegt sich die Brücke noch einen Moment, dann hängt sie wieder still.",
+      "ton": "bruecke_erfolg_02"
+    }
+  ],
+  "setzt": [
+    "bruecke_gewagt",
+    "bruecke_lager"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Pfad in den Wald folgen",
+      "ziel": "lager",
+      "folge": "Der Pfad ist schmal, und es riecht nach altem Eisen."
+    }
+  ]
+}
