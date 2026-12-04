@@ -23,3 +23,6 @@ Es ist still geworden. Kein Vogel, kein Insekt, nur ein Geländerseil, das knarr
 
 5. bruecke_05
 Drüben führt ein Pfad in den Wald, frisch ausgetreten. Dabei sieht die Brücke aus, als hätte sie seit Jahren niemand mehr getragen.
+
+6. bruecke_06
+Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere. Das Geländerseil ist straff gespannt, aber an einem Pfosten hängt es nur noch an einem Faden, und tief unten zieht das Wasser gegen den Strom.
