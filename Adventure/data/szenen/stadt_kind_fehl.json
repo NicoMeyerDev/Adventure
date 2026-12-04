@@ -1,0 +1,29 @@
+{
+  "id": "stadt_kind_fehl",
+  "titel": "Das Kind: Danke, wir kümmern uns",
+  "bild": "stadt_kind",
+  "absaetze": [
+    {
+      "text": "Das Kind wehrt sich, und der Vater, der eben noch höflich war, steht plötzlich zwischen euch und dem Brunnen. „Danke“, sagt er. „Wir kümmern uns.“ Er lächelt bei jedem Wort.",
+      "sprechtext": "Das Kind wehrt sich, und der Vater, der eben noch höflich war, steht plötzlich zwischen euch und dem Brunnen. „Danke“, sagt er. „Wir kümmern uns.“ Er lächelt bei jedem Wort.",
+      "ton": "stadt_kind_fehl_01"
+    },
+    {
+      "text": "Ihr geht. Hinter euch hört ihr das Kind etwas rufen, und es klingt nicht wie das Kind.",
+      "sprechtext": "Ihr geht. Hinter euch hört ihr das Kind etwas rufen, und es klingt nicht wie das Kind.",
+      "ton": "stadt_kind_fehl_02"
+    }
+  ],
+  "setzt": [
+    "kind_zurueckgelassen"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Häusern",
+      "ziel": "stadt_haeuser",
+      "folge": "Ihr geht, und keiner von euch dreht sich um.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

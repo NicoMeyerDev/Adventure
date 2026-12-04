@@ -1,0 +1,29 @@
+{
+  "id": "stadt_dieb_fehl",
+  "titel": "Der Dieb: Zu glatt",
+  "bild": "stadt_haeuser",
+  "absaetze": [
+    {
+      "text": "Der Dieb lächelt schief. „Ja, ja, ich weiß etwas. Geht über die Brücke und folgt dem Fluss. Dort ist alles, was ihr sucht.“",
+      "sprechtext": "Der Dieb lächelt schief. „Ja, ja, ich weiß etwas. Geht über die Brücke und folgt dem Fluss. Dort ist alles, was ihr sucht.“",
+      "ton": "stadt_dieb_fehl_01"
+    },
+    {
+      "text": "Er sagt es zu glatt, mit zu wenig Zögern. Irgendetwas daran fühlt sich falsch an, aber ihr könnt nicht sagen, was. Ihr merkt euch seine Worte trotzdem, denn es sind die einzigen.",
+      "sprechtext": "Er sagt es zu glatt, mit zu wenig Zögern. Irgendetwas daran fühlt sich falsch an, aber ihr könnt nicht sagen, was. Ihr merkt euch seine Worte trotzdem, denn es sind die einzigen.",
+      "ton": "stadt_dieb_fehl_02"
+    }
+  ],
+  "setzt": [
+    "dieb_hinweis_falsch"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Häusern",
+      "ziel": "stadt_haeuser",
+      "folge": "Ihr geht, und sein Grinsen bleibt in eurem Rücken.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

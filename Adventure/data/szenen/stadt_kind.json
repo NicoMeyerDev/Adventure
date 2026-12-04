@@ -1,0 +1,67 @@
+{
+  "id": "stadt_kind",
+  "titel": "Ein Kind am Brunnen",
+  "bild": "stadt_kind",
+  "absaetze": [
+    {
+      "text": "Das Kind ist vielleicht sieben und hält sich so still, wie nur Kinder still sein können, wenn sie Angst haben. Es sieht nicht auf, als ihr näher kommt, nur in den Schacht hinab.",
+      "sprechtext": "Das Kind ist vielleicht sieben und hält sich so still, wie nur Kinder still sein können, wenn sie Angst haben. Es sieht nicht auf, als ihr näher kommt, nur in den Schacht hinab.",
+      "ton": "stadt_kind_01"
+    },
+    {
+      "text": "„Jemand hat mich gerufen“, flüstert es. „Aus dem Wald. Mit eurer Stimme.“ Es sagt nicht „mit meiner“, es sagt „mit eurer“, und der Vater schiebt es mit einer Hand von euch fort, ohne es anzusehen.",
+      "sprechtext": "„Jemand hat mich gerufen“, flüstert es. „Aus dem Wald. Mit eurer Stimme.“ Es sagt nicht „mit meiner“, es sagt „mit eurer“, und der Vater schiebt es mit einer Hand von euch fort, ohne es anzusehen.",
+      "ton": "stadt_kind_02"
+    },
+    {
+      "text": "„Kinder“, sagt der Vater, und er lächelt, noch bevor das Kind zu Ende gesprochen hat. „Sie hören immer etwas.“ Das Kind sieht euch an und sagt zwei Sätze in einer fremden, tiefen, müden Stimme: „Sie kommen. Antwortet nicht.“ Dann ist es wieder sieben.",
+      "sprechtext": "„Kinder“, sagt der Vater, und er lächelt, noch bevor das Kind zu Ende gesprochen hat. „Sie hören immer etwas.“ Das Kind sieht euch an und sagt zwei Sätze in einer fremden, tiefen, müden Stimme: „Sie kommen. Antwortet nicht.“ Dann ist es wieder sieben.",
+      "ton": "stadt_kind_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Führt ihr das Kind weg, schaut ihr in den Brunnen, oder lasst ihr es? Beides ist möglich, nur einmal.",
+  "optionen": [
+    {
+      "id": "ruhig",
+      "text": "Das Kind ruhig vom Brunnen wegführen",
+      "ziel": "stadt_kind_gut",
+      "folge": "Eine Gruppenprobe auf Willenskraft, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "willenskraft",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_kind_gut",
+          "partial": "stadt_kind_teil",
+          "fail": "stadt_kind_fehl"
+        }
+      }
+    },
+    {
+      "id": "brunnen",
+      "text": "Den Brunnen prüfen",
+      "ziel": "stadt_kind_brunnen",
+      "folge": "Eine Gruppenprobe auf Wissen, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "wissen",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_kind_brunnen",
+          "partial": "stadt_kind_teil",
+          "fail": "stadt_kind_fehl"
+        }
+      }
+    },
+    {
+      "id": "ablehnen",
+      "text": "Nichts tun und zurückgehen",
+      "ziel": "stadt_haeuser",
+      "folge": "Hinter euch lächelt der Vater, jetzt ohne Eile.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "kind_zurueckgelassen"
+      ]
+    }
+  ]
+}

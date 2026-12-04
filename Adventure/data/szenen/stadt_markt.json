@@ -1,0 +1,73 @@
+{
+  "id": "stadt_markt",
+  "titel": "Der Markt",
+  "bild": "stadt_markt",
+  "absaetze": [
+    {
+      "text": "Der Markt riecht nach Gewürzen, Blumen, altem Fisch und rohem Fleisch, und alles daran ist ein wenig zu frisch. Die Händler rufen im selben Takt, als hätten sie es geübt.",
+      "sprechtext": "Der Markt riecht nach Gewürzen, Blumen, altem Fisch und rohem Fleisch, und alles daran ist ein wenig zu frisch. Die Händler rufen im selben Takt, als hätten sie es geübt.",
+      "ton": "stadt_markt_01"
+    },
+    {
+      "text": "Ein Marktschreier hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“ Er sieht euch dabei nicht an, sondern über eure Schultern nach Westen.",
+      "sprechtext": "Ein Marktschreier hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“ Er sieht euch dabei nicht an, sondern über eure Schultern nach Westen.",
+      "ton": "stadt_markt_02"
+    },
+    {
+      "text": "Dann zerreißt ein Schrei den Takt. „Dieb! Haltet ihn auf! Den Dieb!“ Ein dürrer Mann stößt beinahe mit euch zusammen und ist fort, hinter ihm keucht ein Händler, wütend und viel zu langsam.",
+      "sprechtext": "Dann zerreißt ein Schrei den Takt. „Dieb! Haltet ihn auf! Den Dieb!“ Ein dürrer Mann stößt beinahe mit euch zusammen und ist fort, hinter ihm keucht ein Händler, wütend und viel zu langsam.",
+      "ton": "stadt_markt_03"
+    },
+    {
+      "text": "Wenige Atemzüge später ruft der Marktschreier wieder sein Fleisch aus, im selben Ton, als wäre nichts geschehen. Nur ein Mann in weißer Schürze steht abseits und sieht euch an, als wolle er etwas fragen.",
+      "sprechtext": "Wenige Atemzüge später ruft der Marktschreier wieder sein Fleisch aus, im selben Ton, als wäre nichts geschehen. Nur ein Mann in weißer Schürze steht abseits und sieht euch an, als wolle er etwas fragen.",
+      "ton": "stadt_markt_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was habt ihr auf dem Markt gesehen, und wem hört ihr zu?",
+  "optionen": [
+    {
+      "id": "baecker",
+      "text": "Zu dem Mann in der weißen Schürze gehen",
+      "ziel": "stadt_brot",
+      "folge": "Er winkt, noch bevor ihr ihn erreicht.",
+      "verborgen_wenn_eines_von": [
+        "brot_abgelehnt",
+        "brot_erledigt"
+      ]
+    },
+    {
+      "id": "beute",
+      "text": "Dem Marktschreier unauffällig den Beutel erleichtern",
+      "ziel": "stadt_markt_dieb_gut",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
+      "nur_klasse": "Dieb",
+      "verborgen_wenn": [
+        "markt_beute_versucht"
+      ],
+      "setzt": [
+        "markt_beute_versucht"
+      ],
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_markt_dieb_gut",
+          "partial": "stadt_markt_dieb_fehl",
+          "fail": "stadt_markt_dieb_fehl"
+        }
+      }
+    },
+    {
+      "id": "weiter",
+      "text": "Den Markt verlassen",
+      "ziel": "stadt",
+      "folge": "Ihr lasst den Markt hinter euch. Der Takt der Rufe bleibt noch lange im Ohr.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "markt_besucht"
+      ]
+    }
+  ]
+}

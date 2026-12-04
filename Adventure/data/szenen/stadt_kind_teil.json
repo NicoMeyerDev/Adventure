@@ -1,0 +1,29 @@
+{
+  "id": "stadt_kind_teil",
+  "titel": "Das Kind: Nur für heute",
+  "bild": "stadt_kind",
+  "absaetze": [
+    {
+      "text": "Ihr führt das Kind weg, aber ihr könnt nicht sagen, ob es euch folgt oder dem, was ihm folgt. Der Vater nimmt es euch ab, und das Kind sieht sich nicht um.",
+      "sprechtext": "Ihr führt das Kind weg, aber ihr könnt nicht sagen, ob es euch folgt oder dem, was ihm folgt. Der Vater nimmt es euch ab, und das Kind sieht sich nicht um.",
+      "ton": "stadt_kind_teil_01"
+    },
+    {
+      "text": "Es ist, als hättet ihr es für heute gerettet, nicht für immer.",
+      "sprechtext": "Es ist, als hättet ihr es für heute gerettet, nicht für immer.",
+      "ton": "stadt_kind_teil_02"
+    }
+  ],
+  "setzt": [
+    "kind_gerettet"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Häusern",
+      "ziel": "stadt_haeuser",
+      "folge": "Ihr geht zurück, und eure Hände sind kalt.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

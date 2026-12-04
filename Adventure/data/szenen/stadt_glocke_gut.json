@@ -1,0 +1,35 @@
+{
+  "id": "stadt_glocke_gut",
+  "titel": "Die Glocke: Das Seil",
+  "bild": "stadt_glocke",
+  "absaetze": [
+    {
+      "text": "Im Turm ist es kälter als draußen. Das Seil hängt vom Balken, grau und weich, und als ihr es berührt, bröckelt es euch in die Hand: durchgefault, seit Jahren schon.",
+      "sprechtext": "Im Turm ist es kälter als draußen. Das Seil hängt vom Balken, grau und weich, und als ihr es berührt, bröckelt es euch in die Hand: durchgefault, seit Jahren schon.",
+      "ton": "stadt_glocke_gut_01"
+    },
+    {
+      "text": "Um Mitternacht schlägt die Glocke trotzdem, dreimal, ohne dass sich das Seil rührt. Ihr haltet stand, die Knie fest, den Blick auf das Metall, und unter dem Dröhnen sagt etwas leise euren Namen.",
+      "sprechtext": "Um Mitternacht schlägt die Glocke trotzdem, dreimal, ohne dass sich das Seil rührt. Ihr haltet stand, die Knie fest, den Blick auf das Metall, und unter dem Dröhnen sagt etwas leise euren Namen.",
+      "ton": "stadt_glocke_gut_02"
+    },
+    {
+      "text": "Ihr antwortet nicht. Als es still wird, versteht ihr, was der Geistliche meinte: Das Tal ruft, und es kennt euch schon. Die Witwe wartet unten und fragt nichts, sie nickt nur.",
+      "sprechtext": "Ihr antwortet nicht. Als es still wird, versteht ihr, was der Geistliche meinte: Das Tal ruft, und es kennt euch schon. Die Witwe wartet unten und fragt nichts, sie nickt nur.",
+      "ton": "stadt_glocke_gut_03"
+    }
+  ],
+  "setzt": [
+    "glocke_erledigt",
+    "stimmen_gewarnt"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr geht langsam die Stufen hinunter.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

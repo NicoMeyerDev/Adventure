@@ -1,0 +1,34 @@
+{
+  "id": "stadt_dieb_gut",
+  "titel": "Der Dieb: Ein klarer Hinweis",
+  "bild": "stadt_haeuser",
+  "absaetze": [
+    {
+      "text": "Der Dieb wischt sich mit dem Ärmel den Mund und lehnt sich zurück. „Ihr seid keine Händler. Und keine Holzfäller.“ Er flüstert, und weil ihr genau hinhört, merkt ihr, dass er nicht lügt.",
+      "sprechtext": "Der Dieb wischt sich mit dem Ärmel den Mund und lehnt sich zurück. „Ihr seid keine Händler. Und keine Holzfäller.“ Er flüstert, und weil ihr genau hinhört, merkt ihr, dass er nicht lügt.",
+      "ton": "stadt_dieb_gut_01"
+    },
+    {
+      "text": "„Der Geruch. Kalter Rauch, altes Eisen. Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“",
+      "sprechtext": "„Der Geruch. Kalter Rauch, altes Eisen. Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“",
+      "ton": "stadt_dieb_gut_02"
+    },
+    {
+      "text": "Er steht auf, ohne euch noch einmal anzusehen. „Dorthin gehe ich nicht zurück. Nicht für Gold. Für keinen Preis.“ Dann ist er zwischen den Häusern verschwunden.",
+      "sprechtext": "Er steht auf, ohne euch noch einmal anzusehen. „Dorthin gehe ich nicht zurück. Nicht für Gold. Für keinen Preis.“ Dann ist er zwischen den Häusern verschwunden.",
+      "ton": "stadt_dieb_gut_03"
+    }
+  ],
+  "setzt": [
+    "weg_mitte_offen"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Häusern",
+      "ziel": "stadt_haeuser",
+      "folge": "Ihr behaltet jedes Wort.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

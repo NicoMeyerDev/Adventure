@@ -1,0 +1,51 @@
+{
+  "id": "stadt_glocke",
+  "titel": "Die Glocke der Witwe",
+  "bild": "stadt_glocke",
+  "absaetze": [
+    {
+      "text": "Die alte Frau ist die Witwe des Küsters, sagt sie, und sie sagt es, ohne den Mund weit zu öffnen. Seit seinem Tod läutet die Glocke jede Nacht, dreimal, kurz nach Mitternacht.",
+      "sprechtext": "Die alte Frau ist die Witwe des Küsters, sagt sie, und sie sagt es, ohne den Mund weit zu öffnen. Seit seinem Tod läutet die Glocke jede Nacht, dreimal, kurz nach Mitternacht.",
+      "ton": "stadt_glocke_01"
+    },
+    {
+      "text": "„Und niemand zieht am Seil“, flüstert sie. „Ich habe oben nachgesehen, eine Woche lang, jede Nacht. Es hängt einfach da.“ Das Dorf nenne es Wind, sagt sie, und dabei lächelt sie zum ersten Mal, wie die anderen.",
+      "sprechtext": "„Und niemand zieht am Seil“, flüstert sie. „Ich habe oben nachgesehen, eine Woche lang, jede Nacht. Es hängt einfach da.“ Das Dorf nenne es Wind, sagt sie, und dabei lächelt sie zum ersten Mal, wie die anderen.",
+      "ton": "stadt_glocke_02"
+    },
+    {
+      "text": "Sie bittet euch um eines: heute Nacht im Turm nachzusehen, damit sie nicht wieder allein hinaufmuss. Gold hat sie nicht, nur das, was ihr dort oben findet.",
+      "sprechtext": "Sie bittet euch um eines: heute Nacht im Turm nachzusehen, damit sie nicht wieder allein hinaufmuss. Gold hat sie nicht, nur das, was ihr dort oben findet.",
+      "ton": "stadt_glocke_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wer von euch steigt nachts in den Turm? Ablehnen könnt ihr ohne Schande.",
+  "optionen": [
+    {
+      "id": "turm",
+      "text": "Nachts im Turm nachsehen",
+      "ziel": "stadt_glocke_gut",
+      "folge": "Eine Gruppenprobe auf Willenskraft, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "willenskraft",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_glocke_gut",
+          "partial": "stadt_glocke_teil",
+          "fail": "stadt_glocke_fehl"
+        }
+      }
+    },
+    {
+      "id": "ablehnen",
+      "text": "Ablehnen",
+      "ziel": "stadt_kirche",
+      "folge": "„Ich verstehe“, sagt sie. Dann fegt sie weiter, denselben Fleck.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "glocke_abgelehnt"
+      ]
+    }
+  ]
+}

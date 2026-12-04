@@ -1,0 +1,29 @@
+{
+  "id": "stadt_brot_fehl",
+  "titel": "Das Brot: Nichts gefunden",
+  "bild": "stadt_brot",
+  "absaetze": [
+    {
+      "text": "Ihr sucht lange am Waldrand und findet nur Gras, Farn und die Stille von Vögeln, die mitten im Lied aufgehört haben. Den Karren findet ihr nicht.",
+      "sprechtext": "Ihr sucht lange am Waldrand und findet nur Gras, Farn und die Stille von Vögeln, die mitten im Lied aufgehört haben. Den Karren findet ihr nicht.",
+      "ton": "stadt_brot_fehl_01"
+    },
+    {
+      "text": "Im Dorf sagt der Bäcker, es sei schon gut. Er lächelt, sieht zur Tür und sagt, der Junge werde ihn schon finden. Ihr spürt, dass er euch kein zweites Mal fragen wird.",
+      "sprechtext": "Im Dorf sagt der Bäcker, es sei schon gut. Er lächelt, sieht zur Tür und sagt, der Junge werde ihn schon finden. Ihr spürt, dass er euch kein zweites Mal fragen wird.",
+      "ton": "stadt_brot_fehl_02"
+    }
+  ],
+  "setzt": [
+    "brot_erledigt"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zum Markt",
+      "ziel": "stadt_markt",
+      "folge": "Ihr geht zurück zum Markt.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

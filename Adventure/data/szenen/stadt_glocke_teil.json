@@ -1,0 +1,34 @@
+{
+  "id": "stadt_glocke_teil",
+  "titel": "Die Glocke: Fehltritt",
+  "bild": "stadt_glocke",
+  "absaetze": [
+    {
+      "text": "Das Seil ist durchgefault, und die Glocke läutet trotzdem, dreimal, dröhnend nah. Ihr hört etwas in dem Klang, das fast eine Stimme ist, und weicht einen Schritt zu weit zurück.",
+      "sprechtext": "Das Seil ist durchgefault, und die Glocke läutet trotzdem, dreimal, dröhnend nah. Ihr hört etwas in dem Klang, das fast eine Stimme ist, und weicht einen Schritt zu weit zurück.",
+      "ton": "stadt_glocke_teil_01"
+    },
+    {
+      "text": "Die Stufe hinter euch fehlt. Ihr fangt euch am Geländer, aber nicht ohne Prellung. Immerhin habt ihr gehört, was ihr hören solltet: Die Stimmen kennen euch, und sie sind geduldig.",
+      "sprechtext": "Die Stufe hinter euch fehlt. Ihr fangt euch am Geländer, aber nicht ohne Prellung. Immerhin habt ihr gehört, was ihr hören solltet: Die Stimmen kennen euch, und sie sind geduldig.",
+      "ton": "stadt_glocke_teil_02"
+    }
+  ],
+  "setzt": [
+    "glocke_erledigt",
+    "stimmen_gewarnt"
+  ],
+  "wirkung": {
+    "leben": -1,
+    "wer": "wuerfler"
+  },
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr humpelt die Stufen hinunter.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

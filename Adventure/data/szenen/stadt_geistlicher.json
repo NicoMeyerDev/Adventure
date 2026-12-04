@@ -1,0 +1,39 @@
+{
+  "id": "stadt_geistlicher",
+  "titel": "Der Geistliche",
+  "bild": "stadt_kirche",
+  "absaetze": [
+    {
+      "text": "Ohne sich umzudrehen spricht er leise. „Ihr solltet nicht hier sein.“ Er sagt es nicht unfreundlich, nur müde, wie jemand, der es schon oft gesagt hat.",
+      "sprechtext": "Ohne sich umzudrehen spricht er leise. „Ihr solltet nicht hier sein.“ Er sagt es nicht unfreundlich, nur müde, wie jemand, der es schon oft gesagt hat.",
+      "ton": "stadt_geistlicher_01"
+    },
+    {
+      "text": "„Ihr sucht Antworten. Doch das Tal gibt keine, es nimmt.“ Dann wird seine Stimme noch leiser. „Wenn ihr Stimmen hört, die euch kennen, antwortet ihnen nicht.“",
+      "sprechtext": "„Ihr sucht Antworten. Doch das Tal gibt keine, es nimmt.“ Dann wird seine Stimme noch leiser. „Wenn ihr Stimmen hört, die euch kennen, antwortet ihnen nicht.“",
+      "ton": "stadt_geistlicher_02"
+    },
+    {
+      "text": "Er dreht sich nun doch um, und sein Gesicht ist das eines Mannes, der lange nicht geschlafen hat. „Sie folgten einem Geruch. Kalter Rauch. Altes Eisen. Wer ihn riecht, ist schon halb dort.“",
+      "sprechtext": "Er dreht sich nun doch um, und sein Gesicht ist das eines Mannes, der lange nicht geschlafen hat. „Sie folgten einem Geruch. Kalter Rauch. Altes Eisen. Wer ihn riecht, ist schon halb dort.“",
+      "ton": "stadt_geistlicher_03"
+    },
+    {
+      "text": "Als ihr geht, sagt er noch: „Der Wald prüft nicht eure Stärke. Er prüft, was ihr bereit seid zu verlieren.“",
+      "sprechtext": "Als ihr geht, sagt er noch: „Der Wald prüft nicht eure Stärke. Er prüft, was ihr bereit seid zu verlieren.“",
+      "ton": "stadt_geistlicher_04"
+    }
+  ],
+  "setzt": [
+    "geistlicher_gewarnt"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr geht langsam zurück. Seine Augen bleiben auf euch, bis ihr im Halbdunkel steht.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

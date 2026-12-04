@@ -1,0 +1,26 @@
+{
+  "id": "stadt_dieb_teil",
+  "titel": "Der Dieb: Bruchstücke",
+  "bild": "stadt_haeuser",
+  "absaetze": [
+    {
+      "text": "Der Dieb zuckt mit den Schultern. „Vielleicht hilft es euch. Vielleicht auch nicht.“ Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt. Mehr als die Hälfte davon verschluckt er.",
+      "sprechtext": "Der Dieb zuckt mit den Schultern. „Vielleicht hilft es euch. Vielleicht auch nicht.“ Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt. Mehr als die Hälfte davon verschluckt er.",
+      "ton": "stadt_dieb_teil_01"
+    },
+    {
+      "text": "Ihr könnt nicht sagen, ob er mehr weiß oder nur mehr gesagt hat, als er wollte. Als ihr geht, kratzt er mit dem Nagel etwas in die Hauswand, und es sieht aus wie ein Pfeil.",
+      "sprechtext": "Ihr könnt nicht sagen, ob er mehr weiß oder nur mehr gesagt hat, als er wollte. Als ihr geht, kratzt er mit dem Nagel etwas in die Hauswand, und es sieht aus wie ein Pfeil.",
+      "ton": "stadt_dieb_teil_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zu den Häusern",
+      "ziel": "stadt_haeuser",
+      "folge": "Ihr geht mit mehr Rätseln, als ihr gekommen seid.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}
