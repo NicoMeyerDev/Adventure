@@ -4,10 +4,5 @@
     "art": "trank",
     "heilt": 4,
     "text": "Tiefrot und warm. Heilt 4 Leben, einmalig."
-  },
-  "schweineschwanz": {
-    "name": "Schweineschwanz",
-    "art": "gegenstand",
-    "text": "Rosa, ringelig und leider echt. Der Händler schwört, er bringe Glück."
   }
 }
