@@ -16,11 +16,39 @@
   ],
   "optionen": [
     {
+      "id": "seil",
+      "text": "Die liegengebliebene Ausrüstung durchsuchen",
+      "ziel": "lager_fund_seil",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_seil"
+      ]
+    },
+    {
+      "id": "kiste",
+      "text": "Die Werkzeugkiste öffnen",
+      "ziel": "lager_fund_keil",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_keil"
+      ]
+    },
+    {
+      "id": "laterne",
+      "text": "Die Laterne am Zeltpfosten ansehen",
+      "ziel": "lager_fund_oel",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_oel"
+      ]
+    },
+    {
       "id": "zurueck",
       "text": "Zurück ins Lager",
       "ziel": "lager",
       "ziel_schritt": "optionen",
       "folge": "Ihr verlasst die Zelte."
     }
-  ]
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was nehmt ihr mit? Jeder trägt nur vier Dinge."
 }

@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_keil",
+  "titel": "Die Werkzeugkiste",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Vor dem ordentlichen Zelt steht eine Kiste mit Werkzeug. Zwischen Hämmern und Nägeln liegt ein schwerer Eisenkeil.",
+      "sprechtext": "Vor dem ordentlichen Zelt steht eine Kiste mit Werkzeug. Zwischen Hämmern und Nägeln liegt ein schwerer Eisenkeil.",
+      "ton": "lager_fund_keil_01"
+    },
+    {
+      "text": "Wer so etwas bei sich trägt, rechnet damit, Türen aufzustemmen.",
+      "sprechtext": "Wer so etwas bei sich trägt, rechnet damit, Türen aufzustemmen.",
+      "ton": "lager_fund_keil_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_keil"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_zelte",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "keil",
+    "wer": "zufall"
+  }
+}

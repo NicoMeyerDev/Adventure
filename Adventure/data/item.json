@@ -10,5 +10,40 @@
     "art": "trank",
     "effekt": "ressource_voll",
     "text": "Eine schimmernde Flüssigkeit, die ihre Farbe wechselt. Der Händler weiß selbst nicht genau, was sie kann."
+  },
+  "silbersalz": {
+    "name": "Silbersalz",
+    "art": "werkzeug",
+    "probe": "willenskraft",
+    "bonus": 2,
+    "text": "Graues Salz mit silbernem Glanz. +2 auf eine Willenskraftprobe gegen Furcht, Geister oder Bann, einmalig."
+  },
+  "fackel": {
+    "name": "Pechfackel",
+    "art": "werkzeug",
+    "probe": "wahrnehmung",
+    "bonus": 2,
+    "text": "Mit Pech getränkt, brennt lange. +2 auf eine Wahrnehmungsprobe in der Dunkelheit, einmalig."
+  },
+  "seil": {
+    "name": "Hanfseil",
+    "art": "werkzeug",
+    "probe": "geschick",
+    "bonus": 2,
+    "text": "Fest und sauber aufgerollt. +2 auf eine Geschickprobe beim Klettern oder Sichern, einmalig."
+  },
+  "keil": {
+    "name": "Eisenkeil",
+    "art": "werkzeug",
+    "probe": "kraft",
+    "bonus": 2,
+    "text": "Schwer und stumpf. +2 auf eine Kraftprobe, um Türen oder Barrikaden aufzustemmen, einmalig."
+  },
+  "lampenoel": {
+    "name": "Lampenöl",
+    "art": "werkzeug",
+    "probe": "wissen",
+    "bonus": 2,
+    "text": "Tonfläschchen, fast voll. +2 auf eine Wissensprobe gegen Wesen, die Feuer scheuen, einmalig."
   }
 }

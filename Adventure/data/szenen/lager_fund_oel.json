@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_oel",
+  "titel": "Die Laterne",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Am Zeltpfosten hängt eine Laterne, daneben ein Tonfläschchen mit Lampenöl, fast voll.",
+      "sprechtext": "Am Zeltpfosten hängt eine Laterne, daneben ein Tonfläschchen mit Lampenöl, fast voll.",
+      "ton": "lager_fund_oel_01"
+    },
+    {
+      "text": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt lange, und es brennt auf vielem.",
+      "sprechtext": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt lange, und es brennt auf vielem.",
+      "ton": "lager_fund_oel_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_oel"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_zelte",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "lampenoel",
+    "wer": "zufall"
+  }
+}

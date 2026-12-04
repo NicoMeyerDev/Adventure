@@ -16,11 +16,30 @@
   ],
   "optionen": [
     {
+      "id": "beutel",
+      "text": "Den Lederbeutel öffnen",
+      "ziel": "lager_fund_salz",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_salz"
+      ]
+    },
+    {
+      "id": "holz",
+      "text": "Das gestapelte Holz durchsehen",
+      "ziel": "lager_fund_fackel",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_fackel"
+      ]
+    },
+    {
       "id": "zurueck",
       "text": "Zurück ins Lager",
       "ziel": "lager",
       "ziel_schritt": "optionen",
       "folge": "Ihr lasst das Feuer hinter euch."
     }
-  ]
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was nehmt ihr mit? Jeder trägt nur vier Dinge."
 }
