@@ -4,8 +4,8 @@
   "bild": "kreuzung",
   "absaetze": [
     {
-      "text": "Der Waldläufer sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.",
-      "sprechtext": "Der Waldläufer sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.",
+      "text": "Ihr sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.",
+      "sprechtext": "Ihr sucht lange und findet nichts als Wurzeln, Laub und Stille. Falls es hier noch einen Weg gibt, will er nicht gefunden werden.",
       "ton": "kreuzung_nichts_01"
     }
   ],
