@@ -20,5 +20,5 @@ Der Schluck brennt kurz, dann wird euch warm bis in die Fingerspitzen. Der Händ
 Der Trank schmeckt nach nassem Stall, und euer Magen beschließt, darüber zu verhandeln. Als es vorbei ist, grinst der Händler verlegen.
 
 3. kreuzung_haendler_schlecht_02
-„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“ #hier soll jemand temprär etwas bekommen als ,,nachteil,, zb diesen schweine schwanz oder eine lange Nase , große ohren irgendwas witziges was aber nicht behindert 
+„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“
 

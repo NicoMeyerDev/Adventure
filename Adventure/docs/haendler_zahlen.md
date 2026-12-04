@@ -2,15 +2,8 @@
 
 Basis: `regeln_kurz.md`, `aufbruch_zahlen.md`, `item.json`. Einzelprobe `willenskraft`, leicht (10): ohne Bonus 55/10/35, mit +2 (Krieger, Priester, Bollwerk) 65/10/25 (Erfolg/Teilerfolg/Fehlschlag in %).
 
-## a) Schweineschwanz
-Ein harmloses Kuriosum: kein Wert in der Engine, nur 1 Inventarplatz. Der Platz ist der Preis, also kann man ihn wegwerfen oder an andere reichen (wie jeden Gegenstand). Mini-Nutzen nur über die Story: Merkpunkt `hat_schweineschwanz`, eine spätere Szene darf ihn prüfen (z. B. Wirt oder Tier reagiert, +2 auf eine Überzeugen-Probe). Das ist kein Regelbonus, damit nichts verbucht werden muss.
-
-Eintrag für `item.json` (Nico/Code-Agent):
-```json
-"schweineschwanz": {"name": "Schweineschwanz", "art": "gegenstand",
-                    "text": "Rosa, ringelig und leider echt. Der Händler schwört, er bringe Glück."}
-```
-`art: "gegenstand"`: nicht benutzbar, kein Effekt, kein Heilwert.
+## a) Schweineschwanz (Makel)
+Überholt: Der Schweineschwanz ist kein Gegenstand mehr, sondern der Makel `schweineschwanz` (rein kosmetisch, hält 3 Szenen, privat sichtbar). Siehe `regeln_kurz.md` (Makel) und `data/makel.json`. Es gibt keinen Inventarplatz, keinen Merkpunkt `hat_schweineschwanz` und keine Weitergabe.
 
 ## b) Kosten bei Fehlschlag
 Nein, kein Leben-Verlust. Begründung: Die Probe ist optional und leicht, 35 % ohne Bonus würden sonst Leben für eine Nebenszene kosten, und der Trank-Einsatz soll Spaß machen, nicht strafen. Der Preis ist der blockierte Platz (4 Plätze sind knapp) und der Spott, beides genug. Teilerfolg wie Erfolg (Heiltrank, heilt 4). Ohne Probe lehnt der Spieler ab, nichts passiert.
