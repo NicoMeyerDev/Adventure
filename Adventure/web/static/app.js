@@ -354,8 +354,9 @@ function showDice(probe) {
   d20.style.animationDuration = `${probe.dauer}ms`;
   d20.classList.add("rollt");
   const start = Date.now();
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tick = () => {
-    const t = Date.now() - start;
+    const t = ruhig ? probe.dauer : Date.now() - start;
     if (t < probe.dauer) {
       $("dice-zahl").textContent = 1 + Math.floor(Math.random() * 20);
       // Je näher das Ende, desto langsamer wechseln die Zahlen (Spannung)
@@ -363,6 +364,9 @@ function showDice(probe) {
       return;
     }
     $("dice-zahl").textContent = probe.wurf;
+    d20.classList.remove("rollt");
+    d20.style.animationDuration = "";
+    d20.classList.add(`ergebnis-${probe.ergebnis}`);
     if (probe.kritisch === "erfolg") d20.classList.add("erfolg-krit");
     if (probe.kritisch === "patzer") d20.classList.add("patzer");
     const bonus = probe.bonus ? ` ${probe.bonus > 0 ? "+" : "−"} ${Math.abs(probe.bonus)}` : "";
