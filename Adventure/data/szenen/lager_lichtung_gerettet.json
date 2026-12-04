@@ -1,0 +1,51 @@
+{
+  "id": "lager_lichtung_gerettet",
+  "titel": "Ein Überlebender",
+  "bild": "lager_lichtung_gerettet",
+  "absaetze": [
+    {
+      "text": "Zwei Wölfe liegen reglos im Gras, der dritte weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
+      "sprechtext": "Zwei Wölfe liegen reglos im Gras, der dritte weicht winselnd zurück und verschwindet im Dunkel. Stille sinkt auf die Lichtung, nur euer Atem ist zu hören.",
+      "ton": "lager_lichtung_gerettet_01"
+    },
+    {
+      "text": "Der Knappe rutscht am Felsen zu Boden. Sein Arm blutet, aber er lebt. Er starrt euch an, als hätte er seit Tagen keinen Menschen gesehen.",
+      "sprechtext": "Der Knappe rutscht am Felsen zu Boden. Sein Arm blutet, aber er lebt. Er starrt euch an, als hätte er seit Tagen keinen Menschen gesehen.",
+      "ton": "lager_lichtung_gerettet_02"
+    },
+    {
+      "text": "„Mein Herr ist vor zwei Nächten in den Wald gegangen“, flüstert er. „Er sagte, im Berg rufe etwas nach ihm.“ Er schluckt. „Geht nicht im Dunkeln hinein. Sie rufen mit Stimmen, die ihr kennt. Antwortet nicht.“",
+      "sprechtext": "„Mein Herr ist vor zwei Nächten in den Wald gegangen“, flüstert er. „Er sagte, im Berg rufe etwas nach ihm.“ Er schluckt. „Geht nicht im Dunkeln hinein. Sie rufen mit Stimmen, die ihr kennt. Antwortet nicht.“",
+      "ton": "lager_lichtung_gerettet_03"
+    },
+    {
+      "text": "Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.",
+      "sprechtext": "Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.",
+      "ton": "lager_lichtung_gerettet_04"
+    },
+    {
+      "text": "Er kann nicht allein bleiben, und er kann kaum gehen. Ihr müsst entscheiden, was mit ihm geschieht.",
+      "sprechtext": "Er kann nicht allein bleiben, und er kann kaum gehen. Ihr müsst entscheiden, was mit ihm geschieht.",
+      "ton": "lager_lichtung_gerettet_05"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Nehmt ihr den Knappen mit, oder schickt ihr ihn ins Dorf zurück? Mitnehmen hilft beim Tragen, aber er ist verletzt und der Berg ist gefährlich.",
+  "setzt": [
+    "knappe_gerettet",
+    "knappe_hinweis"
+  ],
+  "optionen": [
+    {
+      "id": "mitnehmen",
+      "text": "Den Knappen mitnehmen",
+      "ziel": "lager_knappe_mit",
+      "folge": "Ihr helft ihm auf die Beine."
+    },
+    {
+      "id": "heimschicken",
+      "text": "Den Knappen ins Dorf zurückschicken",
+      "ziel": "lager_knappe_heim",
+      "folge": "Ihr zeigt ihm den Weg zurück."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "lager_feuerstelle",
+  "titel": "Die Feuerstelle",
+  "bild": "lager_feuerstelle",
+  "absaetze": [
+    {
+      "text": "Ihr geht zur Feuerstelle. Das Feuer glimmt noch etwas, daneben liegt Holz, trocken und ordentlich gestapelt. Euch ist kalt, und ihr wärmt euch einen Augenblick.",
+      "sprechtext": "Ihr geht zur Feuerstelle. Das Feuer glimmt noch etwas, daneben liegt Holz, trocken und ordentlich gestapelt. Euch ist kalt, und ihr wärmt euch einen Augenblick.",
+      "ton": "lager_feuerstelle_01"
+    },
+    {
+      "text": "Neben dem Feuer liegt ein alter Lederbeutel, aus dem das Wasser ausgelaufen ist. Daneben Essen im Dreck, kaum angerührt. Ihr fragt euch, was hier geschehen ist.",
+      "sprechtext": "Neben dem Feuer liegt ein alter Lederbeutel, aus dem das Wasser ausgelaufen ist. Daneben Essen im Dreck, kaum angerührt. Ihr fragt euch, was hier geschehen ist.",
+      "ton": "lager_feuerstelle_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "beutel",
+      "text": "Den Lederbeutel öffnen",
+      "ziel": "lager_fund_salz",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_salz"
+      ]
+    },
+    {
+      "id": "holz",
+      "text": "Das gestapelte Holz durchsehen",
+      "ziel": "lager_fund_feuerstein",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_feuerstein"
+      ]
+    },
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Lager",
+      "ziel": "lager",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr lasst das Feuer hinter euch."
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was nehmt ihr mit? Jeder trägt nur vier Dinge."
+}

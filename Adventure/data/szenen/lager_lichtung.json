@@ -1,0 +1,47 @@
+{
+  "id": "lager_lichtung",
+  "titel": "Die Lichtung",
+  "bild": "lager_lichtung",
+  "absaetze": [
+    {
+      "text": "Die Spuren führen einen Hang hinab, tiefer in den Wald. Das Flüstern wird deutlicher, bis ihr merkt, dass es keines ist, sondern ein tiefes Knurren.",
+      "sprechtext": "Die Spuren führen einen Hang hinab, tiefer in den Wald. Das Flüstern wird deutlicher, bis ihr merkt, dass es keines ist, sondern ein tiefes Knurren.",
+      "ton": "lager_lichtung_01"
+    },
+    {
+      "text": "Zwischen den Bäumen öffnet sich eine Lichtung. Ein hagerer junger Mann steht mit dem Rücken an einem Felsen, in der Hand einen dicken Ast, der als Waffe kaum taugt. Auf seiner Brust seht ihr einen weißen Baum auf rotem Grund. Er ist ein Knappe, kein Kämpfer.",
+      "sprechtext": "Zwischen den Bäumen öffnet sich eine Lichtung. Ein hagerer junger Mann steht mit dem Rücken an einem Felsen, in der Hand einen dicken Ast, der als Waffe kaum taugt. Auf seiner Brust seht ihr einen weißen Baum auf rotem Grund. Er ist ein Knappe, kein Kämpfer.",
+      "ton": "lager_lichtung_02"
+    },
+    {
+      "text": "Ein Rudel großer Wölfe hat ihn in die Enge getrieben. Sie sind nicht gierig, sondern geduldig. Der erste duckt sich zum Sprung.",
+      "sprechtext": "Ein Rudel großer Wölfe hat ihn in die Enge getrieben. Sie sind nicht gierig, sondern geduldig. Der erste duckt sich zum Sprung.",
+      "ton": "lager_lichtung_03"
+    }
+  ],
+  "gruppenhinweis": "Viel Zeit bleibt euch nicht. Sprecht euch ab: Greift ihr ein, oder schaut ihr zu? Ein Kampf bleibt nicht ohne Folgen.",
+  "optionen": [
+    {
+      "id": "helfen",
+      "text": "Dem Knappen zur Hilfe eilen",
+      "ziel": "lager_lichtung_gerettet",
+      "folge": "Eine Gruppenprobe auf Kraft, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "kraft",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "lager_lichtung_gerettet",
+          "partial": "lager_lichtung_gerettet",
+          "fail": "lager_lichtung_verloren"
+        }
+      }
+    },
+    {
+      "id": "zusehen",
+      "text": "Nicht eingreifen",
+      "ziel": "lager_lichtung_verloren",
+      "folge": "Ihr bleibt zwischen den Bäumen stehen."
+    }
+  ]
+}

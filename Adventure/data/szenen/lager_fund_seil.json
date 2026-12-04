@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_seil",
+  "titel": "Das Seil",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Neben der liegengebliebenen Rüstung hängt ein festes Hanfseil, sauber aufgerollt, so wie es jemand zurücklässt, der nicht vorhatte wegzugehen.",
+      "sprechtext": "Neben der liegengebliebenen Rüstung hängt ein festes Hanfseil, sauber aufgerollt, so wie es jemand zurücklässt, der nicht vorhatte wegzugehen.",
+      "ton": "lager_fund_seil_01"
+    },
+    {
+      "text": "Ihr nehmt es an euch.",
+      "sprechtext": "Ihr nehmt es an euch.",
+      "ton": "lager_fund_seil_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_seil"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_zelte",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "seil",
+    "wer": "zufall"
+  }
+}

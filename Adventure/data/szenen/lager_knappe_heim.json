@@ -1,0 +1,37 @@
+{
+  "id": "lager_knappe_heim",
+  "titel": "Der Rückweg",
+  "bild": "lager_lichtung_gerettet",
+  "absaetze": [
+    {
+      "text": "„Geh zurück ins Dorf“, sagt ihr. „Sag, dass du uns gesehen hast.“ Der Knappe zögert, dann richtet er sich auf, so gut er kann.",
+      "sprechtext": "„Geh zurück ins Dorf“, sagt ihr. „Sag, dass du uns gesehen hast.“ Der Knappe zögert, dann richtet er sich auf, so gut er kann.",
+      "ton": "lager_knappe_heim_01"
+    },
+    {
+      "text": "Er wühlt in seinem Beutel und drückt euch ein paar Fläschchen in die Hände, tiefrot und noch warm. „Mein Herr hat sie für den Berg gepackt. Er braucht sie nicht mehr, glaube ich.“",
+      "sprechtext": "Er wühlt in seinem Beutel und drückt euch ein paar Fläschchen in die Hände, tiefrot und noch warm. „Mein Herr hat sie für den Berg gepackt. Er braucht sie nicht mehr, glaube ich.“",
+      "ton": "lager_knappe_heim_02"
+    },
+    {
+      "text": "Er humpelt davon und blickt einmal zurück. Dann nimmt ihn der Wald auf, und ihr geht in die andere Richtung.",
+      "sprechtext": "Er humpelt davon und blickt einmal zurück. Dann nimmt ihn der Wald auf, und ihr geht in die andere Richtung.",
+      "ton": "lager_knappe_heim_03"
+    }
+  ],
+  "setzt": [
+    "knappe_heim"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Weg zum Berg folgen",
+      "ziel": "ruine",
+      "folge": "Ihr steckt die Fläschchen ein und geht weiter."
+    }
+  ],
+  "wirkung": {
+    "item": "heiltrank",
+    "wer": "alle"
+  }
+}

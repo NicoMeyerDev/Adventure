@@ -1,0 +1,34 @@
+{
+  "id": "mitte_spuren",
+  "titel": "Spuren im Moos",
+  "bild": "mitte_spuren",
+  "absaetze": [
+    {
+      "text": "Der Boden wird weicher, und im Moos zeichnen sich Spuren ab: genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Dazwischen laufen zwei breite, tiefe Furchen, als hätte man etwas Schweres durch den Dreck gezogen.",
+      "sprechtext": "Der Boden wird weicher, und im Moos zeichnen sich Spuren ab: genagelte Stiefel, dicht an dicht, alle in dieselbe Richtung. Dazwischen laufen zwei breite, tiefe Furchen, als hätte man etwas Schweres durch den Dreck gezogen.",
+      "ton": "mitte_spuren_01"
+    },
+    {
+      "text": "Am Rand des Pfades liegt ein Helm, eingedellt und dunkel gefleckt, ein Baum ist als Wappen eingraviert. Daneben ein dunkelroter Umhang mit demselben Baum, zerrissen und halb im Farn versunken. Der Stoff ist noch feucht.",
+      "sprechtext": "Am Rand des Pfades liegt ein Helm, eingedellt und dunkel gefleckt, ein Baum ist als Wappen eingraviert. Daneben ein dunkelroter Umhang mit demselben Baum, zerrissen und halb im Farn versunken. Der Stoff ist noch feucht.",
+      "ton": "mitte_spuren_02"
+    },
+    {
+      "text": "Die Schleifspuren führen weiter in den Wald. Wer das hier verloren hat, ist nicht freiwillig gegangen.",
+      "sprechtext": "Die Schleifspuren führen weiter in den Wald. Wer das hier verloren hat, ist nicht freiwillig gegangen.",
+      "ton": "mitte_spuren_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wem gehörten Helm und Umhang, und folgt ihr den Schleifspuren?",
+  "setzt": [
+    "mitte_ausruestung"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Den Spuren bis zum Waldrand folgen",
+      "ziel": "mitte_lager_blick",
+      "folge": "Ihr nehmt den Umhang an euch und folgt den Schleifspuren."
+    }
+  ]
+}

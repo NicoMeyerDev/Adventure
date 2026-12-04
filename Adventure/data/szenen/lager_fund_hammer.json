@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_hammer",
+  "titel": "Die Kiste beim Zelt",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "In der Kiste beim zerrissenen Zelt liegen Lumpen, rostige Nägel und ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
+      "sprechtext": "In der Kiste beim zerrissenen Zelt liegen Lumpen, rostige Nägel und ein schwerer Schmiedehammer, der Stiel dunkel vom Gebrauch.",
+      "ton": "lager_fund_hammer_01"
+    },
+    {
+      "text": "Wer so einen Hammer trägt, wollte etwas bauen oder etwas brechen.",
+      "sprechtext": "Wer so einen Hammer trägt, wollte etwas bauen oder etwas brechen.",
+      "ton": "lager_fund_hammer_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_hammer"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_zelte",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "hammer",
+    "wer": "zufall"
+  }
+}

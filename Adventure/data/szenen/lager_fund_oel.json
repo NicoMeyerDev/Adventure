@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_oel",
+  "titel": "Das Lampenöl",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Das Tonfläschchen ist fast voll. Das Öl riecht süßlich und brennt lange und sauber, das sieht man an der Laterne daneben.",
+      "sprechtext": "Das Tonfläschchen ist fast voll. Das Öl riecht süßlich und brennt lange und sauber, das sieht man an der Laterne daneben.",
+      "ton": "lager_fund_oel_01"
+    },
+    {
+      "text": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt auf vielem.",
+      "sprechtext": "Ihr dreht den Stöpsel fest und steckt es ein. Öl brennt auf vielem.",
+      "ton": "lager_fund_oel_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_oel"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zum Tisch",
+      "ziel": "lager_zelt_rot",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "lampenoel",
+    "wer": "zufall"
+  }
+}

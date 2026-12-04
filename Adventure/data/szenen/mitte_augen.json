@@ -1,0 +1,37 @@
+{
+  "id": "mitte_augen",
+  "titel": "Augen in der Dunkelheit",
+  "bild": "mitte_augen",
+  "absaetze": [
+    {
+      "text": "Das Licht schwindet, obwohl der Tag noch nicht zu Ende ist. Der Pfad windet sich, und plötzlich wisst ihr, dass ihr nicht allein seid.",
+      "sprechtext": "Das Licht schwindet, obwohl der Tag noch nicht zu Ende ist. Der Pfad windet sich, und plötzlich wisst ihr, dass ihr nicht allein seid.",
+      "ton": "mitte_augen_01"
+    },
+    {
+      "text": "Zwischen den Stämmen glimmt etwas. Zuerst ein Paar Augen, tief unten und regungslos. Dann ein zweites, höher. Dann ein drittes, das sich langsam schließt und wieder öffnet.",
+      "sprechtext": "Zwischen den Stämmen glimmt etwas. Zuerst ein Paar Augen, tief unten und regungslos. Dann ein zweites, höher. Dann ein drittes, das sich langsam schließt und wieder öffnet.",
+      "ton": "mitte_augen_02"
+    },
+    {
+      "text": "Nichts kommt näher. Nichts weicht zurück. Die Schemen stehen am Rand des Pfades und lassen euch gehen, als würden sie sich etwas merken.",
+      "sprechtext": "Nichts kommt näher. Nichts weicht zurück. Die Schemen stehen am Rand des Pfades und lassen euch gehen, als würden sie sich etwas merken.",
+      "ton": "mitte_augen_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Geht ihr unauffällig weiter oder zeigt ihr Licht, und was haltet ihr da draußen für möglich?",
+  "optionen": [
+    {
+      "id": "ruhig",
+      "text": "Ruhig und ohne Hast weitergehen",
+      "ziel": "mitte_spuren",
+      "folge": "Ihr geht, ohne zu rennen. Jeder Schritt kostet Überwindung."
+    },
+    {
+      "id": "licht",
+      "text": "Die Fackel höher halten",
+      "ziel": "mitte_spuren",
+      "folge": "Das Licht reißt Äste aus der Dunkelheit. Die Augen sind verschwunden, die Stille bleibt."
+    }
+  ]
+}
