@@ -1,0 +1,35 @@
+{
+  "id": "stadt_gasse_gut",
+  "titel": "Die Gasse: Der Dieb",
+  "bild": "stadt_gasse",
+  "absaetze": [
+    {
+      "text": "Ihr holt ihn in einer Gasse hinter dem Markt ein, wo sie an einer Mauer endet. Der Dieb dreht sich um, die Beute an die Brust gedrückt, und hebt die Hände, atemlos und seltsam ruhig.",
+      "sprechtext": "Ihr holt ihn in einer Gasse hinter dem Markt ein, wo sie an einer Mauer endet. Der Dieb dreht sich um, die Beute an die Brust gedrückt, und hebt die Hände, atemlos und seltsam ruhig.",
+      "ton": "stadt_gasse_gut_01"
+    },
+    {
+      "text": "„Ihr seid keine Händler, und ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Der Geruch, kalter Rauch, altes Eisen: Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“",
+      "sprechtext": "„Ihr seid keine Händler, und ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Der Geruch, kalter Rauch, altes Eisen: Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“",
+      "ton": "stadt_gasse_gut_02"
+    },
+    {
+      "text": "Ihr lasst ihn gehen. Er rennt nicht, er geht, und an der Ecke sagt er, ohne sich umzudrehen: „Dorthin gehe ich nicht zurück. Nicht für Gold.“",
+      "sprechtext": "Ihr lasst ihn gehen. Er rennt nicht, er geht, und an der Ecke sagt er, ohne sich umzudrehen: „Dorthin gehe ich nicht zurück. Nicht für Gold.“",
+      "ton": "stadt_gasse_gut_03"
+    }
+  ],
+  "setzt": [
+    "dieb_hinweis",
+    "weg_mitte_offen"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück auf den Markt",
+      "ziel": "stadt_markt",
+      "folge": "Ihr behaltet jedes Wort.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

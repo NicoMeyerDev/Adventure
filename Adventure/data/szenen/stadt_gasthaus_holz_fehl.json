@@ -1,0 +1,29 @@
+{
+  "id": "stadt_gasthaus_holz_fehl",
+  "titel": "Gasthaus: Gerede",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "„… sicher, die Brücke hält“, sagt einer der Holzfäller laut. „Ich bin gestern drübergegangen, mit dem Wagen.“ Die anderen nicken, alle gleichzeitig.",
+      "sprechtext": "„… sicher, die Brücke hält“, sagt einer der Holzfäller laut. „Ich bin gestern drübergegangen, mit dem Wagen.“ Die anderen nicken, alle gleichzeitig.",
+      "ton": "stadt_gasthaus_holz_fehl_01"
+    },
+    {
+      "text": "Ihr könnt nicht sagen, ob er lügt oder sich irrt. Es klingt zu glatt, und das Wort „gestern“ kommt dreimal vor.",
+      "sprechtext": "Ihr könnt nicht sagen, ob er lügt oder sich irrt. Es klingt zu glatt, und das Wort „gestern“ kommt dreimal vor.",
+      "ton": "stadt_gasthaus_holz_fehl_02"
+    }
+  ],
+  "setzt": [
+    "gasthaus_gelauscht"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr trinkt und merkt euch, was gesagt wurde.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "stadt_gasthaus_wirtin_fehl",
+  "titel": "Gasthaus: Eintopf",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Die Wirtin merkt, dass ihr lauscht, und lächelt, sehr breit. „Noch einen Eintopf? Gern geschehen, der Wald gibt uns, was wir brauchen.“",
+      "sprechtext": "Die Wirtin merkt, dass ihr lauscht, und lächelt, sehr breit. „Noch einen Eintopf? Gern geschehen, der Wald gibt uns, was wir brauchen.“",
+      "ton": "stadt_gasthaus_wirtin_fehl_01"
+    },
+    {
+      "text": "Mehr hört ihr nicht. Sie spricht von Wetter, vom Preis für Holz und von nichts, was irgendwohin führt, und sie sieht dabei kein einziges Mal nach Westen. Das fällt euch erst später auf.",
+      "sprechtext": "Mehr hört ihr nicht. Sie spricht von Wetter, vom Preis für Holz und von nichts, was irgendwohin führt, und sie sieht dabei kein einziges Mal nach Westen. Das fällt euch erst später auf.",
+      "ton": "stadt_gasthaus_wirtin_fehl_02"
+    }
+  ],
+  "setzt": [
+    "gasthaus_gelauscht"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr bedankt euch, und niemand antwortet.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "stadt_gasthaus_kutscher_gut",
+  "titel": "Gasthaus: Der Kutscher",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
+      "sprechtext": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
+      "ton": "stadt_gasthaus_kutscher_gut_01"
+    },
+    {
+      "text": "„Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen“, fährt er fort, „und kein einziger Wagen kam zurück.“ Er schiebt den Teller von sich, als hätte er keinen Hunger mehr.",
+      "sprechtext": "„Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen“, fährt er fort, „und kein einziger Wagen kam zurück.“ Er schiebt den Teller von sich, als hätte er keinen Hunger mehr.",
+      "ton": "stadt_gasthaus_kutscher_gut_02"
+    }
+  ],
+  "setzt": [
+    "gasthaus_gelauscht",
+    "gasthaus_geruechte_bruecke"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr tut, als hättet ihr nichts gehört.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

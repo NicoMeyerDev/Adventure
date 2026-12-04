@@ -19,8 +19,8 @@
       "ton": "stadt_03"
     },
     {
-      "text": "Irgendwo läutet eine Glocke, einmal, zweimal, dann gar nicht mehr. Vor euch liegen der Markt, die Kirche und die schiefen Häuser, und alles wirkt, als hätte man es für euren Besuch aufgeräumt.",
-      "sprechtext": "Irgendwo läutet eine Glocke, einmal, zweimal, dann gar nicht mehr. Vor euch liegen der Markt, die Kirche und die schiefen Häuser, und alles wirkt, als hätte man es für euren Besuch aufgeräumt.",
+      "text": "Irgendwo läutet eine Glocke, einmal, zweimal, dann gar nicht mehr. Vor euch liegen der Markt, die Kirche und ein Gasthaus mit rauchenden Fenstern, und alles wirkt, als hätte man es für euren Besuch aufgeräumt.",
+      "sprechtext": "Irgendwo läutet eine Glocke, einmal, zweimal, dann gar nicht mehr. Vor euch liegen der Markt, die Kirche und ein Gasthaus mit rauchenden Fenstern, und alles wirkt, als hätte man es für euren Besuch aufgeräumt.",
       "ton": "stadt_04"
     }
   ],
@@ -48,12 +48,12 @@
       ]
     },
     {
-      "id": "haeuser",
-      "text": "Zwischen die Häuser gehen",
-      "ziel": "stadt_haeuser",
-      "folge": "Ihr biegt in die Gasse mit den schiefen Fensterläden.",
+      "id": "gasthaus",
+      "text": "Ins Gasthaus gehen",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr stoßt die schwere Tür auf.",
       "verborgen_wenn": [
-        "haeuser_besucht"
+        "gasthaus_besucht"
       ]
     },
     {

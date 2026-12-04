@@ -9,35 +9,25 @@
       "ton": "stadt_kirche_01"
     },
     {
-      "text": "Am Altar steht ein Geistlicher in schwarzer Robe, den Rücken zu euch. Er hat euch noch nicht bemerkt, oder er hat es und wartet.",
-      "sprechtext": "Am Altar steht ein Geistlicher in schwarzer Robe, den Rücken zu euch. Er hat euch noch nicht bemerkt, oder er hat es und wartet.",
+      "text": "Am Altar kniet ein Pastor in schwarzer Robe und betet leise, einen Namen nach dem anderen. Er hat euch bemerkt, ohne sich umzudrehen.",
+      "sprechtext": "Am Altar kniet ein Pastor in schwarzer Robe und betet leise, einen Namen nach dem anderen. Er hat euch bemerkt, ohne sich umzudrehen.",
       "ton": "stadt_kirche_02"
     },
     {
-      "text": "Neben der Tür fegt eine alte Frau denselben Fleck Boden, seit ihr eingetreten seid. Als sie euch sieht, hört sie auf und legt die Hand an den Hals, als wollte sie etwas aufhalten.",
-      "sprechtext": "Neben der Tür fegt eine alte Frau denselben Fleck Boden, seit ihr eingetreten seid. Als sie euch sieht, hört sie auf und legt die Hand an den Hals, als wollte sie etwas aufhalten.",
+      "text": "„Wer seid ihr?“, fragt er in die Stille. „Seid ihr auch im Auftrag der Krone hier, wie die anderen?“ Er wartet nicht auf eine Antwort.",
+      "sprechtext": "„Wer seid ihr?“, fragt er in die Stille. „Seid ihr auch im Auftrag der Krone hier, wie die anderen?“ Er wartet nicht auf eine Antwort.",
       "ton": "stadt_kirche_03"
     }
   ],
-  "gruppenhinweis": "Sprecht euch ab: Wen sprecht ihr an, und wem traut ihr hier? Gehen könnt ihr jederzeit.",
+  "gruppenhinweis": "Sprecht euch ab: Sprecht ihr mit dem Pastor, oder geht ihr? Er wird euch etwas sagen, das euch nicht gefällt.",
   "optionen": [
     {
-      "id": "geistlicher",
-      "text": "Den Geistlichen ansprechen",
-      "ziel": "stadt_geistlicher",
+      "id": "pastor",
+      "text": "Zu dem Pastor treten",
+      "ziel": "stadt_pastor",
       "folge": "Ihr geht leise den Gang hinunter.",
       "verborgen_wenn": [
-        "geistlicher_gewarnt"
-      ]
-    },
-    {
-      "id": "witwe",
-      "text": "Zu der alten Frau gehen",
-      "ziel": "stadt_glocke",
-      "folge": "Sie lässt den Besen sinken.",
-      "verborgen_wenn_eines_von": [
-        "glocke_abgelehnt",
-        "glocke_erledigt"
+        "pastor_gehoert"
       ]
     },
     {

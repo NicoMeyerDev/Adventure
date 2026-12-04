@@ -1,0 +1,29 @@
+{
+  "id": "stadt_gasthaus_kutscher_fehl",
+  "titel": "Gasthaus: Streit am Fenster",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Der Kutscher spricht mit sich selbst, halblaut, und widerspricht sich im selben Atemzug. „Einen dritten Weg gibt es nicht. Doch, einen gibt es, aber den kennen nur die Tiere. Nein, das ist Unsinn.“",
+      "sprechtext": "Der Kutscher spricht mit sich selbst, halblaut, und widerspricht sich im selben Atemzug. „Einen dritten Weg gibt es nicht. Doch, einen gibt es, aber den kennen nur die Tiere. Nein, das ist Unsinn.“",
+      "ton": "stadt_gasthaus_kutscher_fehl_01"
+    },
+    {
+      "text": "Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.",
+      "sprechtext": "Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.",
+      "ton": "stadt_gasthaus_kutscher_fehl_02"
+    }
+  ],
+  "setzt": [
+    "gasthaus_gelauscht"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr wendet den Blick ab.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

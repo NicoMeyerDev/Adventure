@@ -1,0 +1,29 @@
+{
+  "id": "stadt_gasse_teil",
+  "titel": "Die Gasse: Bruchstücke",
+  "bild": "stadt_gasse",
+  "absaetze": [
+    {
+      "text": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Vielleicht hilft es euch. Vielleicht auch nicht“, keucht er. Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt.",
+      "sprechtext": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Vielleicht hilft es euch. Vielleicht auch nicht“, keucht er. Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt.",
+      "ton": "stadt_gasse_teil_01"
+    },
+    {
+      "text": "Dann reißt er sich los, und ihr bleibt mit einem Stück Stoff und mehr Rätseln zurück. An der Mauer hat er mit dem Nagel etwas eingekratzt, das aussieht wie ein Pfeil.",
+      "sprechtext": "Dann reißt er sich los, und ihr bleibt mit einem Stück Stoff und mehr Rätseln zurück. An der Mauer hat er mit dem Nagel etwas eingekratzt, das aussieht wie ein Pfeil.",
+      "ton": "stadt_gasse_teil_02"
+    }
+  ],
+  "setzt": [
+    "dieb_hinweis"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück auf den Markt",
+      "ziel": "stadt_markt",
+      "folge": "Ihr geht mit mehr Fragen, als ihr gekommen seid.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

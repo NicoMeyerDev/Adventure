@@ -1,4 +1,4 @@
-# Erzähler: Das Dorf, Folgen (Ergebnisszenen der Nebenaufgaben und Klassenoptionen)
+# Erzähler: Das Dorf, Folgen (Ergebnisszenen: Gasse, Pastor, Gasthaus-Tische, Klassenoptionen)
 
 Bilder: wie die jeweilige Hauptszene (wiederverwendet)
 
@@ -12,128 +12,101 @@ Bilder: wie die jeweilige Hauptszene (wiederverwendet)
 
 ## Sprechtexte
 
-1. stadt_brot_gut_01
-Am Waldrand steht der Karren, quer zum Weg und ohne Zugtier. Die Deichsel ist heil, aber die Säcke sind leer, und das Mehl, das noch an den Brettern klebt, ist grau wie Asche.
+1. stadt_marktbesitzer_01
+Der Marktbesitzer ist ein breiter Mann mit rotem Gesicht, und er schimpft schon, bevor ihr ihn erreicht. Der Dieb hat ihm Ware und eine Handvoll Münzen vom Stand gerissen, zum dritten Mal in dieser Woche.
 
-2. stadt_brot_gut_02
-Im weichen Boden daneben seht ihr Abdrücke, schmal und tief, von Eisen beschlagen, aber nicht von Hufen. Sie führen nach Westen und hören nach zwanzig Schritten einfach auf.
+2. stadt_marktbesitzer_02
+„Die Soldaten sind vor einer Woche durchgekommen“, sagt er plötzlich, leiser. „Nach Westen, in Reih und Glied. Ich habe ihnen Brot verkauft, sie haben bezahlt.“ Er lächelt. „Zurückgekommen ist keiner, um sich zu beschweren.“
 
-3. stadt_brot_gut_03
-Ihr bringt den Karren ins Dorf zurück. Der Bäcker nimmt ihn hin, ohne zu fragen, wie es draußen war, und drückt euch ein dunkelrotes Fläschchen in die Hand. Dabei sieht er wieder zur Tür.
+3. stadt_gasse_gut_01
+Ihr holt ihn in einer Gasse hinter dem Markt ein, wo sie an einer Mauer endet. Der Dieb dreht sich um, die Beute an die Brust gedrückt, und hebt die Hände, atemlos und seltsam ruhig.
 
-4. stadt_brot_teil_01
-Ihr findet den Karren erst, als es schon dämmert, und die Spuren daneben hat der Wind halb verweht. Die Säcke sind leer, das Mehl auf den Brettern ist grau. Nur eines bleibt: Der Boden ist an einer Stelle aufgerissen, wie von Eisen.
+4. stadt_gasse_gut_02
+„Ihr seid keine Händler, und ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Der Geruch, kalter Rauch, altes Eisen: Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“
 
-5. stadt_brot_teil_02
-Ihr bringt den Karren zurück. Der Bäcker bedankt sich und sieht zur Tür. Ein Fläschchen gibt es nicht, er sagt, er habe es verlegt, und ihr merkt, dass er nicht weitersprechen will.
+5. stadt_gasse_gut_03
+Ihr lasst ihn gehen. Er rennt nicht, er geht, und an der Ecke sagt er, ohne sich umzudrehen: „Dorthin gehe ich nicht zurück. Nicht für Gold.“
 
-6. stadt_brot_fehl_01
-Ihr sucht lange am Waldrand und findet nur Gras, Farn und die Stille von Vögeln, die mitten im Lied aufgehört haben. Den Karren findet ihr nicht.
+6. stadt_gasse_teil_01
+Ihr erwischt ihn am Ärmel, aber nicht fest. „Vielleicht hilft es euch. Vielleicht auch nicht“, keucht er. Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt.
 
-7. stadt_brot_fehl_02
-Im Dorf sagt der Bäcker, es sei schon gut. Er lächelt, sieht zur Tür und sagt, der Junge werde ihn schon finden. Ihr spürt, dass er euch kein zweites Mal fragen wird.
+7. stadt_gasse_teil_02
+Dann reißt er sich los, und ihr bleibt mit einem Stück Stoff und mehr Rätseln zurück. An der Mauer hat er mit dem Nagel etwas eingekratzt, das aussieht wie ein Pfeil.
 
-8. stadt_markt_dieb_gut_01
-Zwei Finger, ein Seufzer des Leders, und der Beutel des Marktschreiers wechselt den Besitzer, ohne dass sein Ruf auch nur stockt. Hinter einem Fischstand schüttet ihr ihn aus.
+8. stadt_gasse_fehl_01
+Er kennt die Gassen besser als ihr. Zwei Ecken, ein Zaun, ein Hof voller Wäsche, und er ist fort. Ihr steht allein und hört nur euren eigenen Atem.
 
-9. stadt_markt_dieb_gut_02
-Keine Münzen. Eine Handvoll Nägel, schwarz von altem Rauch, dazu ein Stück Wachs, das nach kaltem Eisen riecht. Wer hier arbeitet, wird offenbar nicht mit Gold bezahlt.
+9. stadt_gasse_fehl_02
+Als ihr zum Markt zurückkommt, wartet der Marktbesitzer und lächelt. „Ach, lasst ihn“, sagt er. „Er kommt ja jeden Tag.“
 
-10. stadt_markt_dieb_fehl_01
-Der Beutel hängt fester, als er aussieht. Der Marktschreier verstummt mitten im Wort, dreht den Kopf und sieht euch an, ohne zu blinzeln.
+10. stadt_pastor_segen_01
+Er verstummt. Dann legt er euch nacheinander zwei Finger auf die Stirn, kalt und trocken wie Papier. „Wenn es sein muss. Möge irgendetwas von euch zurückkommen.“
 
-11. stadt_markt_dieb_fehl_02
-Dann lächelt er und nimmt seinen Ruf wieder auf, als wäre nichts gewesen. Niemand auf dem ganzen Markt hat etwas bemerkt, und das ist das Seltsame daran.
+11. stadt_pastor_segen_02
+Eine Wärme geht durch euch, kurz und leise, und der Pastor sinkt wieder auf die Knie, als hätte ihn das Segnen mehr gekostet als euch.
 
-12. stadt_runen_gut_01
+12. stadt_pastor_blut_01
+Er stockt mitten im Satz. Aus seinen Augen rinnt Blut, langsam, ohne Schmerz, und er wischt es nicht fort, als gehörte es nicht ihm.
+
+13. stadt_pastor_blut_02
+„Geht“, flüstert er, in einer Stimme, die nicht ganz seine ist. „Geht, bevor es euch hört. Verschwindet.“
+
+14. stadt_pastor_blut_03
+Er sinkt nach vorn auf den Altar und betet weiter, mit blutigem Gesicht, und ihr habt das Gefühl, dass nicht ihr es seid, die er meint.
+
+15. stadt_runen_gut_01
 Ihr tretet an den Altar, als wolltet ihr beten, und lest stattdessen die Zeichen im Stein, abgewetzt von vielen Händen. Es sind keine Runen des Segens, es sind Runen des Haltens.
 
-13. stadt_runen_gut_02
+16. stadt_runen_gut_02
 Sie sind alle nach Westen ausgerichtet, und sie sind von innen in den Stein geritzt, nicht von außen. Hier wird etwas festgehalten, oder jemand hält etwas fern, und es hält nicht mehr lange.
 
-14. stadt_runen_fehl_01
+17. stadt_runen_fehl_01
 Die Zeichen sind alt und gedrängt, und je länger ihr sie ansieht, desto mehr gleichen sie einem Gesicht. Ihr zieht den Blick zurück, bevor es zurücksieht.
 
-15. stadt_runen_fehl_02
+18. stadt_runen_fehl_02
 Mehr als ein ungutes Gefühl bleibt nicht. Ihr wisst nur, dass ihr beim Wegsehen kurz Angst hattet, und dass das Gefühl nicht von euch kam.
 
-16. stadt_glocke_gut_01
-Im Turm ist es kälter als draußen. Das Seil hängt vom Balken, grau und weich, und als ihr es berührt, bröckelt es euch in die Hand: durchgefault, seit Jahren schon.
+19. stadt_gasthaus_holz_gut_01
+„… seit dem Frühjahr der Geruch“, murmelt einer der Holzfäller. „Kalter Rauch. Altes Eisen. Der Wind trägt ihn aus dem Westen, und die Hunde wollen nicht mehr hinaus.“
 
-17. stadt_glocke_gut_02
-Um Mitternacht schlägt die Glocke trotzdem, dreimal, ohne dass sich das Seil rührt. Ihr haltet stand, die Knie fest, den Blick auf das Metall, und unter dem Dröhnen sagt etwas leise euren Namen.
+20. stadt_gasthaus_holz_gut_02
+„Dort hinten, wo wir nicht mehr schlagen, brennt ein Feuer“, sagt ein anderer, leiser, „und keiner hat es angezündet.“ Dann sehen sie auf, und das Gespräch ist zu Ende.
 
-18. stadt_glocke_gut_03
-Ihr antwortet nicht. Als es still wird, versteht ihr, was der Geistliche meinte: Das Tal ruft, und es kennt euch schon. Die Witwe wartet unten und fragt nichts, sie nickt nur.
+21. stadt_gasthaus_holz_fehl_01
+„… sicher, die Brücke hält“, sagt einer der Holzfäller laut. „Ich bin gestern drübergegangen, mit dem Wagen.“ Die anderen nicken, alle gleichzeitig.
 
-19. stadt_glocke_teil_01
-Das Seil ist durchgefault, und die Glocke läutet trotzdem, dreimal, dröhnend nah. Ihr hört etwas in dem Klang, das fast eine Stimme ist, und weicht einen Schritt zu weit zurück.
+22. stadt_gasthaus_holz_fehl_02
+Ihr könnt nicht sagen, ob er lügt oder sich irrt. Es klingt zu glatt, und das Wort „gestern“ kommt dreimal vor.
 
-20. stadt_glocke_teil_02
-Die Stufe hinter euch fehlt. Ihr fangt euch am Geländer, aber nicht ohne Prellung. Immerhin habt ihr gehört, was ihr hören solltet: Die Stimmen kennen euch, und sie sind geduldig.
+23. stadt_gasthaus_kutscher_gut_01
+„… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“
 
-21. stadt_glocke_fehl_01
-Das Seil ist durchgefault und die Glocke läutet trotzdem. Der erste Schlag fährt euch durch den Schädel, der zweite in die Zähne, und beim dritten wisst ihr nicht mehr, ob ihr oder der Turm schwankt.
+24. stadt_gasthaus_kutscher_gut_02
+„Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen“, fährt er fort, „und kein einziger Wagen kam zurück.“ Er schiebt den Teller von sich, als hätte er keinen Hunger mehr.
 
-22. stadt_glocke_fehl_02
-Unten kommt ihr auf allen vieren an. Die Witwe sagt nichts, sie legt euch nur die Hände an die Ohren, die heiß sind und größer, als sie sein sollten. Die Glocke hat euch zugehört, und jetzt hört ihr alles.
+25. stadt_gasthaus_kutscher_fehl_01
+Der Kutscher spricht mit sich selbst, halblaut, und widerspricht sich im selben Atemzug. „Einen dritten Weg gibt es nicht. Doch, einen gibt es, aber den kennen nur die Tiere. Nein, das ist Unsinn.“
 
-23. stadt_glocke_fehl_03
-Was sie euch sagen wollte, habt ihr nicht verstanden. Der Rest des Abends ist Rauschen.
+26. stadt_gasthaus_kutscher_fehl_02
+Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.
 
-24. stadt_dieb_gut_01
-Der Dieb wischt sich mit dem Ärmel den Mund und lehnt sich zurück. „Ihr seid keine Händler. Und keine Holzfäller.“ Er flüstert, und weil ihr genau hinhört, merkt ihr, dass er nicht lügt.
+27. stadt_gasthaus_wirtin_gut_01
+Die Wirtin spricht mit einem Gast, ohne die Lippen viel zu bewegen. „Nachts rufen sie. Im Wald, ganz leise, und mit Stimmen, die man kennt. Die Kinder wachen davon auf.“
 
-25. stadt_dieb_gut_02
-„Der Geruch. Kalter Rauch, altes Eisen. Folgt ihm, nicht den Wegen. Zwischen den beiden Straßen gibt es einen Tierpfad, den man nur sieht, wenn man ihn sucht.“
+28. stadt_gasthaus_wirtin_gut_02
+„Wer antwortet, ist am Morgen nicht mehr da“, sagt sie. Das Glas in ihrer Hand dreht sich weiter. „Und wir? Wir haben gelernt, nicht hinzuhören.“
 
-26. stadt_dieb_gut_03
-Er steht auf, ohne euch noch einmal anzusehen. „Dorthin gehe ich nicht zurück. Nicht für Gold. Für keinen Preis.“ Dann ist er zwischen den Häusern verschwunden.
+29. stadt_gasthaus_wirtin_fehl_01
+Die Wirtin merkt, dass ihr lauscht, und lächelt, sehr breit. „Noch einen Eintopf? Gern geschehen, der Wald gibt uns, was wir brauchen.“
 
-27. stadt_dieb_teil_01
-Der Dieb zuckt mit den Schultern. „Vielleicht hilft es euch. Vielleicht auch nicht.“ Seine Worte kommen in Brocken: Rauch, Eisen, ein Pfad, den man nicht beim Namen nennt. Mehr als die Hälfte davon verschluckt er.
+30. stadt_gasthaus_wirtin_fehl_02
+Mehr hört ihr nicht. Sie spricht von Wetter, vom Preis für Holz und von nichts, was irgendwohin führt, und sie sieht dabei kein einziges Mal nach Westen. Das fällt euch erst später auf.
 
-28. stadt_dieb_teil_02
-Ihr könnt nicht sagen, ob er mehr weiß oder nur mehr gesagt hat, als er wollte. Als ihr geht, kratzt er mit dem Nagel etwas in die Hauswand, und es sieht aus wie ein Pfeil.
+31. stadt_gasthaus_witterung_01
+Ihr lasst den Blick wandern und zählt, statt zu lauschen. Jahre auf der Jagd haben euch gelehrt, dass nicht das Laute verdächtig ist, sondern das, was zusammenpasst.
 
-29. stadt_dieb_fehl_01
-Der Dieb lächelt schief. „Ja, ja, ich weiß etwas. Geht über die Brücke und folgt dem Fluss. Dort ist alles, was ihr sucht.“
+32. stadt_gasthaus_witterung_02
+Jedes Mal, wenn jemand ein Wort wie „Westen“ oder „Wald“ sagt, verstummen alle im Raum für einen Atemzug, und danach geht das Gespräch weiter, als wäre es nie unterbrochen worden.
 
-30. stadt_dieb_fehl_02
-Er sagt es zu glatt, mit zu wenig Zögern. Irgendetwas daran fühlt sich falsch an, aber ihr könnt nicht sagen, was. Ihr merkt euch seine Worte trotzdem, denn es sind die einzigen.
-
-31. stadt_haeuser_witterung_01
-Ihr geht langsam durch die Gasse und lasst die Dinge zu euch kommen. Jahre auf der Jagd haben euch gelehrt, dass nicht das Laute verdächtig ist, sondern das, was fehlt.
-
-32. stadt_haeuser_witterung_02
-Keine Hunde. Keine Katzen. Kein Vogel auf einem einzigen Dach, und in allen Schornsteinen steht der Rauch kerzengerade, auch dort, wo der Wind geht.
-
-33. stadt_haeuser_witterung_03
-Etwas stimmt hier nicht, und alles ist so gepflegt, dass ihr es niemandem beweisen könntet.
-
-34. stadt_kind_gut_01
-Ihr kniet euch hin, sprecht leise und gleichmäßig und nicht zu viel, und führt das Kind Schritt für Schritt vom Rand weg. Es folgt, als sei ihm jemand dankbar, dass es endlich jemanden gibt, dem es folgen darf.
-
-35. stadt_kind_gut_02
-Am Hoftor flüstert es euch zu, ohne dass der Vater es hört: „Die Stimme roch nach kaltem Rauch. Und sie hat gesagt, es ist nicht weit.“ Der Vater nimmt es euch aus der Hand und lächelt, schon wieder zu früh.
-
-36. stadt_kind_brunnen_01
-Ihr beugt euch über den Rand und lest, statt zu lauschen: Der Schacht ist trocken, der Stein bis tief hinab von Kratzern überzogen, und die Kratzer verlaufen von unten nach oben.
-
-37. stadt_kind_brunnen_02
-Etwas hat versucht hinaufzuklettern, und etwas hat von dort unten gerufen. Ihr deckt den Brunnen mit dem Holzdeckel ab und legt einen Stein darauf. Das Kind atmet aus, zum ersten Mal, seit ihr da seid.
-
-38. stadt_kind_brunnen_03
-Der Vater bedankt sich mit dem Lächeln, das ihr schon kennt, und sieht dabei nach Westen.
-
-39. stadt_kind_teil_01
-Ihr führt das Kind weg, aber ihr könnt nicht sagen, ob es euch folgt oder dem, was ihm folgt. Der Vater nimmt es euch ab, und das Kind sieht sich nicht um.
-
-40. stadt_kind_teil_02
-Es ist, als hättet ihr es für heute gerettet, nicht für immer.
-
-41. stadt_kind_fehl_01
-Das Kind wehrt sich, und der Vater, der eben noch höflich war, steht plötzlich zwischen euch und dem Brunnen. „Danke“, sagt er. „Wir kümmern uns.“ Er lächelt bei jedem Wort.
-
-42. stadt_kind_fehl_02
-Ihr geht. Hinter euch hört ihr das Kind etwas rufen, und es klingt nicht wie das Kind.
+33. stadt_gasthaus_witterung_03
+Etwas stimmt hier nicht, und niemand sieht aus, als wüsste er es.
