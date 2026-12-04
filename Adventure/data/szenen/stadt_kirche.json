@@ -12,11 +12,6 @@
       "text": "Am Altar kniet ein Pastor in schwarzer Robe und betet leise, einen Namen nach dem anderen. Er hat euch bemerkt, ohne sich umzudrehen.",
       "sprechtext": "Am Altar kniet ein Pastor in schwarzer Robe und betet leise, einen Namen nach dem anderen. Er hat euch bemerkt, ohne sich umzudrehen.",
       "ton": "stadt_kirche_02"
-    },
-    {
-      "text": "„Wer seid ihr?“, fragt er in die Stille. „Seid ihr auch im Auftrag der Krone hier, wie die anderen?“ Er wartet nicht auf eine Antwort.",
-      "sprechtext": "„Wer seid ihr?“, fragt er in die Stille. „Seid ihr auch im Auftrag der Krone hier, wie die anderen?“ Er wartet nicht auf eine Antwort.",
-      "ton": "stadt_kirche_03"
     }
   ],
   "gruppenhinweis": "Sprecht euch ab: Sprecht ihr mit dem Pastor, oder geht ihr? Er wird euch etwas sagen, das euch nicht gefällt.",
