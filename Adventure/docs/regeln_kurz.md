@@ -93,3 +93,7 @@ Lücken: Bollwerk (Eiserne Haut ist nur ein Kampf-Passiv) und freies Überzeugen
 7. **Kein Gold.** Vorschlag: ja.
 8. **Gnade-Regel / Rast pro Kapitel** (Abschnitte 1, 2). Vorschlag wie beschrieben.
 9. **Ressourcen-Regeneration** +1 pro Kampf. Vorschlag: ja, damit die Gruppe nicht ausgelaugt in den Boss geht.
+
+## Makel (freigegeben von Nico)
+
+Ein Makel ist ein temporärer, rein kosmetischer, lustiger Nachteil (z. B. Ringelschwanz, lange Nase, große Ohren). Pro Spieler gibt es genau einen, ein neuer ersetzt den alten. Er belegt keinen Inventarplatz, lässt sich nicht weitergeben und hat keinen Spielwert. Er ist privat: nur der Betroffene sieht ihn (im Charakterfenster). Er hält 3 Szenenwechsel: Die Szene, die ihn vergibt, zählt nicht mit. Nach der 2. Szene meldet er sich schrumpfend, nach der 3. verschwindet er. Definition in `data/makel.json`, Vergabe über `"makel": "<id>"` in der Szenen-Wirkung.

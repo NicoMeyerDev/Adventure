@@ -1,0 +1,23 @@
+{
+  "schweineschwanz": {
+    "name": "Ringelschwanz",
+    "text": "Ein rosa Ringelschwanz wedelt hinter dir. Er hat eine eigene Meinung.",
+    "meldung_klein": "Dein Ringelschwanz wird kleiner.",
+    "meldung_weg": "Dein Ringelschwanz scheint zu verschwinden.",
+    "dauer": 3
+  },
+  "lange_nase": {
+    "name": "Lange Nase",
+    "text": "Deine Nase ist merklich länger. Du stößt gelegentlich damit an.",
+    "meldung_klein": "Deine Nase schrumpft.",
+    "meldung_weg": "Deine Nase ist wieder normal.",
+    "dauer": 3
+  },
+  "grosse_ohren": {
+    "name": "Große Ohren",
+    "text": "Deine Ohren sind riesig und winken bei jedem Windstoß.",
+    "meldung_klein": "Deine Ohren schrumpfen.",
+    "meldung_weg": "Deine Ohren sind wieder normal.",
+    "dauer": 3
+  }
+}

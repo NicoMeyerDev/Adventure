@@ -123,6 +123,11 @@ function renderPanel() {
     const p = document.createElement("p");
     p.textContent = `Leben ${s.leben}/${s.leben_max} · ${s.ressource_name} ${s.ressource}/${s.ressource_max}`;
     box.append(p);
+    if (s.makel) {
+      const m = document.createElement("p");
+      m.textContent = `Makel: ${s.makel.name} – ${s.makel.text}`;
+      box.append(m);
+    }
   } else {
     for (let i = 0; i < s.plaetze; i++) {
       const item = s.inventar[i];

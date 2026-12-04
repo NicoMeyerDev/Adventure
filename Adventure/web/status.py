@@ -1,4 +1,4 @@
-"""Spielerstatus: Leben, Ressource und Inventar je Spieler (privat, nur der Besitzer sieht sie)."""
+"""Spielerstatus: Leben, Ressource, Inventar und Makel je Spieler (privat, nur der Besitzer sieht sie)."""
 import json
 import random
 from pathlib import Path
@@ -7,13 +7,14 @@ DATA = Path(__file__).parent.parent / "data"
 WERTE = json.loads((DATA / "status.json").read_text(encoding="utf-8"))
 ITEMS = json.loads((DATA / "item.json").read_text(encoding="utf-8"))
 KLASSEN = json.loads((DATA / "classes.json").read_text(encoding="utf-8"))
+MAKEL = json.loads((DATA / "makel.json").read_text(encoding="utf-8"))
 
 
 def neuer_status(klasse: str | None) -> dict:
-    """Startwerte einer Klasse: volles Leben, volle Ressource, leeres Inventar."""
+    """Startwerte einer Klasse: volles Leben, volle Ressource, leeres Inventar, kein Makel."""
     leben = WERTE["leben"].get(klasse, 10)
     return {"leben": leben, "leben_max": leben, "ressource": WERTE["ressource_max"],
-            "inventar": []}
+            "inventar": [], "makel": None}
 
 
 def fuer_spieler(player) -> dict:
@@ -21,10 +22,15 @@ def fuer_spieler(player) -> dict:
     s = player.status or neuer_status(player.klasse)
     name = KLASSEN.get(player.klasse, {}).get("resource", "Ressource")
     items = [{**ITEMS[i], "id": i} for i in s["inventar"] if i in ITEMS]
+    m = s.get("makel")  # ältere Spielstände kennen das Feld nicht
+    makel = None
+    if m and m.get("id") in MAKEL:
+        makel = {"name": MAKEL[m["id"]]["name"], "text": MAKEL[m["id"]]["text"],
+                 "stufe": "klein" if m["rest"] <= 1 else "voll"}
     return {"type": "status", "leben": s["leben"], "leben_max": s["leben_max"],
             "ressource_name": name, "ressource": s["ressource"],
             "ressource_max": WERTE["ressource_max"], "plaetze": WERTE["plaetze"],
-            "inventar": items}
+            "inventar": items, "makel": makel}
 
 
 def _heilen(s: dict, menge: int) -> None:
@@ -35,7 +41,7 @@ def _heilen(s: dict, menge: int) -> None:
 def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> None:
     """Wendet die "wirkung" einer Szene an.
 
-    Felder: leben (+/-), ressource (+/-), item (ID), rast (true), wer: alle | wuerfler | zufall.
+    Felder: leben (+/-), ressource (+/-), item (ID), makel (ID, ersetzt den alten), rast (true), wer: alle | wuerfler | zufall.
     """
     spieler = [p for p in room.players.values() if p.status]
     wer = wirkung.get("wer", "alle")
@@ -52,11 +58,33 @@ def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> Non
         item = wirkung.get("item")
         if item in ITEMS and len(s["inventar"]) < WERTE["plaetze"]:
             s["inventar"].append(item)
+        if wirkung.get("makel") in MAKEL:
+            s["makel"] = {"id": wirkung["makel"], "rest": MAKEL[wirkung["makel"]]["dauer"]}
         if wirkung.get("rast"):
             # Rast: +50 % des Maximums (mind. 4), verdeckter Bonus je Klasse, Ressource voll
             plus = max(4, -(-s["leben_max"] // 2)) + WERTE["rast_bonus"].get(p.klasse, 0)
             _heilen(s, plus)
             s["ressource"] = WERTE["ressource_max"]
+
+
+def makel_weiter(room) -> None:
+    """Szenenwechsel: lässt den Makel jedes Spielers um 1 schrumpfen.
+
+    Bei rest 1 kommt privat "meldung_klein", bei rest 0 "meldung_weg" und der Makel verschwindet.
+    Die Meldungen landen in player.meldungen und gehen mit dem nächsten Status raus.
+    """
+    for p in room.players.values():
+        m = (p.status or {}).get("makel")
+        if not m or m.get("id") not in MAKEL:
+            if m:
+                p.status["makel"] = None
+            continue
+        m["rest"] -= 1
+        if m["rest"] <= 0:
+            p.status["makel"] = None
+            p.meldungen.append(MAKEL[m["id"]]["meldung_weg"])
+        elif m["rest"] == 1:
+            p.meldungen.append(MAKEL[m["id"]]["meldung_klein"])
 
 
 def item_bewegen(room, geber, platz, ziel_id: str, reichen: bool) -> tuple[str, str | None]:

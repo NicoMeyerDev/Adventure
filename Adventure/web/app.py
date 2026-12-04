@@ -12,7 +12,7 @@ from web.rooms import RoomManager
 import os
 
 from web.proben import probe_vorbereiten, probe_wuerfeln
-from web.status import item_bewegen, neuer_status, wirkung_anwenden
+from web.status import item_bewegen, makel_weiter, neuer_status, wirkung_anwenden
 from web.szenen import load_scene, paragraph_count
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
@@ -61,7 +61,9 @@ def room_info(code: str) -> dict:
 
 
 def enter_scene(room, scene_id: str, wuerfler_id: str | None = None) -> None:
-    """Wechselt in eine Szene: Absatz 0, Stimmen leeren, Merkpunkte und Wirkung der Szene setzen."""
+    """Wechselt in eine Szene: Absatz 0, Stimmen leeren, Merkpunkte und Wirkung der Szene setzen (zählt Makel herunter)."""
+    if room.scene is not None:
+        makel_weiter(room)  # vor der Wirkung: die Szene, die einen Makel vergibt, zählt nicht mit
     room.scene, room.step, room.votes = scene_id, 0, {}
     data = load_scene(scene_id)
     if (data or {}).get("wirkung"):
