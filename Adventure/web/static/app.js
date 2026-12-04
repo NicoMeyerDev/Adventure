@@ -485,7 +485,7 @@ function buildDevBox(data) {
     for (const s of g.szenen) {
       const btn = document.createElement("button");
       btn.className = "dev-scene";
-      btn.textContent = s.titel;
+      btn.textContent = `${s.nr}. ${s.titel}`;
       const id = document.createElement("small");
       id.textContent = s.id;
       btn.appendChild(id);
