@@ -139,7 +139,7 @@ class Room:
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
             "scene": self.scene, "step": self.step, "flags": self.flags,
             "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
-                         "klasse": p.klasse, "status": p.status}
+                         "klasse": p.klasse, "status": p.status, "meldungen": p.meldungen}
                         for p in self.players.values()],
         }
 
@@ -151,7 +151,8 @@ class Room:
                    flags=list(data.get("flags", [])))
         for p in data["players"]:
             room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
-                                           p.get("klasse"), status=p.get("status"))
+                                           p.get("klasse"), status=p.get("status"),
+                                           meldungen=list(p.get("meldungen", [])))
         return room
 
     async def send_status(self) -> None:
