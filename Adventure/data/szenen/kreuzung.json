@@ -69,6 +69,27 @@
       }
     },
     {
+      "id": "suchen_allgemein",
+      "text": "Gemeinsam nach weiteren Pfaden suchen",
+      "ziel": "kreuzung_mitte_entdeckt",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist sehr schwer.",
+      "nicht_klasse": "Waldläufer",
+      "verborgen_wenn_eines_von": [
+        "weg_mitte_offen",
+        "mitte_gesucht"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "sehr_schwer",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "kreuzung_mitte_entdeckt",
+          "partial": "kreuzung_nichts",
+          "fail": "kreuzung_nichts"
+        }
+      }
+    },
+    {
       "id": "haendler",
       "text": "Den Händler am Wegrand ansprechen",
       "ziel": "kreuzung_haendler",
