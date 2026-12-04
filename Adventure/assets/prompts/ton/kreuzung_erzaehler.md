@@ -19,4 +19,4 @@ Links führt eine alte, ausgetretene Straße zwischen die Hügel. Weit hinten gl
 Rechts ist der Weg breit und befahren. Räderspuren, Hufabdrücke und der ferne Geruch von Rauch, erzählen von Menschen.
 
 4. kreuzung_04
-Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen. # eher optional wenn ein Waldläufer dabei ist
+Zwischen den Bäumen steht das Gefühl, dass es noch etwas anderes gibt, nur nicht für diejenigen, die nicht genau hinsehen.
