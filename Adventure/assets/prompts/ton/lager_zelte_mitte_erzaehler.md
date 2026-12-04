@@ -15,4 +15,4 @@ Nur die neuen Absätze. Die ersten 2 Absätze nutzen die Tondateien der Szene la
 Das Tuch des eingestürzten Zeltes ist von innen noch warm. Hier wurde vor wenigen Minuten gepackt, und jemand hat die Ausrüstung liegen lassen, ohne dass er sie je zurücklassen wollte.
 
 2. lager_zelte_mitte_02
-Am ordentlichen Zelt hängt die Fahne mit dem Wappen vom Helm im Moos. Der Saum des Umhangs in euren Händen passt dazu. Wer ihn trug, gehörte hierher, und er hat dieses Lager nicht verlassen. Er wurde weggezogen.
+Am ordentlichen Zelt hängt die Fahne mit dem Baum vom Helm im Moos. Der Saum des Umhangs in euren Händen passt dazu. Wer ihn trug, gehörte hierher, und er hat dieses Lager nicht verlassen. Er wurde weggezogen.
