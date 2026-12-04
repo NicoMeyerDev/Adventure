@@ -3,6 +3,6 @@ STILSATZ: Dark fantasy illustration, painterly digital art, moody low-key lighti
 Bild-ID: lager_lichtung_verloren (16:9, widescreen)
 
 Prompt:
-Quiet forest clearing at dusk after a wolf attack, a broken wooden branch on the ground, a torn red cloth with a white tree emblem lying in the grass, tracks of wolves leading into the dark woods, no body shown. Cold mist, heavy silence, sorrowful mood. 16:9 aspect ratio.
+A wide shot of a dark forest clearing at dusk seen from far away between tree trunks, as if watched from the tree line. In the middle of the clearing a pack of wolves crouched together over a small dark shape in the grass, only silhouettes, nothing graphic and no visible gore. A broken wooden branch and a small torn red cloth with a white tree emblem lie nearby. Cold blue mist, faint orange dusk light, heavy silence, a sense of helplessness. 16:9 aspect ratio.
 
 Dark fantasy illustration, painterly digital art, moody low-key lighting, deep shadows, desaturated cold blues and greys with warm torch-orange accents, high detail, cinematic composition, no text, no watermark, no modern elements.
