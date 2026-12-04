@@ -22,13 +22,13 @@ Der Marktbesitzer ist ein breiter Mann mit rotem Gesicht, und er schimpft schon,
 Ihr holt ihn in einer Gasse hinter dem Markt ein, wo sie an einer Mauer endet. Der Dieb dreht sich um, die Beute an die Brust gedrückt, und hebt die Hände, atemlos und seltsam ruhig.
 
 4. stadt_gasse_gut_02
-„Ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft.“
+„Lasst mich gehen, dann erzähle ich euch was“, flüstert er. „An der Kreuzung gibt es noch einen dritten Pfad.“
 
 5. stadt_gasse_gut_03
 Er sieht dabei nicht euch an, sondern die Straße hinunter, aus der ihr gekommen seid. Dann geht er, ohne zu rennen, und an der Ecke sagt er, ohne sich umzudrehen: „In den Wald gehe ich nicht zurück. Nicht für Gold.“
 
 6. stadt_gasse_teil_01
-Ihr erwischt ihn am Ärmel, aber nicht fest. „An der Kreuzung gibt es noch einen dritten Pfad“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.
+Ihr erwischt ihn am Ärmel, aber nicht fest. „Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.
 
 7. stadt_gasse_teil_02
 Dann reißt er sich los und ist fort, und ihr bleibt mit einem Stück Stoff in der Hand zurück.

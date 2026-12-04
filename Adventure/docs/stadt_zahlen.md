@@ -23,7 +23,7 @@ Der Markt erlaubt nur einen Verfolgungsversuch (beide Optionen verschwinden dana
 ## b) Folgen und Belohnungen
 | Aufgabe | Erfolg | Teilerfolg | Fehlschlag |
 |---|---|---|---|
-| Dieb verfolgen | kryptischer Hinweis ("zweimal hinschauen"): `dieb_hinweis`, `weg_mitte_offen` | direkter Hinweis ("dritter Pfad an der Kreuzung"): `dieb_hinweis`, `weg_mitte_offen` | er entkommt, kein Hinweis |
+| Dieb verfolgen | direkter Hinweis ("dritter Pfad an der Kreuzung"): `dieb_hinweis`, `weg_mitte_offen` | kryptischer Hinweis ("zweimal hinschauen"): `dieb_hinweis`, `weg_mitte_offen` | er entkommt, kein Hinweis |
 | Pastor (beide Optionen) | Segen: `pastor_segen`, alle +2 Leben (gedeckelt am Maximum), +1 Ressource | wie Erfolg | Blut: `pastor_blut`, düster, kein Verlust |
 | Holzfäller | Stimmen, Rüstungsklappern im Wald, Eisengeruch: `lager_eisen_hinweis` | unbrauchbar, verworren | wie Teilerfolg |
 | Kutscher | Brücke gefährlich, Truppen kamen nicht zurück, Steuern: `gasthaus_geruechte_bruecke` | unbrauchbar, widersprüchlich | wie Teilerfolg |
@@ -55,4 +55,4 @@ Es gibt keinen Lebensverlust im Pfad (0 pro Spieler, Soll: unter 2). Der Segen h
 ## Entscheidungen für Nico
 1. Segen: +2 Leben und +1 Ressource für alle. Zu stark oder zu schwach? Er ist bewusst klein.
 2. Der Pastor-Teilerfolg zählt als Segen; Blut nur bei Fehlschlag (35 % bzw. 25 % mit Bonus).
-3. Der Mittelweg öffnet bei Erfolg und Teilerfolg an der Gasse. Der Erfolg ist kryptischer als der Teilerfolg.
+3. Der Mittelweg öffnet bei Erfolg und Teilerfolg an der Gasse. Der Erfolg ist direkt, der Teilerfolg kryptisch.

@@ -9,8 +9,8 @@
       "ton": "stadt_gasse_gut_01"
     },
     {
-      "text": "„Ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft.“",
-      "sprechtext": "„Ihr seid nicht von hier“, flüstert er. „Lasst mich laufen, dann sage ich euch etwas. Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft.“",
+      "text": "„Lasst mich gehen, dann erzähle ich euch was“, flüstert er. „An der Kreuzung gibt es noch einen dritten Pfad.“",
+      "sprechtext": "„Lasst mich gehen, dann erzähle ich euch was“, flüstert er. „An der Kreuzung gibt es noch einen dritten Pfad.“",
       "ton": "stadt_gasse_gut_02"
     },
     {
@@ -28,7 +28,7 @@
       "id": "zurueck",
       "text": "Zurück auf den Markt",
       "ziel": "stadt_markt",
-      "folge": "Ihr behaltet jedes Wort und wisst nicht, was es bedeutet.",
+      "folge": "Ihr behaltet jedes Wort und denkt an die Kreuzung.",
       "ziel_schritt": "optionen"
     }
   ]

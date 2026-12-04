@@ -4,8 +4,8 @@
   "bild": "stadt_gasse",
   "absaetze": [
     {
-      "text": "Ihr erwischt ihn am Ärmel, aber nicht fest. „An der Kreuzung gibt es noch einen dritten Pfad“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
-      "sprechtext": "Ihr erwischt ihn am Ärmel, aber nicht fest. „An der Kreuzung gibt es noch einen dritten Pfad“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
+      "text": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
+      "sprechtext": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
       "ton": "stadt_gasse_teil_01"
     },
     {
@@ -23,7 +23,7 @@
       "id": "zurueck",
       "text": "Zurück auf den Markt",
       "ziel": "stadt_markt",
-      "folge": "Ihr geht zurück und denkt an die Kreuzung.",
+      "folge": "Ihr geht zurück und denkt über seine Worte nach.",
       "ziel_schritt": "optionen"
     }
   ]
