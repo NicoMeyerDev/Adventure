@@ -44,23 +44,7 @@
       "ziel": "lager_feuerstelle",
       "folge": "Ihr geht zum glimmenden Feuer.",
       "verborgen_wenn": [
-        "lager_feuer_besucht",
-        "lager_vorsprung"
-      ],
-      "setzt": [
         "lager_feuer_besucht"
-      ]
-    },
-    {
-      "id": "feuer_v",
-      "text": "Zur Feuerstelle gehen",
-      "ziel": "lager_feuerstelle_vorsprung",
-      "folge": "Ihr geht zum glimmenden Feuer.",
-      "verborgen_wenn": [
-        "lager_feuer_besucht"
-      ],
-      "sichtbar_wenn": [
-        "lager_vorsprung"
       ],
       "setzt": [
         "lager_feuer_besucht"
@@ -72,39 +56,7 @@
       "ziel": "lager_zelte",
       "folge": "Ihr geht zu den Zelten.",
       "verborgen_wenn": [
-        "lager_zelt_besucht",
-        "lager_vorsprung"
-      ],
-      "setzt": [
         "lager_zelt_besucht"
-      ]
-    },
-    {
-      "id": "zelte_v",
-      "text": "Die Zelte untersuchen",
-      "ziel": "lager_zelte_vorsprung",
-      "folge": "Ihr geht zu den Zelten.",
-      "verborgen_wenn": [
-        "lager_zelt_besucht",
-        "mitte_ausruestung"
-      ],
-      "sichtbar_wenn": [
-        "lager_vorsprung"
-      ],
-      "setzt": [
-        "lager_zelt_besucht"
-      ]
-    },
-    {
-      "id": "zelte_m",
-      "text": "Die Zelte untersuchen",
-      "ziel": "lager_zelte_mitte",
-      "folge": "Ihr geht zu den Zelten.",
-      "verborgen_wenn": [
-        "lager_zelt_besucht"
-      ],
-      "sichtbar_wenn": [
-        "mitte_ausruestung"
       ],
       "setzt": [
         "lager_zelt_besucht"
@@ -116,23 +68,7 @@
       "ziel": "lager_spuren",
       "folge": "Ihr geht in die Hocke.",
       "verborgen_wenn": [
-        "lager_spuren_besucht",
-        "lager_vorsprung"
-      ],
-      "setzt": [
         "lager_spuren_besucht"
-      ]
-    },
-    {
-      "id": "spuren_v",
-      "text": "Die Spuren im Schlamm betrachten",
-      "ziel": "lager_spuren_vorsprung",
-      "folge": "Ihr geht in die Hocke.",
-      "verborgen_wenn": [
-        "lager_spuren_besucht"
-      ],
-      "sichtbar_wenn": [
-        "lager_vorsprung"
       ],
       "setzt": [
         "lager_spuren_besucht"
