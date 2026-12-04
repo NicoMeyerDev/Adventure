@@ -16,4 +16,4 @@ Die Spuren führen einen Hang hinab, tiefer in den Wald. Das Flüstern wird deut
 Zwischen den Bäumen öffnet sich eine Lichtung. Ein hagerer junger Mann steht mit dem Rücken an einem Felsen, in der Hand einen dicken Ast, der als Waffe kaum taugt. Auf seiner Brust seht ihr einen weißen Baum auf rotem Grund. Er ist ein Knappe, kein Kämpfer.
 
 3. lager_lichtung_03
-Drei große Wölfe haben ihn in die Enge getrieben. Sie sind nicht gierig, sondern geduldig. Der erste duckt sich zum Sprung.
+Ein Rudel großer Wölfe hat ihn in die Enge getrieben. Sie sind nicht gierig, sondern geduldig. Der erste duckt sich zum Sprung.

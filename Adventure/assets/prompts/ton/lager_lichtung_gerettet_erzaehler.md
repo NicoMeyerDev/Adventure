@@ -20,3 +20,6 @@ Der Knappe rutscht am Felsen zu Boden. Sein Arm blutet, aber er lebt. Er starrt 
 
 4. lager_lichtung_gerettet_04
 Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.
+
+5. lager_lichtung_gerettet_05
+Er kann nicht allein bleiben, und er kann kaum gehen. Ihr müsst entscheiden, was mit ihm geschieht.

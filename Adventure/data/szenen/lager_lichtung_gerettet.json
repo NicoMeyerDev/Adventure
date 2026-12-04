@@ -22,19 +22,30 @@
       "text": "Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.",
       "sprechtext": "Er hebt die zitternde Hand und zeigt nach Westen, zum Berg, dorthin, wohin alle Spuren führen.",
       "ton": "lager_lichtung_gerettet_04"
+    },
+    {
+      "text": "Er kann nicht allein bleiben, und er kann kaum gehen. Ihr müsst entscheiden, was mit ihm geschieht.",
+      "sprechtext": "Er kann nicht allein bleiben, und er kann kaum gehen. Ihr müsst entscheiden, was mit ihm geschieht.",
+      "ton": "lager_lichtung_gerettet_05"
     }
   ],
-  "gruppenhinweis": "Sprecht euch ab: Nehmt ihr die Warnung ernst, und was fragt ihr ihn noch, bevor ihr geht?",
+  "gruppenhinweis": "Sprecht euch ab: Nehmt ihr den Knappen mit, oder schickt ihr ihn ins Dorf zurück? Mitnehmen hilft beim Tragen, aber er ist verletzt und der Berg ist gefährlich.",
   "setzt": [
     "knappe_gerettet",
     "knappe_hinweis"
   ],
   "optionen": [
     {
-      "id": "weiter",
-      "text": "Dem Weg zum Berg folgen",
-      "ziel": "ruine",
-      "folge": "Ihr lasst den Knappen im Schutz des Felsens zurück und geht weiter."
+      "id": "mitnehmen",
+      "text": "Den Knappen mitnehmen",
+      "ziel": "lager_knappe_mit",
+      "folge": "Ihr helft ihm auf die Beine."
+    },
+    {
+      "id": "heimschicken",
+      "text": "Den Knappen ins Dorf zurückschicken",
+      "ziel": "lager_knappe_heim",
+      "folge": "Ihr zeigt ihm den Weg zurück."
     }
   ]
 }
