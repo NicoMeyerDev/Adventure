@@ -16,13 +16,13 @@ Die Straße endet an einem Fluss. Zuerst hört ihr nur das Plätschern, dann seh
 Das Wasser bewegt sich nicht mit der Strömung, sondern gegen sie. Niemand spricht es aus, aber alle haben es gesehen.
 
 3. bruecke_03
-Vor euch spannt sich eine alte Brücke über den Fluss. Das Holz ist grau und rissig, Planken fehlen, und der Wind lässt das Ganze leise schwanken.
+Vor euch spannt sich eine alte Brücke über den Fluss. Das Holz ist grau und rissig, manche Planken sehen nicht mehr stabil aus, und der Wind lässt das Ganze leise schwanken.
 
 4. bruecke_04
-Es ist still geworden. Kein Vogel, kein Insekt, nur ein Geländerseil, das knarrt, obwohl sich nichts rührt.
+Das Geländerseil ist stark gespannt und knarzt, als trüge es mehr, als es tragen kann. Irgendwo ächzt das Holz unter der eigenen Last, obwohl niemand die Brücke betritt.
 
 5. bruecke_05
-Drüben führt ein Pfad in den Wald, frisch ausgetreten. Dabei sieht die Brücke aus, als hätte sie seit Jahren niemand mehr getragen.
+Drüben führt ein Pfad in den Wald, frisch ausgetreten. Eine Abkürzung, denkt einer von euch. Oder der schnellste Weg in den Tod, denkt ein anderer, und keiner widerspricht.
 
 6. bruecke_06
-Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere. Das Geländerseil ist straff gespannt, aber an einem Pfosten hängt es nur noch an einem Faden, und tief unten zieht das Wasser gegen den Strom.
+Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere, und zwei hängen nur noch schief in ihren Nägeln. Das Seil ist straff gespannt wie eine Sehne, es ächzt bei jedem Windstoß, und tief unten zieht das Wasser gegen den Strom.
