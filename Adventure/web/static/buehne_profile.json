@@ -13,7 +13,7 @@
  },
  "aufbruch_gauner": {
   "partikel": "keine",
-  "nebel": 0.1,
+  "nebel": 0.5,
   "feuer": 0,
   "wind": 0,
   "hell": 1.2,
@@ -21,7 +21,7 @@
  },
  "aufbruch_gauner_wuerfel": {
   "partikel": "keine",
-  "nebel": 0.05,
+  "nebel": 0.5,
   "feuer": 0,
   "wind": 0,
   "hell": 1.2,
@@ -35,7 +35,7 @@
  },
  "aufbruch_tor": {
   "partikel": "keine",
-  "nebel": 0.4,
+  "nebel": 0.5,
   "feuer": 0.5,
   "wind": 0
  },
@@ -151,7 +151,7 @@
  },
  "lager_karte": {
   "partikel": "keine",
-  "nebel": 0,
+  "nebel": 0.5,
   "feuer": 0,
   "wind": 0
  },
@@ -288,19 +288,22 @@
   "partikel": "keine",
   "nebel": 0.9,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_viadukt": {
   "partikel": "keine",
   "nebel": 0.9,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_tor": {
   "partikel": "keine",
   "nebel": 0.7,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_hof": {
   "partikel": "keine",
@@ -324,85 +327,99 @@
   "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_hallen": {
   "partikel": "keine",
   "nebel": 0.7,
   "feuer": 0.3,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_hallen_knappe": {
   "partikel": "keine",
   "nebel": 0.8,
   "feuer": 0.3,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_general": {
   "partikel": "keine",
   "nebel": 0.6,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_general_bekehrt": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.4,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_general_tot": {
   "partikel": "keine",
   "nebel": 0.6,
   "feuer": 0.4,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_ruhe": {
   "partikel": "keine",
   "nebel": 0.4,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_ruhe_ritter": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_thron": {
   "partikel": "keine",
   "nebel": 0.6,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_thron_lich": {
   "partikel": "keine",
   "nebel": 0.7,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_thron_daemon": {
   "partikel": "keine",
   "nebel": 0.7,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_thron_bruch": {
   "partikel": "keine",
   "nebel": 0.6,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_kerker": {
   "partikel": "keine",
   "nebel": 0.3,
   "feuer": 0.4,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_kerker_siegel": {
   "partikel": "keine",
   "nebel": 0.2,
   "feuer": 0.3,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_knappe_bleibt": {
   "partikel": "keine",
@@ -420,7 +437,8 @@
   "partikel": "keine",
   "nebel": 0.8,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "glimmen": 0.8
  },
  "ruine_ende_flucht": {
   "partikel": "keine",

@@ -9,7 +9,7 @@ const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA, uB, uDA, uDB;
-uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig;
+uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig, uGlimmen;
 uniform vec2 uMaus;
 uniform vec2 uRes;
 
@@ -39,9 +39,9 @@ void main(){
   float h = mix(ha, hb, uMix);
 
   // Nebel: wandernde Schwaden, vor allem im Hintergrund
-  float n = fbm(uv * 3.0 + vec2(uTime * 0.02, uTime * 0.01)) * fbm(uv * 5.0 - vec2(uTime * 0.015, 0.0));
+  float n = fbm(uv * 3.0 + vec2(uTime * 0.06, uTime * 0.025)) * fbm(uv * 5.0 - vec2(uTime * 0.045, 0.0)) * 1.6;
   float nebel = n * (1.15 - h) * uNebel;
-  farbe.rgb = mix(farbe.rgb, vec3(0.42, 0.46, 0.58), clamp(nebel, 0.0, 0.5));
+  farbe.rgb = mix(farbe.rgb, vec3(0.42, 0.46, 0.58), clamp(nebel, 0.0, 0.6));
 
   // Tageslicht: kühler, weniger Abendorange, heller; Helligkeit für Morgenszenen
   float grau = dot(farbe.rgb, vec3(0.299, 0.587, 0.114));
@@ -58,9 +58,12 @@ void main(){
     vec2 o = vec2(i == 0 ? 0.014 : i == 1 ? -0.014 : 0.0, i == 2 ? 0.025 : i == 3 ? -0.025 : 0.0);
     rund += dot(texture2D(uA, uv + o).rgb, vec3(0.299, 0.587, 0.114)) * (1.0 - uMix) + dot(texture2D(uB, uv + o).rgb, vec3(0.299, 0.587, 0.114)) * uMix;
   }
-  float punkt = smoothstep(0.12, 0.3, hell - rund * 0.25);
+  float punkt = smoothstep(0.06, 0.2, hell - rund * 0.25);
   float warm = max(farbe.r - farbe.b, 0.0) * smoothstep(0.35, 0.8, hell) * punkt;
-  farbe.rgb += vec3(1.0, 0.55, 0.2) * warm * uFeuer * (0.25 * sin(uTime * 11.0) + 0.2 * sin(uTime * 17.3 + 1.0) + 0.15 * sin(uTime * 5.1));
+  farbe.rgb += vec3(1.0, 0.55, 0.2) * warm * uFeuer * (0.5 * sin(uTime * 11.0) + 0.4 * sin(uTime * 17.3 + 1.0) + 0.3 * sin(uTime * 5.1));
+
+  float violett = max(farbe.b - farbe.g, 0.0) * smoothstep(0.25, 0.6, hell);
+  farbe.rgb += vec3(0.55, 0.15, 0.9) * violett * uGlimmen * (0.5 + 0.5 * sin(uTime * 1.3 + uv.x * 4.0));
 
   // Geister-Flackern: kurze Helligkeitseinbrüche, Farbversatz und Rauschen
   float f = uFlicker * step(0.55, hash(vec2(floor(uTime * 24.0), 3.0)));
@@ -122,7 +125,7 @@ export class SzenenBuehne {
       uniforms: {
         uA: { value: this.leer }, uB: { value: this.leer }, uDA: { value: this.flach }, uDB: { value: this.flach },
         uMix: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }, uFlicker: { value: 0 },
-        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
+        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uGlimmen: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
     this.szene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
@@ -192,6 +195,7 @@ export class SzenenBuehne {
     u.uHell.value = profil.hell ?? 1;
     u.uTag.value = profil.tag ?? 0;
     u.uVig.value = profil.vignette ?? 0.7;
+    u.uGlimmen.value = profil.glimmen ?? 0;
     if (sofort || (this.mix === 0 && u.uA.value === this.leer)) {
       u.uA.value = bild; u.uDA.value = tiefe; this.mix = this.ziel = 0;
       return;
