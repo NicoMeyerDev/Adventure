@@ -1,0 +1,39 @@
+{
+  "id": "ruine_hallen_knappe",
+  "titel": "Ein bekanntes Gesicht",
+  "bild": "ruine_hallen_knappe",
+  "absaetze": [
+    {
+      "text": "Zwischen den Gestalten steht einer, der kleiner ist als die anderen. Er trägt keinen Ast mehr, aber auf seiner Brust ist noch der weiße Baum, verblasst zu einem Hauch.",
+      "sprechtext": "Zwischen den Gestalten steht einer, der kleiner ist als die anderen. Er trägt keinen Ast mehr, aber auf seiner Brust ist noch der weiße Baum, verblasst zu einem Hauch.",
+      "ton": "ruine_hallen_knappe_01"
+    },
+    {
+      "text": "„Geht nicht im Dunkeln hinein“, sagt er, und seine Stimme ist hohl. „Sie rufen mit Stimmen, die ihr kennt.“ Dann streckt er die Hand nach euch aus.",
+      "sprechtext": "„Geht nicht im Dunkeln hinein“, sagt er, und seine Stimme ist hohl. „Sie rufen mit Stimmen, die ihr kennt.“ Dann streckt er die Hand nach euch aus.",
+      "ton": "ruine_hallen_knappe_02"
+    },
+    {
+      "text": "Es ist der Knappe, oder was von ihm blieb. Ihr könnt ihn nicht retten. Ihr könnt ihn nur erlösen.",
+      "sprechtext": "Es ist der Knappe, oder was von ihm blieb. Ihr könnt ihn nicht retten. Ihr könnt ihn nur erlösen.",
+      "ton": "ruine_hallen_knappe_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Es ist nicht mehr er. Aber es war er.",
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch verteidigen",
+      "ziel": "ruine_general",
+      "folge": "Der Kampf beginnt.",
+      "kampf": {
+        "gegner": "geisterdiener",
+        "ziele": {
+          "sieg": "ruine_general",
+          "flucht": "ruine_general",
+          "niederlage": "ruine_ende_flucht"
+        }
+      }
+    }
+  ]
+}

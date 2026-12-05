@@ -1,0 +1,25 @@
+{
+  "id": "ruine_general_weicht",
+  "titel": "Zurückgewichen",
+  "bild": "ruine_general_tot",
+  "absaetze": [
+    {
+      "text": "Der Ritter weicht zurück, Schritt um Schritt, bis ihn die Dunkelheit verschluckt. Er ist nicht besiegt, aber er ist fort.",
+      "sprechtext": "Der Ritter weicht zurück, Schritt um Schritt, bis ihn die Dunkelheit verschluckt. Er ist nicht besiegt, aber er ist fort.",
+      "ton": "ruine_general_weicht_01"
+    },
+    {
+      "text": "Zurück bleibt ein Geruch nach Eisen und kalter Asche, und das Wissen, dass ihr ihn nicht zum letzten Mal gesehen habt.",
+      "sprechtext": "Zurück bleibt ein Geruch nach Eisen und kalter Asche, und das Wissen, dass ihr ihn nicht zum letzten Mal gesehen habt.",
+      "ton": "ruine_general_weicht_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Weitergehen",
+      "ziel": "ruine_rast",
+      "folge": "Ihr geht weiter."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ruine_thron_daemon",
+  "titel": "Vael'Zhur",
+  "bild": "ruine_thron_daemon",
+  "absaetze": [
+    {
+      "text": "Der Lich zuckt, aber der Dämon hält ihn. Mit einem Brüllen löst er sich aus dem alten Körper, ein Schatten mit Hörnern, so groß wie der Saal.",
+      "sprechtext": "Der Lich zuckt, aber der Dämon hält ihn. Mit einem Brüllen löst er sich aus dem alten Körper, ein Schatten mit Hörnern, so groß wie der Saal.",
+      "ton": "ruine_thron_daemon_01"
+    },
+    {
+      "text": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+      "sprechtext": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+      "ton": "ruine_thron_daemon_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch dem Dämon stellen",
+      "ziel": "ruine_ruhe",
+      "folge": "Der Kampf beginnt.",
+      "kampf": {
+        "gegner": "daemon",
+        "ziele": {
+          "sieg": "ruine_ruhe",
+          "flucht": "ruine_ende_flucht",
+          "niederlage": "ruine_ende_flucht"
+        }
+      }
+    }
+  ]
+}

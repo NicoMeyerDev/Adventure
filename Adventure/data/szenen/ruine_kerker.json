@@ -1,0 +1,68 @@
+{
+  "id": "ruine_kerker",
+  "titel": "Der Kerker",
+  "bild": "ruine_kerker",
+  "absaetze": [
+    {
+      "text": "Unter dem Thron öffnet sich eine Treppe, die ihr zuvor nicht bemerkt habt. Sie führt in einen Kerker, kalt und feucht, in dem es nach Eisen riecht.",
+      "sprechtext": "Unter dem Thron öffnet sich eine Treppe, die ihr zuvor nicht bemerkt habt. Sie führt in einen Kerker, kalt und feucht, in dem es nach Eisen riecht.",
+      "ton": "ruine_kerker_01"
+    },
+    {
+      "text": "In der letzten Zelle hängt ein Mann in Ketten, bis zur Hüfte nackt, sein Körper überzogen von eingeritzten Runen, tief und frisch, als hätte sie ihm jemand erst gestern in die Haut gezeichnet.",
+      "sprechtext": "In der letzten Zelle hängt ein Mann in Ketten, bis zur Hüfte nackt, sein Körper überzogen von eingeritzten Runen, tief und frisch, als hätte sie ihm jemand erst gestern in die Haut gezeichnet.",
+      "ton": "ruine_kerker_02"
+    },
+    {
+      "text": "Er hebt den Kopf. Seine Augen sind gelb, sein Atem geht flach und rau. „Ihr habt ihn getötet“, sagt er. „Gut. Dann braucht er mich nicht mehr.“ Er lacht, ein heiseres Lachen, das beinahe wie ein Knurren klingt.",
+      "sprechtext": "Er hebt den Kopf. Seine Augen sind gelb, sein Atem geht flach und rau. „Ihr habt ihn getötet“, sagt er. „Gut. Dann braucht er mich nicht mehr.“ Er lacht, ein heiseres Lachen, das beinahe wie ein Knurren klingt.",
+      "ton": "ruine_kerker_03"
+    },
+    {
+      "text": "Ihr wisst nicht, was er ist. Ihr wisst nur, dass die Runen ein Bann sind und dass jemand sich viel Mühe gegeben hat, ihn hier festzuhalten.",
+      "sprechtext": "Ihr wisst nicht, was er ist. Ihr wisst nur, dass die Runen ein Bann sind und dass jemand sich viel Mühe gegeben hat, ihn hier festzuhalten.",
+      "ton": "ruine_kerker_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Er war ein Gefangener des Dämons, aber ihr kennt ihn nicht. Nehmt ihr ihn mit in die Hauptstadt?",
+  "optionen": [
+    {
+      "id": "siegel",
+      "text": "Das Siegel in der Asche des Dämons lesen",
+      "ziel": "ruine_kerker_siegel",
+      "folge": "Ihr kniet im Staub.",
+      "nur_klasse": "Beschwörer",
+      "verborgen_wenn": [
+        "kerker_siegel"
+      ]
+    },
+    {
+      "id": "mitnehmen",
+      "text": "Den Gefangenen befreien und mitnehmen",
+      "ziel": "ruine_epilog",
+      "folge": "Ihr sprengt die Ketten.",
+      "verborgen_wenn_eines_von": [
+        "knappe_bleibt",
+        "knappe_ruf_gefolgt"
+      ]
+    },
+    {
+      "id": "mitnehmen_knappe",
+      "text": "Den Gefangenen befreien und mitnehmen",
+      "ziel": "ruine_epilog_knappe",
+      "folge": "Ihr sprengt die Ketten.",
+      "sichtbar_wenn": [
+        "knappe_bleibt"
+      ]
+    },
+    {
+      "id": "mitnehmen_verloren",
+      "text": "Den Gefangenen befreien und mitnehmen",
+      "ziel": "ruine_epilog_verloren",
+      "folge": "Ihr sprengt die Ketten.",
+      "sichtbar_wenn": [
+        "knappe_ruf_gefolgt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ruine_tor_mauer",
+  "titel": "Über die Mauer",
+  "bild": "ruine_tor",
+  "absaetze": [
+    {
+      "text": "Das Tor rührt sich nicht. Ihr klettert über die Reste der Mauer, Stein um Stein, und der Kalk reißt euch die Hände auf.",
+      "sprechtext": "Das Tor rührt sich nicht. Ihr klettert über die Reste der Mauer, Stein um Stein, und der Kalk reißt euch die Hände auf.",
+      "ton": "ruine_tor_mauer_01"
+    },
+    {
+      "text": "Drinnen angekommen, sitzt euch die Kälte in den Knochen.",
+      "sprechtext": "Drinnen angekommen, sitzt euch die Kälte in den Knochen.",
+      "ton": "ruine_tor_mauer_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "In den Burghof gehen",
+      "ziel": "ruine_hof",
+      "folge": "Ihr betretet den Hof."
+    }
+  ],
+  "wirkung": {
+    "leben": -1,
+    "wer": "alle"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ruine_thron_bruch",
+  "titel": "Der Bruch",
+  "bild": "ruine_thron_bruch",
+  "absaetze": [
+    {
+      "text": "Der Lich sinkt auf ein Knie. Das violette Licht um ihn zuckt, und plötzlich ist der Saal still.",
+      "sprechtext": "Der Lich sinkt auf ein Knie. Das violette Licht um ihn zuckt, und plötzlich ist der Saal still.",
+      "ton": "ruine_thron_bruch_01"
+    },
+    {
+      "text": "„Ysolde“, sagt er mit einer Stimme, die jünger ist. „Ich wollte nur, dass sie bleibt. Ich wollte nicht, dass sie … dass sie es nicht war, die mich liebte.“",
+      "sprechtext": "„Ysolde“, sagt er mit einer Stimme, die jünger ist. „Ich wollte nur, dass sie bleibt. Ich wollte nicht, dass sie … dass sie es nicht war, die mich liebte.“",
+      "ton": "ruine_thron_bruch_02"
+    },
+    {
+      "text": "Das ist der Augenblick. Wenn ihr ihn erreicht, bricht ihr, was ihn bindet. Dafür müsst ihr ihm sagen, was ihr wisst.",
+      "sprechtext": "Das ist der Augenblick. Wenn ihr ihn erreicht, bricht ihr, was ihn bindet. Dafür müsst ihr ihm sagen, was ihr wisst.",
+      "ton": "ruine_thron_bruch_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was wisst ihr über sie? Je mehr ihr in der Burg gefunden habt, desto leichter erreicht ihr ihn.",
+  "optionen": [
+    {
+      "id": "sprechen",
+      "text": "Ihm die Wahrheit sagen",
+      "ziel": "ruine_thron_daemon_schwach",
+      "folge": "Eine Gruppenprobe auf Willenskraft, die Schwierigkeit ist schwer.",
+      "probe": {
+        "art": "willenskraft",
+        "schwierigkeit": "schwer",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "ruine_thron_daemon_schwach",
+          "partial": "ruine_thron_daemon",
+          "fail": "ruine_thron_daemon_zorn"
+        },
+        "wichtig": true,
+        "senkt_bei": [
+          "hinweis_tagebuch",
+          "hinweis_bildnis"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ruine_knappe_bleibt",
+  "titel": "Der Ring des Herrn",
+  "bild": "ruine_knappe_bleibt",
+  "absaetze": [
+    {
+      "text": "Ihr packt seine Schultern, sprecht leise, immer weiter, bis sein Blick zurückkehrt. Er zuckt zusammen, als wäre er aus kaltem Wasser gestiegen.",
+      "sprechtext": "Ihr packt seine Schultern, sprecht leise, immer weiter, bis sein Blick zurückkehrt. Er zuckt zusammen, als wäre er aus kaltem Wasser gestiegen.",
+      "ton": "ruine_knappe_bleibt_01"
+    },
+    {
+      "text": "„Ich wollte nur … ich habe seine Stimme gehört“, sagt er. Dann zieht er einen Ring vom Finger, in den ein weißer Baum graviert ist. „Mein Herr hat ihn mir gegeben, für den Fall, dass er nicht zurückkommt. Er sagt, der Ring erinnert ihn, wer er ist.“",
+      "sprechtext": "„Ich wollte nur … ich habe seine Stimme gehört“, sagt er. Dann zieht er einen Ring vom Finger, in den ein weißer Baum graviert ist. „Mein Herr hat ihn mir gegeben, für den Fall, dass er nicht zurückkommt. Er sagt, der Ring erinnert ihn, wer er ist.“",
+      "ton": "ruine_knappe_bleibt_02"
+    },
+    {
+      "text": "Ihr nehmt den Ring. Der Knappe setzt sich an die Mauer und schlingt die Arme um die Knie. Er wird hier auf euch warten, auch wenn er nicht weiß, worauf.",
+      "sprechtext": "Ihr nehmt den Ring. Der Knappe setzt sich an die Mauer und schlingt die Arme um die Knie. Er wird hier auf euch warten, auch wenn er nicht weiß, worauf.",
+      "ton": "ruine_knappe_bleibt_03"
+    }
+  ],
+  "setzt": [
+    "wappenring",
+    "knappe_bleibt"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Durch das Tor gehen",
+      "ziel": "ruine_tor",
+      "folge": "Ihr lasst ihn zurück und tretet an das Tor."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ruine_general_halb",
+  "titel": "Ein halbes Erinnern",
+  "bild": "ruine_general_bekehrt",
+  "absaetze": [
+    {
+      "text": "Er hört euch, aber nur zum Teil. Das Schwert sinkt, doch in seinen Augen kämpfen Violett und Menschliches wie zwei Flammen im selben Docht.",
+      "sprechtext": "Er hört euch, aber nur zum Teil. Das Schwert sinkt, doch in seinen Augen kämpfen Violett und Menschliches wie zwei Flammen im selben Docht.",
+      "ton": "ruine_general_halb_01"
+    },
+    {
+      "text": "„Ich kann euch schützen“, flüstert er. „Nicht lange. Er wird mich holen.“ Dann steht er neben euch, und seine Rüstung klirrt leise.",
+      "sprechtext": "„Ich kann euch schützen“, flüstert er. „Nicht lange. Er wird mich holen.“ Dann steht er neben euch, und seine Rüstung klirrt leise.",
+      "ton": "ruine_general_halb_02"
+    }
+  ],
+  "setzt": [
+    "general_beistand_halb"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Weitergehen",
+      "ziel": "ruine_rast",
+      "folge": "Ihr geht weiter, der Ritter an eurer Seite."
+    }
+  ]
+}
