@@ -1,0 +1,48 @@
+{
+  "id": "ruine_hallen",
+  "titel": "Die Hallen",
+  "bild": "ruine_hallen",
+  "absaetze": [
+    {
+      "text": "Die Treppe endet in einer Halle, so lang, dass ihr ihr Ende nur ahnt. Fackeln stecken in den Wänden, erloschen seit Jahren. Der Mond fällt durch Risse in der Decke und zeichnet bleiche Streifen auf den Boden. Dazwischen ist es schwarz.",
+      "sprechtext": "Die Treppe endet in einer Halle, so lang, dass ihr ihr Ende nur ahnt. Fackeln stecken in den Wänden, erloschen seit Jahren. Der Mond fällt durch Risse in der Decke und zeichnet bleiche Streifen auf den Boden. Dazwischen ist es schwarz.",
+      "ton": "ruine_hallen_01"
+    },
+    {
+      "text": "Etwas bewegt sich in der Dunkelheit, ein Schleifen, ein leises Atmen. Ihr seid nicht allein.",
+      "sprechtext": "Etwas bewegt sich in der Dunkelheit, ein Schleifen, ein leises Atmen. Ihr seid nicht allein.",
+      "ton": "ruine_hallen_02"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Ihr geht in die Dunkelheit. Wer sieht zuerst, was dort wartet? Feuer hilft.",
+  "optionen": [
+    {
+      "id": "hinein",
+      "text": "In die Dunkelheit hineingehen",
+      "ziel": "ruine_hallen_licht",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist normal.",
+      "verborgen_wenn": [
+        "ruine_laut"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "ruine_hallen_licht",
+          "partial": "ruine_hallen_licht",
+          "fail": "ruine_hallen_dunkel"
+        }
+      }
+    },
+    {
+      "id": "hinein_laut",
+      "text": "In die Dunkelheit hineingehen",
+      "ziel": "ruine_hallen_dunkel",
+      "folge": "Ihr wisst, dass sie euch schon erwarten.",
+      "sichtbar_wenn": [
+        "ruine_laut"
+      ]
+    }
+  ]
+}

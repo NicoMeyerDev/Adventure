@@ -1,0 +1,26 @@
+{
+  "id": "ruine_hof_bildnis_stumm",
+  "titel": "Ein stummes Bild",
+  "bild": "ruine_hof_bildnis",
+  "absaetze": [
+    {
+      "text": "Ihr seht eine junge Frau mit dunklem Haar. Der Rahmen ist voller Zeichen, doch sie sagen euch nichts.",
+      "sprechtext": "Ihr seht eine junge Frau mit dunklem Haar. Der Rahmen ist voller Zeichen, doch sie sagen euch nichts.",
+      "ton": "ruine_hof_bildnis_stumm_01"
+    },
+    {
+      "text": "Etwas ist hier, das ihr nicht lesen könnt. Das Bild sieht euch an, als wüsste es das.",
+      "sprechtext": "Etwas ist hier, das ihr nicht lesen könnt. Das Bild sieht euch an, als wüsste es das.",
+      "ton": "ruine_hof_bildnis_stumm_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück in den Hof",
+      "ziel": "ruine_hof",
+      "folge": "Ihr verlasst die Kapelle.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

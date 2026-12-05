@@ -1,0 +1,27 @@
+{
+  "id": "ruine_ende_flucht",
+  "titel": "Der Rückzug",
+  "bild": "ruine_ende_flucht",
+  "absaetze": [
+    {
+      "text": "Ihr kommt nicht weiter. Etwas in euch sagt, dass dieser Kampf heute nicht zu gewinnen ist, und ihr hört darauf.",
+      "sprechtext": "Ihr kommt nicht weiter. Etwas in euch sagt, dass dieser Kampf heute nicht zu gewinnen ist, und ihr hört darauf.",
+      "ton": "ruine_ende_flucht_01"
+    },
+    {
+      "text": "Ihr flieht durch Hallen, die sich zu verschieben scheinen, über einen Hof, der keine Mitte mehr hat, und durch ein Tor, das euch ohne Hindernis durchlässt. Die Burg hält euch nicht auf. Sie kann warten.",
+      "sprechtext": "Ihr flieht durch Hallen, die sich zu verschieben scheinen, über einen Hof, der keine Mitte mehr hat, und durch ein Tor, das euch ohne Hindernis durchlässt. Die Burg hält euch nicht auf. Sie kann warten.",
+      "ton": "ruine_ende_flucht_02"
+    },
+    {
+      "text": "Unten im Tal läutet die Glocke, einmal, zweimal, dreimal. Der Berg steht dunkel über euch, und sein Licht ist violett. Ihr seid am Leben, aber das Rätsel bleibt ungelöst.",
+      "sprechtext": "Unten im Tal läutet die Glocke, einmal, zweimal, dreimal. Der Berg steht dunkel über euch, und sein Licht ist violett. Ihr seid am Leben, aber das Rätsel bleibt ungelöst.",
+      "ton": "ruine_ende_flucht_03"
+    }
+  ],
+  "wirkung": {
+    "leben": -99,
+    "ressource": -5,
+    "wer": "alle"
+  }
+}

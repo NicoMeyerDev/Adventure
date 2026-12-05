@@ -1,0 +1,34 @@
+{
+  "id": "ruine_thron_daemon_zorn",
+  "titel": "Der Zorn des Dämons",
+  "bild": "ruine_thron_daemon",
+  "absaetze": [
+    {
+      "text": "Er hört euch nicht. Der Lich schreit, und im selben Atemzug bricht der Dämon aus ihm hervor, schnell, und schlägt zuerst zu.",
+      "sprechtext": "Er hört euch nicht. Der Lich schreit, und im selben Atemzug bricht der Dämon aus ihm hervor, schnell, und schlägt zuerst zu.",
+      "ton": "ruine_thron_daemon_zorn_01"
+    },
+    {
+      "text": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+      "sprechtext": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+      "ton": "ruine_thron_daemon_zorn_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch dem Dämon stellen",
+      "ziel": "ruine_ruhe",
+      "folge": "Der Kampf beginnt.",
+      "kampf": {
+        "gegner": "daemon",
+        "ziele": {
+          "sieg": "ruine_ruhe",
+          "flucht": "ruine_ende_flucht",
+          "niederlage": "ruine_ende_flucht"
+        },
+        "gegner_vorteil": true
+      }
+    }
+  ]
+}

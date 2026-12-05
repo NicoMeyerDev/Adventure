@@ -1,0 +1,28 @@
+{
+  "id": "ruine_tor_laut",
+  "titel": "Ein Echo",
+  "bild": "ruine_tor",
+  "absaetze": [
+    {
+      "text": "Das Holz bricht mit einem Knall, der von allen Mauern widerhallt. Weit oben antwortet etwas, ein langes, hohles Heulen.",
+      "sprechtext": "Das Holz bricht mit einem Knall, der von allen Mauern widerhallt. Weit oben antwortet etwas, ein langes, hohles Heulen.",
+      "ton": "ruine_tor_laut_01"
+    },
+    {
+      "text": "Ihr wisst, dass euch nun jemand erwartet.",
+      "sprechtext": "Ihr wisst, dass euch nun jemand erwartet.",
+      "ton": "ruine_tor_laut_02"
+    }
+  ],
+  "setzt": [
+    "ruine_laut"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "In den Burghof gehen",
+      "ziel": "ruine_hof",
+      "folge": "Ihr betretet den Hof."
+    }
+  ]
+}

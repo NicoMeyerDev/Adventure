@@ -1,0 +1,29 @@
+{
+  "id": "ruine_kerker_siegel",
+  "titel": "Das Siegel",
+  "bild": "ruine_kerker_siegel",
+  "absaetze": [
+    {
+      "text": "In der Asche des Dämons liegt ein Siegel, sieben Zeichen im Kreis, noch warm. Ihr könnt es lesen, so wie man eine Warnung liest, die man nicht verstehen will.",
+      "sprechtext": "In der Asche des Dämons liegt ein Siegel, sieben Zeichen im Kreis, noch warm. Ihr könnt es lesen, so wie man eine Warnung liest, die man nicht verstehen will.",
+      "ton": "ruine_kerker_siegel_01"
+    },
+    {
+      "text": "Sieben Namen. Der sechste ist Vael'Zhur, der Dämon, der hier fiel. Die anderen schweigen. Er war nicht allein, und er war nicht der Erste.",
+      "sprechtext": "Sieben Namen. Der sechste ist Vael'Zhur, der Dämon, der hier fiel. Die anderen schweigen. Er war nicht allein, und er war nicht der Erste.",
+      "ton": "ruine_kerker_siegel_02"
+    }
+  ],
+  "setzt": [
+    "kerker_siegel"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zum Gefangenen",
+      "ziel": "ruine_kerker",
+      "folge": "Ihr steht auf.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

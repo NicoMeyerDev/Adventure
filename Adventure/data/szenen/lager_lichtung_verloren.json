@@ -29,6 +29,12 @@
       "text": "Dem Weg zum Berg folgen",
       "ziel": "ruine",
       "folge": "Ihr lasst die Lichtung hinter euch. Niemand spricht."
+    },
+    {
+      "id": "rasten",
+      "text": "Zuerst rasten",
+      "ziel": "lager_rast",
+      "folge": "Ihr sucht euch einen geschützten Platz."
     }
   ]
 }

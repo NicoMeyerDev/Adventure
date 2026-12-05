@@ -1,0 +1,34 @@
+{
+  "id": "ruine_hof_tagebuch",
+  "titel": "Die Seiten",
+  "bild": "ruine_hof_tagebuch",
+  "absaetze": [
+    {
+      "text": "Unter eingestürzten Balken liegt ein Buch mit schwarzem Einband, vom Regen aufgequollen. Die meisten Seiten sind unleserlich. Eine nicht.",
+      "sprechtext": "Unter eingestürzten Balken liegt ein Buch mit schwarzem Einband, vom Regen aufgequollen. Die meisten Seiten sind unleserlich. Eine nicht.",
+      "ton": "ruine_hof_tagebuch_01"
+    },
+    {
+      "text": "„Sie sagt, sie liebt mich nicht, und ich glaube ihr. Das ist das Schlimmste. Ich glaube ihr, und trotzdem kann ich nicht aufhören, sie anzusehen.“ Darunter, in anderer Tinte, hastiger: „Er hat mir einen Weg gezeigt. Er sagt, es kostet nichts.“",
+      "sprechtext": "„Sie sagt, sie liebt mich nicht, und ich glaube ihr. Das ist das Schlimmste. Ich glaube ihr, und trotzdem kann ich nicht aufhören, sie anzusehen.“ Darunter, in anderer Tinte, hastiger: „Er hat mir einen Weg gezeigt. Er sagt, es kostet nichts.“",
+      "ton": "ruine_hof_tagebuch_02"
+    },
+    {
+      "text": "Die letzte Zeile ist nur noch ein Name: Ysolde.",
+      "sprechtext": "Die letzte Zeile ist nur noch ein Name: Ysolde.",
+      "ton": "ruine_hof_tagebuch_03"
+    }
+  ],
+  "setzt": [
+    "hinweis_tagebuch"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück in den Hof",
+      "ziel": "ruine_hof",
+      "folge": "Ihr steckt das Buch ein.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ruine_thron_lich",
+  "titel": "Der Lich",
+  "bild": "ruine_thron_lich",
+  "absaetze": [
+    {
+      "text": "Der Lich erhebt sich. Mit jedem Schritt wird der Saal kälter, und der Mantel aus Nebel zieht Fäden hinter ihm her. „Er sagte, sie würde mich lieben“, flüstert er. „Er hat gelogen. Er lügt immer.“",
+      "sprechtext": "Der Lich erhebt sich. Mit jedem Schritt wird der Saal kälter, und der Mantel aus Nebel zieht Fäden hinter ihm her. „Er sagte, sie würde mich lieben“, flüstert er. „Er hat gelogen. Er lügt immer.“",
+      "ton": "ruine_thron_lich_01"
+    },
+    {
+      "text": "Der Mann, der er war, spricht, aber die Hand, die das Schwert aus Dunkelheit hebt, gehört dem, der ihn hält.",
+      "sprechtext": "Der Mann, der er war, spricht, aber die Hand, die das Schwert aus Dunkelheit hebt, gehört dem, der ihn hält.",
+      "ton": "ruine_thron_lich_02"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Er ist nicht euer eigentlicher Feind. Aber er wird euch töten, wenn ihr zögert.",
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch dem Lich stellen",
+      "ziel": "ruine_thron_bruch",
+      "folge": "Der Kampf beginnt.",
+      "kampf": {
+        "gegner": "lich",
+        "ziele": {
+          "sieg": "ruine_thron_bruch",
+          "flucht": "ruine_ende_flucht",
+          "niederlage": "ruine_ende_flucht"
+        }
+      }
+    }
+  ]
+}
