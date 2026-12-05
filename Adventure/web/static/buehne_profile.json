@@ -1,266 +1,568 @@
 {
  "aufbruch_eber": {
-  "partikel": "nebel",
+  "partikel": "keine",
   "nebel": 0.7,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.5,
+  "strahlen": 0.3,
+  "puls": 0.6
  },
  "aufbruch_eber_erfolg": {
-  "partikel": "nebel",
-  "nebel": 0.6,
+  "partikel": "keine",
+  "nebel": 0.7,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.5,
+  "strahlen": 0.3
  },
  "aufbruch_gauner": {
   "partikel": "keine",
-  "nebel": 0.1,
+  "nebel": 0.5,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "hell": 1.2,
+  "tag": 0.15
  },
  "aufbruch_gauner_wuerfel": {
   "partikel": "keine",
-  "nebel": 0.05,
+  "nebel": 0.5,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "hell": 1.2,
+  "tag": 0.15,
+  "puls": 0.3
  },
  "aufbruch_rast": {
   "partikel": "glut",
   "nebel": 0.5,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.4
  },
  "aufbruch_tor": {
-  "partikel": "nebel",
-  "nebel": 0.4,
+  "partikel": "keine",
+  "nebel": 0.5,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.4,
+  "strahlen": 0.3
  },
  "aufbruch_waldweg": {
-  "partikel": "nebel",
+  "partikel": "keine",
   "nebel": 0.7,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.5,
+  "strahlen": 0.7
  },
  "befragung_abstieg": {
-  "partikel": "staub",
-  "nebel": 0.4,
+  "partikel": "keine",
+  "nebel": 0.5,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "strahlen": 0.6
  },
  "befragung_laechelnd": {
   "partikel": "keine",
-  "nebel": 0.2,
+  "nebel": 0.5,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "puls": 0.5
  },
  "befragung_raum": {
-  "partikel": "staub",
-  "nebel": 0.3,
+  "partikel": "keine",
+  "nebel": 0.5,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "strahlen": 0.6
  },
  "befragung_reglos": {
   "partikel": "keine",
-  "nebel": 0.2,
+  "nebel": 0.5,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "puls": 0.4
  },
  "befragung_tor": {
-  "partikel": "staub",
-  "nebel": 0.4,
+  "partikel": "keine",
+  "nebel": 0.5,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "strahlen": 0.5
  },
  "befragung_zitternder": {
-  "partikel": "staub",
-  "nebel": 0.2,
+  "partikel": "keine",
+  "nebel": 0.5,
   "feuer": 0.3,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "strahlen": 0.3,
+  "puls": 0.7
  },
  "bruecke": {
-  "partikel": "nebel",
+  "partikel": "keine",
   "nebel": 0.9,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.5,
+  "strahlen": 0.7
  },
  "bruecke_fehl": {
-  "partikel": "nebel",
+  "partikel": "keine",
   "nebel": 0.8,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.5,
+  "strahlen": 0.4,
+  "puls": 0.8
  },
  "bruecke_nahe": {
-  "partikel": "nebel",
+  "partikel": "keine",
   "nebel": 0.9,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.5,
+  "strahlen": 0.8,
+  "puls": 0.3
  },
  "einleitung": {
-  "partikel": "staub",
-  "nebel": 0.4,
+  "partikel": "keine",
+  "nebel": 0.5,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.6,
+  "strahlen": 0.4
  },
  "kreuzung": {
-  "partikel": "nebel",
+  "partikel": "keine",
   "nebel": 0.6,
   "feuer": 0.3,
-  "wind": 0
+  "wind": 0,
+  "hell": 1.2,
+  "tag": 0.15
  },
  "kreuzung_haendler": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "hell": 1.2,
+  "tag": 0.15
  },
  "kreuzung_haendler_gut": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "hell": 1.2,
+  "tag": 0.15
  },
  "kreuzung_haendler_schlecht": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "hell": 1.2,
+  "tag": 0.15,
+  "puls": 0.4
  },
  "lager": {
   "partikel": "glut",
-  "nebel": 0.6,
+  "nebel": 1.3,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8
  },
  "lager_feuerstelle": {
   "partikel": "glut",
-  "nebel": 0.6,
+  "nebel": 1.3,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8
  },
  "lager_karte": {
-  "partikel": "staub",
-  "nebel": 0,
-  "feuer": 1,
-  "wind": 0
+  "partikel": "keine",
+  "nebel": 0.5,
+  "feuer": 0.5,
+  "wind": 0,
+  "dunkel": 0.4
  },
  "lager_lichtung": {
-  "partikel": "nebel",
-  "nebel": 0.8,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.7
  },
  "lager_lichtung_gerettet": {
-  "partikel": "nebel",
-  "nebel": 0.8,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.2
  },
  "lager_lichtung_verloren": {
-  "partikel": "nebel",
-  "nebel": 0.9,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8,
+  "strahlen": 0.3,
+  "puls": 0.5
  },
  "lager_spuren": {
   "partikel": "glut",
-  "nebel": 0.7,
+  "nebel": 1.3,
   "feuer": 0.8,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8
  },
  "lager_zelte": {
-  "partikel": "nebel",
-  "nebel": 0.7,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8
  },
  "mitte": {
-  "partikel": "nebel",
-  "nebel": 0.8,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8
  },
  "mitte_augen": {
-  "partikel": "nebel",
-  "nebel": 0.8,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0.5,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.6
  },
  "mitte_lager_blick": {
-  "partikel": "nebel",
-  "nebel": 0.6,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0.6,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.4
  },
  "mitte_spuren": {
-  "partikel": "nebel",
-  "nebel": 0.8,
+  "partikel": "keine",
+  "nebel": 1.3,
   "feuer": 0,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.2
  },
  "stadt": {
-  "partikel": "staub",
-  "nebel": 0.15,
-  "feuer": 0.6,
-  "wind": 0
+  "partikel": "keine",
+  "nebel": 0.1,
+  "feuer": 0,
+  "wind": 0,
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_abschied": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.25,
   "feuer": 0.3,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.4
  },
  "stadt_ankunft": {
-  "partikel": "staub",
-  "nebel": 0.25,
-  "feuer": 0.3,
-  "wind": 0
+  "partikel": "keine",
+  "nebel": 0.1,
+  "feuer": 0,
+  "wind": 0,
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_gasse": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.15,
-  "feuer": 0.6,
-  "wind": 0
+  "feuer": 0,
+  "wind": 0,
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_gasthaus": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.15,
-  "feuer": 0.7,
-  "wind": 0
+  "feuer": 0,
+  "wind": 0,
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_markt": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.15,
-  "feuer": 0.6,
-  "wind": 0
+  "feuer": 0,
+  "wind": 0,
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_kirche": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.35,
+  "strahlen": 0.8
  },
  "stadt_pastor_blut": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.35,
+  "strahlen": 0.7,
+  "puls": 0.4
  },
  "stadt_pastor_segen": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
-  "wind": 0
- },
- "stadt_kutscher": {
-  "partikel": "staub",
-  "nebel": 0.1,
-  "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.35,
+  "strahlen": 1
  },
  "stadt_tisch": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
-  "wind": 0
+  "wind": 0,
+  "dunkel": 0.35
+ },
+ "ruine": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.5,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.2,
+  "puls": 0.2
+ },
+ "ruine_viadukt": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.5,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8
+ },
+ "ruine_tor": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.8,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "puls": 0.4
+ },
+ "ruine_hof": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.7,
+  "wind": 0,
+  "dunkel": 0.8,
+  "strahlen": 0.3
+ },
+ "ruine_hof_bildnis": {
+  "partikel": "keine",
+  "nebel": 0.8,
+  "feuer": 1,
+  "wind": 0,
+  "dunkel": 0.7
+ },
+ "ruine_hof_tagebuch": {
+  "partikel": "keine",
+  "nebel": 0.8,
+  "feuer": 0.5,
+  "wind": 0,
+  "dunkel": 0.7,
+  "strahlen": 0.2
+ },
+ "ruine_hof_kammer": {
+  "partikel": "keine",
+  "nebel": 0.8,
+  "feuer": 1,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.7,
+  "strahlen": 0.6
+ },
+ "ruine_hallen": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.3,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.9
+ },
+ "ruine_hallen_knappe": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.3,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.5,
+  "puls": 0.3
+ },
+ "ruine_general": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.5,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.5,
+  "blitz": 0.9,
+  "puls": 0.3
+ },
+ "ruine_general_bekehrt": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.4,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 1
+ },
+ "ruine_general_tot": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.4,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.3,
+  "blitz": 1,
+  "puls": 0.5
+ },
+ "ruine_ruhe": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.6,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.3
+ },
+ "ruine_ruhe_ritter": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.5,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.5
+ },
+ "ruine_thron": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.8,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.7,
+  "puls": 0.2
+ },
+ "ruine_thron_lich": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.6,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.3,
+  "puls": 0.6
+ },
+ "ruine_thron_daemon": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.6,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.2,
+  "puls": 0.9
+ },
+ "ruine_thron_bruch": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.6,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.3,
+  "puls": 0.6
+ },
+ "ruine_kerker": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.4,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "puls": 0.6
+ },
+ "ruine_kerker_siegel": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.3,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8,
+  "strahlen": 0.2,
+  "puls": 0.5
+ },
+ "ruine_knappe_bleibt": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.6,
+  "wind": 0,
+  "dunkel": 0.8,
+  "strahlen": 0.3
+ },
+ "ruine_knappe_weg": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.8,
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.4
+ },
+ "ruine_epilog": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0,
+  "wind": 0,
+  "glimmen": 0.8,
+  "dunkel": 0.8
+ },
+ "ruine_ende_flucht": {
+  "partikel": "keine",
+  "nebel": 1.3,
+  "feuer": 0.8,
+  "wind": 0,
+  "dunkel": 0.8,
+  "puls": 0.7
  }
 }
