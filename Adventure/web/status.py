@@ -14,7 +14,7 @@ def neuer_status(klasse: str | None) -> dict:
     """Startwerte einer Klasse: volles Leben, volle Ressource, leeres Inventar, kein Makel."""
     leben = WERTE["leben"].get(klasse, 10)
     return {"leben": leben, "leben_max": leben, "ressource": WERTE["ressource_max"],
-            "inventar": [], "makel": None, "plaetze": WERTE["plaetze"]}
+            "inventar": [], "makel": None, "plaetze": WERTE["plaetze"], "ultimate_genutzt": False}
 
 
 def plaetze_von(s: dict) -> int:
@@ -87,6 +87,7 @@ def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> Non
             plus = max(4, -(-s["leben_max"] // 2)) + WERTE["rast_bonus"].get(p.klasse, 0)
             _heilen(s, plus)
             s["ressource"] = WERTE["ressource_max"]
+            s["ultimate_genutzt"] = False  # die Rast setzt die Ultimates zurück
 
 
 def makel_weiter(room) -> None:

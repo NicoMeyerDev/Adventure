@@ -1,0 +1,70 @@
+{
+  "_hinweis": "Werte nach docs/regeln_kurz.md Abschnitt 4 und docs/ruine_zahlen.md. leben_faktor skaliert das Gesamtleben 2 + 5 x Spieler (Boss-Phasen 0,75). angriffe: Bosse greifen zweimal pro Runde an (Mechanik-Vorschlag, auf 1 setzen für den Entwurfswert).",
+  "wolf": {
+    "name": "Wolf",
+    "plural": "Wölfe",
+    "schutz": 12,
+    "treffer": 11,
+    "schaden": 2,
+    "anzahl": "rudel",
+    "leben_faktor": 1.0,
+    "boss": false,
+    "tags": [
+      "tier"
+    ]
+  },
+  "geisterdiener": {
+    "name": "Geisterdiener",
+    "plural": "Geisterdiener",
+    "schutz": 11,
+    "treffer": 11,
+    "schaden": 2,
+    "anzahl": "rudel",
+    "leben_faktor": 1.0,
+    "boss": false,
+    "tags": [
+      "untot"
+    ]
+  },
+  "general": {
+    "name": "Ritter Berthold",
+    "plural": "Ritter Berthold",
+    "schutz": 13,
+    "treffer": 11,
+    "schaden": 3,
+    "anzahl": "einzeln",
+    "leben_faktor": 1.0,
+    "boss": false,
+    "tags": [
+      "untot"
+    ]
+  },
+  "lich": {
+    "name": "Der Lich",
+    "plural": "Der Lich",
+    "schutz": 12,
+    "treffer": 11,
+    "schaden": 3,
+    "anzahl": "einzeln",
+    "leben_faktor": 0.75,
+    "boss": true,
+    "tags": [
+      "untot"
+    ],
+    "angriffe": 2
+  },
+  "daemon": {
+    "name": "Vael'Zhur",
+    "plural": "Vael'Zhur",
+    "schutz": 13,
+    "treffer": 11,
+    "schaden": 3,
+    "anzahl": "einzeln",
+    "leben_faktor": 0.75,
+    "boss": true,
+    "tags": [
+      "daemon"
+    ],
+    "angriffe": 2
+  }
+}
