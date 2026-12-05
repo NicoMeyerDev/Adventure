@@ -43,7 +43,8 @@ Der Barde schließt die Lücke und überschneidet sich kaum mit einer anderen Kl
 
 **Verworfene Kandidaten:** Alchemist (Überschneidung mit Hexenjäger und Unterstützer), Mönch (Überschneidung mit Krieger), Druide (Überschneidung mit Waldläufer), Paladin (Mischung aus Krieger und Priester).
 
-## 5. Offene Entscheidungen für Nico
-1. Soll die Ultimate des Waldläufers eigenständig werden ("Salve")?
-2. Soll `Durchbrechen` im Kampf eine Wirkung bekommen?
-3. Wird der Barde als zehnte Klasse aufgenommen? Dann braucht er Kartenbild, Klassenkarte (Issue #22) und eine Eintragung in `classes.json`, `status.json` und `proben.json`.
+## 5. Entscheidung von Nico (05.12.2026)
+1. Kampfwirkung der Klassen (`kampf_aktionen.json`): freigegeben.
+2. Ultimate des Waldläufers: bleibt wie sie ist, keine "Salve".
+3. Zehnte Klasse (Barde): nein, es bleibt bei neun Klassen.
+4. `Durchbrechen` im Kampf: keine Entscheidung, bleibt wie im Entwurf (ohne Kampfwirkung).
