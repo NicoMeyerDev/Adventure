@@ -9,7 +9,7 @@ const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA, uB, uDA, uDB;
-uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag;
+uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig;
 uniform vec2 uMaus;
 uniform vec2 uRes;
 
@@ -70,7 +70,7 @@ void main(){
 
   // Vignette
   float v = smoothstep(1.1, 0.3, distance(vUv, vec2(0.5)));
-  farbe.rgb *= mix(0.7, 1.0, v);
+  farbe.rgb *= mix(uVig, 1.0, v);
   gl_FragColor = vec4(farbe.rgb, 1.0);
 }`;
 
@@ -122,7 +122,7 @@ export class SzenenBuehne {
       uniforms: {
         uA: { value: this.leer }, uB: { value: this.leer }, uDA: { value: this.flach }, uDB: { value: this.flach },
         uMix: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }, uFlicker: { value: 0 },
-        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
+        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
     this.szene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
@@ -172,8 +172,9 @@ export class SzenenBuehne {
     this.mat.uniforms.uRes.value.set(w * this.renderer.getPixelRatio(), h * this.renderer.getPixelRatio());
   }
 
+  // Texturen als Rohwerte (NoColorSpace) laden: ohne Umrechnung nach linear wären die Bilder zu dunkel
   async _laden(id) {
-    const holen = (pfad) => new Promise((ok) => this.loader.load(pfad, (t) => { t.colorSpace = THREE.SRGBColorSpace; ok(t); }, undefined, () => ok(null)));
+    const holen = (pfad) => new Promise((ok) => this.loader.load(pfad, (t) => { t.colorSpace = THREE.NoColorSpace; ok(t); }, undefined, () => ok(null)));
     const [bild, tiefe] = await Promise.all([holen(`/static/img/szenen/${id}.jpg`), holen(`/static/img/tiefe/${id}.jpg`)]);
     if (tiefe) tiefe.colorSpace = THREE.NoColorSpace;
     return { bild: bild || this.leer, tiefe: tiefe || this.flach };
@@ -190,6 +191,7 @@ export class SzenenBuehne {
     u.uFeuer.value = profil.feuer ?? 0;
     u.uHell.value = profil.hell ?? 1;
     u.uTag.value = profil.tag ?? 0;
+    u.uVig.value = profil.vignette ?? 0.7;
     if (sofort || (this.mix === 0 && u.uA.value === this.leer)) {
       u.uA.value = bild; u.uDA.value = tiefe; this.mix = this.ziel = 0;
       return;

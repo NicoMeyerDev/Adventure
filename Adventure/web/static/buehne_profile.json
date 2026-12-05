@@ -16,16 +16,16 @@
   "nebel": 0.1,
   "feuer": 0,
   "wind": 0,
-  "hell": 1.45,
-  "tag": 0.3
+  "hell": 1.2,
+  "tag": 0.15
  },
  "aufbruch_gauner_wuerfel": {
   "partikel": "keine",
   "nebel": 0.05,
   "feuer": 0,
   "wind": 0,
-  "hell": 1.45,
-  "tag": 0.3
+  "hell": 1.2,
+  "tag": 0.15
  },
  "aufbruch_rast": {
   "partikel": "glut",
@@ -110,32 +110,32 @@
   "nebel": 0.6,
   "feuer": 0.3,
   "wind": 0,
-  "hell": 1.45,
-  "tag": 0.3
+  "hell": 1.2,
+  "tag": 0.15
  },
  "kreuzung_haendler": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.6,
   "wind": 0,
-  "hell": 1.45,
-  "tag": 0.3
+  "hell": 1.2,
+  "tag": 0.15
  },
  "kreuzung_haendler_gut": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.6,
   "wind": 0,
-  "hell": 1.45,
-  "tag": 0.3
+  "hell": 1.2,
+  "tag": 0.15
  },
  "kreuzung_haendler_schlecht": {
   "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.6,
   "wind": 0,
-  "hell": 1.45,
-  "tag": 0.3
+  "hell": 1.2,
+  "tag": 0.15
  },
  "lager": {
   "partikel": "glut",
@@ -211,11 +211,12 @@
  },
  "stadt": {
   "partikel": "keine",
-  "nebel": 0.15,
+  "nebel": 0.1,
   "feuer": 0,
   "wind": 0,
-  "tag": 0.7,
-  "hell": 1.4
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_abschied": {
   "partikel": "keine",
@@ -225,35 +226,39 @@
  },
  "stadt_ankunft": {
   "partikel": "keine",
-  "nebel": 0.25,
+  "nebel": 0.1,
   "feuer": 0,
   "wind": 0,
-  "tag": 0.7,
-  "hell": 1.4
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_gasse": {
   "partikel": "keine",
   "nebel": 0.15,
   "feuer": 0,
   "wind": 0,
-  "tag": 0.7,
-  "hell": 1.4
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_gasthaus": {
   "partikel": "keine",
   "nebel": 0.15,
   "feuer": 0,
   "wind": 0,
-  "tag": 0.7,
-  "hell": 1.4
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_markt": {
   "partikel": "keine",
   "nebel": 0.15,
   "feuer": 0,
   "wind": 0,
-  "tag": 0.7,
-  "hell": 1.4
+  "tag": 0,
+  "hell": 1,
+  "vignette": 0.95
  },
  "stadt_kirche": {
   "partikel": "keine",
