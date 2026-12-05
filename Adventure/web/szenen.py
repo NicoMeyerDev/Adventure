@@ -56,12 +56,13 @@ VOR_ANKER = {
 
 
 def _ziele(data: dict) -> list[str]:
-    """Alle Zielszenen einer Szene in der Reihenfolge ihres Auftretens (Optionen "ziel", Proben "ziele")."""
+    """Alle Zielszenen einer Szene in der Reihenfolge ihres Auftretens (Optionen "ziel", Proben und Kämpfe "ziele")."""
     ziele: list[str] = []
     for option in data.get("optionen", []):
         if option.get("ziel"):
             ziele.append(option["ziel"])
         ziele.extend((option.get("probe") or {}).get("ziele", {}).values())
+        ziele.extend((option.get("kampf") or {}).get("ziele", {}).values())
     return ziele
 
 

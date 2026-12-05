@@ -35,7 +35,8 @@ def fuer_spieler(player) -> dict:
     return {"type": "status", "leben": s["leben"], "leben_max": s["leben_max"],
             "ressource_name": name, "ressource": s["ressource"],
             "ressource_max": WERTE["ressource_max"], "plaetze": plaetze_von(s),
-            "inventar": items, "makel": makel}
+            "inventar": items, "makel": makel,
+            "ultimate_genutzt": bool(s.get("ultimate_genutzt"))}
 
 
 def _heilen(s: dict, menge: int) -> None:

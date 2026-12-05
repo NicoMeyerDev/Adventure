@@ -99,6 +99,19 @@
   </div>
   </div>
   <!-- Inventar (Taste I) und Charakter (Taste C): immer nur eins offen -->
+  <!-- Kampf: Gegner, Gruppe, Rundenprotokoll und Aktionsleiste; jeder wählt verdeckt, der Host schließt die Runde ab -->
+  <div id="kampf" class="kampf" hidden>
+    <p id="kampf-kopf"></p>
+    <div id="kampf-gegner" class="kampf-reihe"></div>
+    <div id="kampf-gruppe" class="kampf-reihe"></div>
+    <div id="kampf-log" class="kampf-log" aria-live="polite"></div>
+    <p id="kampf-info"></p>
+    <div id="kampf-aktionen" class="kampf-aktionen"></div>
+    <div class="kampf-host">
+      <button id="kampf-runde" class="secondary" hidden>Runde jetzt beenden</button>
+      <button id="kampf-weiter" class="primary" hidden>Weiter</button>
+    </div>
+  </div>
   <p id="toast" class="toast" role="status" hidden></p>
   <div id="panel" class="panel-win" hidden role="dialog" aria-modal="true">
     <div class="panel-body">
