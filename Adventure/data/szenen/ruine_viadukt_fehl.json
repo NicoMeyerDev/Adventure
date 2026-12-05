@@ -4,8 +4,8 @@
   "bild": "ruine_viadukt",
   "absaetze": [
     {
-      "text": "Der Bogen gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.",
-      "sprechtext": "Der Bogen gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.",
+      "text": "Der Hang gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.",
+      "sprechtext": "Der Hang gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.",
       "ton": "ruine_viadukt_fehl_01"
     },
     {

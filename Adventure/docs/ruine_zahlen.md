@@ -13,7 +13,7 @@ Basis: `regeln_kurz.md` (freigegeben), `kampf_zahlen.md` (Entwurf), `item.json`,
 
 | Szene | Probe | Schwierigkeit | Werkzeug (+2) | Teilerfolg | Fehlschlag |
 |---|---|---|---|---|---|
-| `ruine_viadukt` | Geschick (Gruppe) | normal (12) | Seil | Aufstieg gelingt, 1 Leben Verlust für den Würfler | alle verlieren 1 Leben, zweiter Versuch leicht (10) |
+| `ruine_viadukt` (Aufstieg zum Torbogen) | Geschick (Gruppe) | normal (12) | Seil | Aufstieg gelingt, 1 Leben Verlust für den Würfler | alle verlieren 1 Leben, zweiter Versuch leicht (10) |
 | `ruine_tor` | Kraft (Gruppe) | normal (12) | Keil oder Hammer | Tor offen, Lärm: Hallen-Kampf ohne Überraschung | Umweg über die Mauer, 1 Leben Verlust für alle |
 | `ruine_hof` | keine | | | | Verschnaufpause, keine Mechanik |
 | `ruine_hof_bildnis` | Wissen (Gruppe) | leicht (10) | Lampenöl nicht passend | Hinweis zur Hälfte (nur Tagebuch) | nur Tagebuch, Bildnis bleibt stumm |
