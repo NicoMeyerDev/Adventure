@@ -58,9 +58,9 @@ void main(){
     vec2 o = vec2(i == 0 ? 0.014 : i == 1 ? -0.014 : 0.0, i == 2 ? 0.025 : i == 3 ? -0.025 : 0.0);
     rund += dot(texture2D(uA, uv + o).rgb, vec3(0.299, 0.587, 0.114)) * (1.0 - uMix) + dot(texture2D(uB, uv + o).rgb, vec3(0.299, 0.587, 0.114)) * uMix;
   }
-  float punkt = smoothstep(0.06, 0.2, hell - rund * 0.25);
+  float punkt = smoothstep(0.16, 0.32, hell - rund * 0.25);
   float warm = max(farbe.r - farbe.b, 0.0) * smoothstep(0.35, 0.8, hell) * punkt;
-  farbe.rgb += vec3(1.0, 0.55, 0.2) * warm * uFeuer * (0.5 * sin(uTime * 11.0) + 0.4 * sin(uTime * 17.3 + 1.0) + 0.3 * sin(uTime * 5.1));
+  farbe.rgb += vec3(1.0, 0.55, 0.2) * warm * uFeuer * (0.18 * sin(uTime * 11.0) + 0.14 * sin(uTime * 17.3 + 1.0) + 0.1 * sin(uTime * 5.1));
 
   float violett = max(farbe.b - farbe.g, 0.0) * smoothstep(0.25, 0.6, hell);
   farbe.rgb += vec3(0.55, 0.15, 0.9) * violett * uGlimmen * (0.5 + 0.5 * sin(uTime * 1.3 + uv.x * 4.0));
