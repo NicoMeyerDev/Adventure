@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fastapi import WebSocket
 
+from engine.combat import oeffentlich as kampf_oeffentlich
 from web.proben import oeffentlich
 from web.szenen import load_scene, visible_options
 from web.status import fuer_spieler
@@ -49,6 +50,7 @@ class Room:
     votes: dict[str, str] = field(default_factory=dict)  # Spieler-ID -> gewählte Option
     probe: dict | None = None  # laufende Würfelprobe (wartet auf die Bestätigung durch den Host)
     probe_zaehler: int = 0
+    kampf: dict | None = None  # laufender Kampf (nur im Speicher, nach einem Neustart wird neu abgestimmt)
     dev: bool = False  # Entwickler-Szenentest-Raum (Szenen frei wählbar)
     created: float = field(default_factory=time.monotonic)
 
@@ -124,6 +126,7 @@ class Room:
             "step": self.step,
             "flags": self.flags,
             "probe": oeffentlich(self.probe),
+            "kampf": kampf_oeffentlich(self.kampf),
             "optionen": self.sichtbare_optionen(),
             "voted": [pid for pid in self.votes if pid in self.players],
             "host": self.host_id,

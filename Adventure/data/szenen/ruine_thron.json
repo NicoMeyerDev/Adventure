@@ -30,11 +30,11 @@
       "id": "standhalten",
       "text": "Dem Ruf widerstehen",
       "ziel": "ruine_thron_lich",
-      "folge": "Eine Gruppenprobe auf Willenskraft, die Schwierigkeit ist normal.",
+      "folge": "Jeder würfelt auf Willenskraft, die Schwierigkeit ist normal. Die Hälfte muss bestehen.",
       "probe": {
         "art": "ruf",
         "schwierigkeit": "normal",
-        "modus": "gruppe",
+        "modus": "alle",
         "ziele": {
           "success": "ruine_thron_lich",
           "partial": "ruine_thron_lich",

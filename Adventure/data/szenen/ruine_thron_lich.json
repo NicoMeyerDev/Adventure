@@ -27,7 +27,8 @@
           "sieg": "ruine_thron_bruch",
           "flucht": "ruine_ende_flucht",
           "niederlage": "ruine_ende_flucht"
-        }
+        },
+        "regeneration": false
       }
     }
   ]

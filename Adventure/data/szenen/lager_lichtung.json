@@ -25,15 +25,17 @@
       "id": "helfen",
       "text": "Dem Knappen zur Hilfe eilen",
       "ziel": "lager_lichtung_gerettet",
-      "folge": "Eine Gruppenprobe auf Kraft, die Schwierigkeit ist normal.",
-      "probe": {
-        "art": "kraft",
-        "schwierigkeit": "normal",
-        "modus": "gruppe",
+      "folge": "Der Kampf beginnt. Beschützt den Knappen.",
+      "kampf": {
+        "gegner": "wolf",
+        "schutzbefohlen": {
+          "name": "Knappe",
+          "leben": 6
+        },
         "ziele": {
-          "success": "lager_lichtung_gerettet",
-          "partial": "lager_lichtung_gerettet",
-          "fail": "lager_lichtung_verloren"
+          "sieg": "lager_lichtung_gerettet",
+          "flucht": "lager_lichtung_gerettet",
+          "niederlage": "lager_lichtung_verloren"
         }
       }
     },
