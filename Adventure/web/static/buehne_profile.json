@@ -374,7 +374,7 @@
  "ruine_kerker": {
   "partikel": "staub",
   "nebel": 0.3,
-  "feuer": 0.8,
+  "feuer": 0.4,
   "wind": 0
  },
  "ruine_kerker_siegel": {
