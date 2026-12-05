@@ -9,7 +9,7 @@ const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA, uB, uDA, uDB;
-uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig, uGlimmen;
+uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig, uGlimmen, uDunkel;
 uniform vec2 uMaus;
 uniform vec2 uRes;
 
@@ -39,7 +39,7 @@ void main(){
   float h = mix(ha, hb, uMix);
 
   // Nebel: wandernde Schwaden, vor allem im Hintergrund
-  float n = fbm(uv * 3.0 + vec2(uTime * 0.06, uTime * 0.025)) * fbm(uv * 5.0 - vec2(uTime * 0.045, 0.0)) * 1.6;
+  float n = fbm(uv * 3.0 + vec2(uTime * 0.05, uTime * 0.02)) * fbm(uv * 5.0 - vec2(uTime * 0.035, 0.0)) * 1.6;
   float nebel = n * (1.15 - h) * uNebel;
   farbe.rgb = mix(farbe.rgb, vec3(0.42, 0.46, 0.58), clamp(nebel, 0.0, 0.6));
 
@@ -73,7 +73,9 @@ void main(){
 
   // Vignette
   float v = smoothstep(1.1, 0.3, distance(vUv, vec2(0.5)));
-  farbe.rgb *= mix(uVig, 1.0, v);
+  farbe.rgb *= mix(uVig - uDunkel * 0.2, 1.0, v);
+  // Abend und Nacht: dunkler, mehr Kontrast
+  farbe.rgb = pow(max(farbe.rgb, 0.0), vec3(1.0 + uDunkel * 0.5)) * (1.0 - uDunkel * 0.12);
   gl_FragColor = vec4(farbe.rgb, 1.0);
 }`;
 
@@ -125,7 +127,7 @@ export class SzenenBuehne {
       uniforms: {
         uA: { value: this.leer }, uB: { value: this.leer }, uDA: { value: this.flach }, uDB: { value: this.flach },
         uMix: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }, uFlicker: { value: 0 },
-        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uGlimmen: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
+        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uGlimmen: { value: 0 }, uDunkel: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
     this.szene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
@@ -196,6 +198,7 @@ export class SzenenBuehne {
     u.uTag.value = profil.tag ?? 0;
     u.uVig.value = profil.vignette ?? 0.7;
     u.uGlimmen.value = profil.glimmen ?? 0;
+    u.uDunkel.value = profil.dunkel ?? 0;
     if (sofort || (this.mix === 0 && u.uA.value === this.leer)) {
       u.uA.value = bild; u.uDA.value = tiefe; this.mix = this.ziel = 0;
       return;
