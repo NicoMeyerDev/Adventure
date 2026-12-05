@@ -1,5 +1,5 @@
 // Szenenbühne mit Three.js: Tiefen-Parallax (2,5D), Überblendung, langsamer Zoom, Nebel, Vignette,
-// Glühen heller Stellen, Flackern bei Geister-Momenten und Partikel (Glühwürmchen, Funken).
+// Glühen heller Stellen, Lichtstrahlen, Blitze, Herzschlag, Flackern bei Geister-Momenten und Partikel (Funken, Laub, Lichtstaub, Geisterschleier).
 // Ohne Tiefenkarte (img/tiefe/<bild>.jpg) bleiben alle Effekte außer dem Parallax aktiv.
 import * as THREE from "/static/vendor/three.module.min.js";
 
@@ -9,7 +9,7 @@ const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA, uB, uDA, uDB;
-uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig, uGlimmen, uDunkel;
+uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag, uVig, uGlimmen, uDunkel, uStrahlen, uBlitz, uPuls;
 uniform vec2 uMaus;
 uniform vec2 uRes;
 
@@ -41,7 +41,7 @@ void main(){
   // Nebel: wandernde Schwaden, vor allem im Hintergrund
   float n = fbm(uv * 3.0 + vec2(uTime * 0.05, uTime * 0.02)) * fbm(uv * 5.0 - vec2(uTime * 0.035, 0.0)) * 1.6;
   float nebel = n * (1.15 - h) * uNebel;
-  farbe.rgb = mix(farbe.rgb, vec3(0.42, 0.46, 0.58), clamp(nebel, 0.0, 0.6));
+  farbe.rgb = mix(farbe.rgb, vec3(0.42, 0.46, 0.58), clamp(nebel, 0.0, 0.78));
 
   // Tageslicht: kühler, weniger Abendorange, heller; Helligkeit für Morgenszenen
   float grau = dot(farbe.rgb, vec3(0.299, 0.587, 0.114));
@@ -65,6 +65,16 @@ void main(){
   float violett = max(farbe.b - farbe.g, 0.0) * smoothstep(0.25, 0.6, hell);
   farbe.rgb += vec3(0.55, 0.15, 0.9) * violett * uGlimmen * (0.5 + 0.5 * sin(uTime * 1.3 + uv.x * 4.0));
 
+  // Lichtstrahlen: helle Schäfte im Bild schimmern langsam, als zöge Staub oder Nebel hindurch
+  vec2 sr = vec2(uv.x + uv.y * 0.55, uv.y);
+  float schaft = smoothstep(0.38, 0.8, fbm(vec2(sr.x * 6.0 + uTime * 0.04, uTime * 0.06 + sr.y * 0.5)));
+  farbe.rgb += farbe.rgb * schaft * smoothstep(0.22, 0.6, hell) * uStrahlen * (0.45 + 0.2 * sin(uTime * 0.5 + uv.x * 3.0));
+
+  // Blitze: bläuliche Magie im Bild zuckt in kurzen Stößen (nur an bereits blauen Stellen)
+  float blau = max(farbe.b - farbe.r, 0.0) * smoothstep(0.3, 0.65, hell);
+  float stoss = pow(hash(vec2(floor(uTime * 8.0), 7.0)), 5.0) + 0.2 * pow(0.5 + 0.5 * sin(uTime * 2.3), 3.0);
+  farbe.rgb += vec3(0.3, 0.6, 1.0) * blau * uBlitz * stoss * 1.3;
+
   // Geister-Flackern: kurze Helligkeitseinbrüche, Farbversatz und Rauschen
   float f = uFlicker * step(0.55, hash(vec2(floor(uTime * 24.0), 3.0)));
   farbe.rgb *= 1.0 - f * 0.55;
@@ -73,20 +83,22 @@ void main(){
 
   // Vignette
   float v = smoothstep(1.1, 0.3, distance(vUv, vec2(0.5)));
-  farbe.rgb *= mix(uVig - uDunkel * 0.2, 1.0, v);
+  // Herzschlag: Ränder ziehen sich im Doppelschlag kurz zu (Spannung)
+  float schlag = pow(0.5 + 0.5 * sin(uTime * 2.6), 8.0) + 0.6 * pow(0.5 + 0.5 * sin(uTime * 2.6 - 0.9), 8.0);
+  farbe.rgb *= mix(uVig - uDunkel * 0.2 - uPuls * schlag * 0.28, 1.0, v);
   // Abend und Nacht: dunkler, mehr Kontrast
   farbe.rgb = pow(max(farbe.rgb, 0.0), vec3(1.0 + uDunkel * 0.5)) * (1.0 - uDunkel * 0.12);
   gl_FragColor = vec4(farbe.rgb, 1.0);
 }`;
 
 const PVERT = `
-uniform float uTime, uGroesse;
+uniform float uTime, uGroesse, uRichtung, uSchwung, uTempo;
 uniform vec2 uMaus;
 attribute vec4 aWert; // x, y: Start, z: Tempo, w: Phase
 varying float vAlpha;
 void main(){
   float t = uTime * aWert.z + aWert.w * 20.0;
-  vec2 p = vec2(aWert.x + sin(t * 0.7 + aWert.w * 6.0) * 0.04, mod(aWert.y + t * 0.03, 1.2) - 0.1);
+  vec2 p = vec2(aWert.x + sin(t * 0.7 + aWert.w * 6.0) * uSchwung, mod(aWert.y + t * 0.03 * uRichtung * uTempo, 1.2) - 0.1);
   p += uMaus * (0.3 + aWert.z) * 0.02;
   vAlpha = (0.4 + 0.6 * sin(t * 2.0 + aWert.w * 30.0)) * smoothstep(0.0, 0.15, p.y) * smoothstep(1.1, 0.8, p.y);
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
@@ -101,6 +113,16 @@ void main(){
   float a = smoothstep(0.5, 0.0, d) * vAlpha;
   gl_FragColor = vec4(uFarbe * a, a);
 }`;
+
+// Partikelarten: Anzahl, Größe, Farbe, Richtung (1 steigt, -1 fällt), Schwung seitlich, Tempo, additiv leuchtend
+const PARTIKEL = {
+  glut:  { n: 90, groesse: 14, farbe: 0xffa24a, richtung: 1, schwung: 0.04, tempo: 1, additiv: true },    // Funken und Glut am Feuer
+  nebel: { n: 40, groesse: 90, farbe: 0x55607a, richtung: 1, schwung: 0.04, tempo: 1, additiv: true },    // Nebelschwaden
+  staub: { n: 60, groesse: 7, farbe: 0xb9b2c8, richtung: 1, schwung: 0.04, tempo: 1, additiv: true },     // Staub in kühlem Licht
+  licht: { n: 55, groesse: 7, farbe: 0xffd88a, richtung: 1, schwung: 0.03, tempo: 0.5, additiv: true },   // Goldene Staubkörner im Lichtschein
+  laub:  { n: 26, groesse: 15, farbe: 0xa8602a, richtung: -1, schwung: 0.07, tempo: 1.4, additiv: false }, // Fallendes Herbstlaub
+  geist: { n: 34, groesse: 46, farbe: 0x6a3aa0, richtung: 1, schwung: 0.06, tempo: 0.6, additiv: true },  // Violette Geisterschleier
+};
 
 /** Eine Bühne auf einem Canvas. Optionen: partikel ("glut" | "nebel" | "keine"), nebel (0 bis 1). */
 export class SzenenBuehne {
@@ -127,7 +149,7 @@ export class SzenenBuehne {
       uniforms: {
         uA: { value: this.leer }, uB: { value: this.leer }, uDA: { value: this.flach }, uDB: { value: this.flach },
         uMix: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }, uFlicker: { value: 0 },
-        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uGlimmen: { value: 0 }, uDunkel: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
+        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uVig: { value: 0.7 }, uGlimmen: { value: 0 }, uDunkel: { value: 0 }, uStrahlen: { value: 0 }, uBlitz: { value: 0 }, uPuls: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
     this.szene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
@@ -144,17 +166,21 @@ export class SzenenBuehne {
   _partikel(art) {
     if (this.punkte) { this.szene.remove(this.punkte); this.punkte.geometry.dispose(); this.punkte = null; this.pmat = null; }
     if (art === "keine") return;
-    const n = art === "nebel" ? 40 : art === "staub" ? 60 : 90;
+    const cfg = PARTIKEL[art];
+    if (!cfg) return;
+    const n = cfg.n;
     const werte = new Float32Array(n * 4);
     for (let i = 0; i < n; i++) werte.set([Math.random(), Math.random() * 1.2, 0.3 + Math.random() * 0.9, Math.random()], i * 4);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
     geo.setAttribute("aWert", new THREE.BufferAttribute(werte, 4));
     this.pmat = new THREE.ShaderMaterial({
-      vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthTest: false, blending: THREE.AdditiveBlending,
+      vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthTest: false,
+      blending: cfg.additiv ? THREE.AdditiveBlending : THREE.NormalBlending,
       uniforms: {
-        uTime: { value: 0 }, uMaus: { value: this.maus }, uGroesse: { value: art === "nebel" ? 90 : art === "staub" ? 7 : 14 },
-        uFarbe: { value: new THREE.Color(art === "nebel" ? 0x55607a : art === "staub" ? 0xb9b2c8 : 0xffa24a) },
+        uTime: { value: 0 }, uMaus: { value: this.maus }, uGroesse: { value: cfg.groesse },
+        uRichtung: { value: cfg.richtung }, uSchwung: { value: cfg.schwung }, uTempo: { value: cfg.tempo },
+        uFarbe: { value: new THREE.Color(cfg.farbe) },
       },
     });
     this.punkte = new THREE.Points(geo, this.pmat);
@@ -189,7 +215,8 @@ export class SzenenBuehne {
   async zeige(id, sofort = false, profil = {}) {
     const { bild, tiefe } = await this._laden(id);
     const u = this.mat.uniforms;
-    // Profil je Szene: partikel ("glut" | "nebel" | "staub" | "keine"), nebel, wind, feuer (je 0 bis 1)
+    // Profil je Szene: partikel ("glut" | "nebel" | "staub" | "licht" | "laub" | "geist" | "keine"),
+    // nebel, feuer, glimmen, strahlen (Lichtschäfte), blitz (blaue Magie), puls (Herzschlag) je 0 bis 1
     this._partikel(profil.partikel ?? "keine");
     u.uNebel.value = profil.nebel ?? 0.6;
     u.uWind.value = profil.wind ?? 1;
@@ -199,6 +226,9 @@ export class SzenenBuehne {
     u.uVig.value = profil.vignette ?? 0.7;
     u.uGlimmen.value = profil.glimmen ?? 0;
     u.uDunkel.value = profil.dunkel ?? 0;
+    u.uStrahlen.value = profil.strahlen ?? 0;
+    u.uBlitz.value = profil.blitz ?? 0;
+    u.uPuls.value = profil.puls ?? 0;
     if (sofort || (this.mix === 0 && u.uA.value === this.leer)) {
       u.uA.value = bild; u.uDA.value = tiefe; this.mix = this.ziel = 0;
       return;
