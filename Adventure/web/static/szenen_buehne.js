@@ -1,4 +1,4 @@
-// Szenenbühne mit Three.js: Tiefen-Parallax (2,5D), Überblendung, langsamer Zoom, Nebel, Vignette, Filmkorn,
+// Szenenbühne mit Three.js: Tiefen-Parallax (2,5D), Überblendung, langsamer Zoom, Nebel, Vignette,
 // Glühen heller Stellen, Flackern bei Geister-Momenten und Partikel (Glühwürmchen, Funken).
 // Ohne Tiefenkarte (img/tiefe/<bild>.jpg) bleiben alle Effekte außer dem Parallax aktiv.
 import * as THREE from "/static/vendor/three.module.min.js";
@@ -52,10 +52,9 @@ void main(){
   farbe.r += f * 0.05 * hash(uv * 40.0 + uTime);
   farbe.b += f * 0.08;
 
-  // Vignette und Filmkorn
+  // Vignette
   float v = smoothstep(0.95, 0.25, distance(vUv, vec2(0.5)));
   farbe.rgb *= mix(0.35, 1.0, v);
-  farbe.rgb += (hash(vUv * uRes + fract(uTime) * 100.0) - 0.5) * 0.07;
   gl_FragColor = vec4(farbe.rgb, 1.0);
 }`;
 
