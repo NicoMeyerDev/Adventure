@@ -57,8 +57,8 @@ void main(){
   farbe.b += f * 0.08;
 
   // Vignette
-  float v = smoothstep(0.95, 0.25, distance(vUv, vec2(0.5)));
-  farbe.rgb *= mix(0.35, 1.0, v);
+  float v = smoothstep(1.1, 0.3, distance(vUv, vec2(0.5)));
+  farbe.rgb *= mix(0.7, 1.0, v);
   gl_FragColor = vec4(farbe.rgb, 1.0);
 }`;
 
