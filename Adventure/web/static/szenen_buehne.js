@@ -23,8 +23,8 @@ float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a *
 
 vec4 szene(sampler2D bild, sampler2D tiefe, vec2 uv, out float h){
   h = texture2D(tiefe, uv).r;
-  vec2 wind = vec2(sin(uTime * 0.9 + uv.y * 6.0) + 0.5 * sin(uTime * 1.7 + uv.x * 9.0), 0.4 * sin(uTime * 1.3 + uv.x * 7.0)) * 0.0045 * uWind * (0.3 + h);
-  vec2 versatz = uMaus * (h - 0.4) * 0.05 + wind;
+  vec2 wind = vec2(sin(uTime * 0.9 + uv.y * 6.0) + 0.5 * sin(uTime * 1.7 + uv.x * 9.0), 0.4 * sin(uTime * 1.3 + uv.x * 7.0)) * 0.0 * uWind * (0.3 + h);
+  vec2 versatz = uMaus * (h - 0.4) * 0.0 + wind;
   vec2 q = uv + versatz;
   h = texture2D(tiefe, q).r;
   return texture2D(bild, q);
@@ -198,7 +198,7 @@ export class SzenenBuehne {
     const t = (jetzt - this.start) / 1000;
     const u = this.mat.uniforms;
     const still = !this.zuletztBewegt || jetzt - this.zuletztBewegt > 2500;
-    if (still && !this.ruhig) this.zielMaus.set(Math.sin(t * 0.3) * 0.9, Math.cos(t * 0.21) * 0.4); // sanftes Schwanken
+    
     this.maus.lerp(this.zielMaus, 0.04);
     if (this.mix !== this.ziel) {
       this.mix += Math.sign(this.ziel - this.mix) * Math.min(Math.abs(this.ziel - this.mix), 1 / (this.dauer * 60));
@@ -206,7 +206,7 @@ export class SzenenBuehne {
     }
     u.uMix.value = this.mix;
     u.uTime.value = this.ruhig ? 0 : t;
-    u.uZoom.value = this.ruhig ? 1.04 : 1.08 + 0.04 * Math.sin(t * 0.1);
+    u.uZoom.value = 1.0; // Bild bleibt ruhig, nur Nebel, Partikel und Licht bewegen sich
     u.uFlicker.value = jetzt < this.flackernBis ? 1 : 0;
     if (this.pmat) this.pmat.uniforms.uTime.value = this.ruhig ? 0 : t;
     this.renderer.render(this.szene, this.kamera);
