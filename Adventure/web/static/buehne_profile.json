@@ -262,5 +262,149 @@
   "nebel": 0.1,
   "feuer": 1,
   "wind": 0
+ },
+ "ruine": {
+  "partikel": "nebel",
+  "nebel": 0.9,
+  "feuer": 0.5,
+  "wind": 0
+ },
+ "ruine_viadukt": {
+  "partikel": "nebel",
+  "nebel": 0.9,
+  "feuer": 0.5,
+  "wind": 0
+ },
+ "ruine_tor": {
+  "partikel": "nebel",
+  "nebel": 0.7,
+  "feuer": 0.8,
+  "wind": 0
+ },
+ "ruine_hof": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.7,
+  "wind": 0
+ },
+ "ruine_hof_bildnis": {
+  "partikel": "staub",
+  "nebel": 0.2,
+  "feuer": 1,
+  "wind": 0
+ },
+ "ruine_hof_tagebuch": {
+  "partikel": "staub",
+  "nebel": 0.4,
+  "feuer": 0.5,
+  "wind": 0
+ },
+ "ruine_hof_kammer": {
+  "partikel": "staub",
+  "nebel": 0.1,
+  "feuer": 1,
+  "wind": 0
+ },
+ "ruine_hallen": {
+  "partikel": "nebel",
+  "nebel": 0.7,
+  "feuer": 0.3,
+  "wind": 0
+ },
+ "ruine_hallen_knappe": {
+  "partikel": "nebel",
+  "nebel": 0.8,
+  "feuer": 0.3,
+  "wind": 0
+ },
+ "ruine_general": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.5,
+  "wind": 0
+ },
+ "ruine_general_bekehrt": {
+  "partikel": "staub",
+  "nebel": 0.5,
+  "feuer": 0.4,
+  "wind": 0
+ },
+ "ruine_general_tot": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.4,
+  "wind": 0
+ },
+ "ruine_ruhe": {
+  "partikel": "staub",
+  "nebel": 0.4,
+  "feuer": 0.6,
+  "wind": 0
+ },
+ "ruine_ruhe_ritter": {
+  "partikel": "staub",
+  "nebel": 0.5,
+  "feuer": 0.5,
+  "wind": 0
+ },
+ "ruine_thron": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.8,
+  "wind": 0
+ },
+ "ruine_thron_lich": {
+  "partikel": "nebel",
+  "nebel": 0.7,
+  "feuer": 0.6,
+  "wind": 0
+ },
+ "ruine_thron_daemon": {
+  "partikel": "nebel",
+  "nebel": 0.7,
+  "feuer": 0.6,
+  "wind": 0
+ },
+ "ruine_thron_bruch": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.6,
+  "wind": 0
+ },
+ "ruine_kerker": {
+  "partikel": "staub",
+  "nebel": 0.3,
+  "feuer": 0.8,
+  "wind": 0
+ },
+ "ruine_kerker_siegel": {
+  "partikel": "staub",
+  "nebel": 0.2,
+  "feuer": 0.3,
+  "wind": 0
+ },
+ "ruine_knappe_bleibt": {
+  "partikel": "nebel",
+  "nebel": 0.5,
+  "feuer": 0.6,
+  "wind": 0
+ },
+ "ruine_knappe_weg": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.8,
+  "wind": 0
+ },
+ "ruine_epilog": {
+  "partikel": "nebel",
+  "nebel": 0.8,
+  "feuer": 0,
+  "wind": 0
+ },
+ "ruine_ende_flucht": {
+  "partikel": "nebel",
+  "nebel": 0.6,
+  "feuer": 0.8,
+  "wind": 0
  }
 }
