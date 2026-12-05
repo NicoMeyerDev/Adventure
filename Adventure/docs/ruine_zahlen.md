@@ -102,8 +102,14 @@ Jede Klasse öffnet mindestens eine Szene. Ohne sie bleibt die Szene lösbar, nu
 5. `plaetze: +1` pro Spieler (aus dem Kampfentwurf) und der Werkzeug-Bonus beim Würfeln.
 6. **Rast-Szene** mit Reset der Ultimates.
 
-## Offene Entscheidungen für Nico
-1. **Eine Rast** nach dem General (Vorschlag) oder zusätzlich im Hof?
-2. **Der Ruf am Tor:** Darf der Knappe weggehen (Risiko der Mitnahme), oder soll er immer bleiben?
-3. **Beistand des Generals** (lenkt Treffer um, Dämon −1) gegen **1 Heiltrank je Spieler**: Sind beide gleich viel wert?
-4. **Boss ohne Flucht:** Phase 1 und 3 enden nach 5 Runden mit `ruine_ende_flucht`. Ist das zu hart für Gruppen mit 1 bis 2 Spielern?
+## Entschieden (Nico, 05.12.2026)
+1. **Rast:** Zusätzlich eine freiwillige, kostenlose Rast im Lager nach dem Wolfskampf (`lager_rast`, einmalig, Wirkung `rast` wie in Abschnitt 7). In der Ruine gibt es genau eine Rast, nach dem General.
+2. **Knappe am Tor:** Er darf dem Ruf folgen (Fehlschlag der leichten Willensprobe). Er geht verloren, kein Wappenring, und kehrt in den Hallen als Geisterdiener zurück (Szene `ruine_hallen_knappe`). Die Spieler sterben dabei nie.
+3. **Boss-Limit:** Je Boss-Phase 7 Runden bei 1 bis 2 Spielern, 6 bei 3 bis 4, 5 bei 5 Spielern. Danach `ruine_ende_flucht`.
+4. **General:** Der Knappe erkennt ihn, der Wappenring ist der Schlüssel zum Bekehren.
+5. **Schwierigkeit:** Eine Stufe für den ersten Durchgang, Schwierigkeitsgrade später.
+6. **Teilerfolg beim Bekehren:** Nur der umgelenkte Treffer pro Runde, nicht die Schutzstufe −1 (`general_beistand_halb`). Erfolg gibt beides (`general_beistand`).
+
+## Abweichungen vom Entwurf (Stand Code)
+- **Der Ruf im Thronsaal** läuft vorerst als Gruppenprobe (Willen, normal), weil "Gefahr für alle" (jeder würfelt) im Code noch fehlt. Misserfolg: 1 Leben für alle.
+- **Ultimates** gibt es im Code noch nicht, die Rast setzt sie später zurück.
