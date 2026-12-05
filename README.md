@@ -1,121 +1,94 @@
-🕯️ Schattenmondtal – A Narrative Text Adventure
+# 🕯️ Schattenmondtal
 
-Schattenmondtal ist ein atmosphärisches, erzählerisch fokussiertes Text-Adventure im Dark-Fantasy-Setting.
-Spieler schlüpfen in die Rollen einer kleinen Gruppe von Abenteurern, die im Auftrag der Krone ein mysteriöses Tal erkunden sollen – ein Ort, aus dem kaum jemand unverändert zurückkehrt.
+Schattenmondtal ist ein Dark-Fantasy-Text-Adventure im Stil von DnD, gespielt allein oder mit bis zu 5 Spielern. Eine Partie dauert 60 bis 90 Minuten. Die Gruppe erkundet im Auftrag der Krone ein mysteriöses Tal, trifft Entscheidungen mit Folgen und stellt sich am Ende dem, was auf dem Berg wartet.
 
-Das Spiel verbindet klassisches Text-Adventure, Rollenspiel-Elemente und eine klare narrative Struktur mit Entscheidungen, Zufallselementen und klassenbasierten Fähigkeiten.
+Das Spiel läuft als Web-App (PWA) im Browser, mit Bild, Erzählerstimme und einem 3D-Würfel. Der Fokus liegt auf Atmosphäre, Spannung und der Bedeutung von Entscheidungen, nicht auf Loot.
 
-🎯 Ziel des Projekts
+## 🧩 Spielprinzip
 
-Dieses Projekt verfolgt mehrere Ziele:
+- **Gemeinsam am Tisch oder online:** Im Modus "online" spielt jeder am eigenen Gerät. Im Modus "lokal" zeigt ein Laptop oder TV die Szene (`/table`) und die Handys sind die Controller.
+- **Abstimmen:** Vor jeder Entscheidung spricht sich die Gruppe ab, dann wählt jeder verdeckt. Die Mehrheit gewinnt, bei Gleichstand zählt die Wahl des Hosts.
+- **Würfeln:** Proben laufen mit W20 + bestem Bonus der Gruppe gegen eine Schwierigkeit. Ein Teilerfolg gelingt mit Preis. Werkzeuge im Beutel geben +2 und verbrauchen sich.
+- **Kämpfe:** Jeder wählt pro Runde verdeckt eine Aktion (Autoangriff, Aktive, Trank oder Ultimate). Wer am Boden liegt, setzt aus. Niemand stirbt, wer verliert, kommt später wieder zu sich.
+- **Privater Status:** Leben, Ressource und Inventar sieht nur der Spieler selbst.
+- **Rast:** An bestimmten Stellen kann die Gruppe rasten und Leben, Ressourcen und Ultimates auffüllen.
 
-Entwicklung eines interaktiven Story-Systems in Python
+## 🧙 Klassen
 
-Strukturierung von Spiel-Logik (Zustände, Entscheidungen, Schleifen, Zufall)
+Jede Klasse darf nur einmal pro Gruppe vorkommen. Welche Klassen gut zusammenpassen, sollen die Spieler selbst herausfinden.
 
-Trennung von Erzählung, Mechanik und Spielerinteraktion
+| Klasse | Kurzbeschreibung |
+|---|---|
+| Krieger | Kämpfer, der austeilt und Schmerz aushält |
+| Dieb | Schatten, flinke Finger und der Stich im Rücken |
+| Zauberer | Bannt Gegner, liest Runen und zaubert Brot aus dem Nichts |
+| Priester | Heilung, Schutz und geistige Stärke |
+| Waldläufer | Instinkt, Wahrnehmung, Fallen und Distanz |
+| Unterstützer | Taktik, Verstärkung und Hilfsmittel |
+| Hexenjäger | Düsterer Jäger von Wesen, die nicht sterben wollen |
+| Beschwörer | Ruft Wesen von der Schwelle |
+| Bollwerk | Hält Gegner auf sich und schützt die Gruppe |
 
-Aufbau eines erweiterbaren Grundsystems für weitere Kapitel, Klassen und Szenarien
+Die genauen Fähigkeiten stehen in `data/classes.json`, die Wirkung im Kampf in `data/kampf_aktionen.json`.
 
-Gleichzeitig ist es ein bewusst kreatives Projekt:
-Nicht alles entsteht aus Effizienz – manches einfach aus Lust am Erzählen.
+## 🗺️ Aufbau der Geschichte
 
-🧩 Spielprinzip
+1. Einleitung vor den Toren der Hauptstadt
+2. Befragung der Rückkehrer
+3. Aufbruch, Kreuzung, Händler, Dorf, Brücke und Mittelweg
+4. Das verlassene Lager mit der Lichtung und dem Knappen
+5. Die Ruine auf dem Berg: Aufstieg, Burghof, Hallen, Geistergeneral, Thronsaal und Kerker
+6. Epilog
 
-Das Spiel läuft im Terminal
+Die Szenen liegen als Daten (JSON) in `data/szenen/`, nicht im Code. Jede Szene hat Text, Optionen, Folgen, Bild-ID und Ton-ID.
 
-Die Geschichte ist in Kapitel und Szenen unterteilt
+## 🚀 Installieren und starten
 
-Spieler treffen Entscheidungen durch Texteingaben
+Voraussetzung: Python 3.10 oder neuer.
 
-Zufall (Würfe) beeinflusst den Ausgang bestimmter Situationen
+```bash
+cd Adventure
+pip install -r requirements.txt
+uvicorn web.app:app --reload
+```
 
-Klassen verleihen passive Effekte und aktive Fähigkeiten
+Danach im Browser `http://localhost:8000` öffnen. Für den lokalen Modus öffnet der Laptop oder TV `http://localhost:8000/table`.
 
-Nicht jede Entscheidung führt sofort zu Erfolg oder Misserfolg – oft nur zu Konsequenzen
+**Entwickler-Szenentest:** In `web/app.py` und `web/static/app.js` steht `DEV_SZENEN = true`. Dann gibt es einen Button zum Testen einzelner Szenen mit frei wählbaren Merkpunkten. Vor einem Spielabend auf `false` setzen.
 
-Der Fokus liegt nicht auf Zahlen oder Loot, sondern auf:
+**Tests:**
 
-Atmosphäre
+```bash
+cd Adventure
+python -m unittest discover -s tests
+python tests/sim_ruine.py   # Balance-Simulation der Ruine
+```
 
-Spannung
+## 📁 Ordnerstruktur
 
-Bedeutung von Entscheidungen
+```
+Adventure/
+├── engine/    Spiellogik: Würfel, Proben, Kampf
+├── story/     frühere Erzählung (Terminal-Version), Stilleitfaden
+├── data/      Klassen, Items, Gegner, Szenen (JSON)
+├── web/       Server (FastAPI), Räume, Status, Proben und Frontend (web/static)
+├── utils/     Hilfsfunktionen
+├── docs/      Regeln und Zahlen je Kapitel (Mechanik)
+├── assets/    Bild- und Tonprompts für Szenen und Erzähler
+├── tests/     automatische Tests und Balance-Simulation
+└── agents/    Rollen-Dateien der Agenten
+```
 
-🧙 Klassen
+Die Regeln stehen in `docs/regeln_kurz.md`, die Zahlen je Kapitel in den übrigen Dateien in `docs/`.
 
-Jeder Charakter gehört einer Klasse an, die das Spielgeschehen beeinflusst:
+## 🤝 Zusammenarbeit
 
-Krieger – Schmerz, Standhaftigkeit, Schutz der Gruppe
+Das Projekt entsteht mit mehreren Rollen (Agenten): Code, Reviewer, Story, Git, Klassen, Mechanik und Todo. Jede hält sich an ihre Grenzen, die Regeln stehen in `CLAUDE.md` und `agents/`. Gemergt wird ausschließlich von Nico, jede Aufgabe hat einen eigenen Branch.
 
-Magier – Magie, Kontrolle, arkane Macht
+## 🔭 Ausblick
 
-Dieb – Heimlichkeit, Täuschung, gezielte Angriffe
-
-Priester – Schutz, Heilung, geistige Stärke
-
-Waldläufer – Instinkt, Wahrnehmung, Fallen & Distanz
-
-Klassen werden erzählerisch eingeführt und entfalten ihre volle Wirkung erst im Verlauf der Geschichte.
-
-🗺️ Aufbau der Geschichte (aktuell)
-
-Intro – Auftrag, Welt, Stimmung
-
-Kapitel 1 – Befragung der Rückkehrer
-
-Kapitel 2 – Aufbruch & Kreuzung (Dorf, Brücke, Tierpfad)
-
-Kapitel 3 – Das verlassene Lager
-
-Kapitel 4–6 – Gefahren, Fähigkeiten, Finale (in Arbeit)
-
-Die Struktur ist bewusst modular, um spätere Erweiterungen zu ermöglichen.
-
-🛠️ Technische Umsetzung
-
-Sprache: Python
-
-Eingabe: Terminal (CLI)
-
-Konzepte:
-
-Kontrollstrukturen (if/elif/else)
-
-Schleifen (while)
-
-Zufall (random)
-
-Zustandslogik (Kapitel, Szenen)
-
-Funktionen zur Validierung von Eingaben
-
-Das Projekt ist bewusst ohne externe Libraries gehalten, um die Kernlogik transparent zu halten.
-
-🖼️ Immersion
-
-Zur Unterstützung der Erzählung werden optional genutzt:
-
-Szenenbilder (z. B. Stadt, Wald, Lager, Räume)
-
-Klassenkarten im einheitlichen Stil
-
-Erzählertexte für Gruppenrunden
-
-Diese Elemente sind optional und dienen der Vorstellungskraft – nicht als Ersatz.
-
-🚀 Ausblick
-
-Geplant sind:
-
-Ausbau der Kapitel 4–6
-
-Feinschliff des Kampfsystems
-
-Weitere Klassenkarten
-
-Optionale Sound-/Ambience-Elemente
-
-Saubere Trennung von Story & Engine
-
-Langfristig könnte daraus ein vollwertiges narratives System entstehen – oder die Grundlage für ein größeres Projekt.
+- Bilder und Erzählerton für die neuen Szenen
+- Klassenkarten im einheitlichen Stil
+- Schwierigkeitsgrade
+- Tisch-Ansicht für den Kampf
+- Fortsetzung der Geschichte nach der Ruine
