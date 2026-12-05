@@ -46,7 +46,7 @@
   "wind": 0
  },
  "befragung_abstieg": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.4,
   "feuer": 0.8,
   "wind": 0
@@ -58,7 +58,7 @@
   "wind": 0
  },
  "befragung_raum": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.3,
   "feuer": 0.8,
   "wind": 0
@@ -70,13 +70,13 @@
   "wind": 0
  },
  "befragung_tor": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.4,
   "feuer": 0.8,
   "wind": 0
  },
  "befragung_zitternder": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.2,
   "feuer": 0.3,
   "wind": 0
@@ -100,7 +100,7 @@
   "wind": 0
  },
  "einleitung": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.4,
   "feuer": 0.8,
   "wind": 0
@@ -218,7 +218,7 @@
   "hell": 1.4
  },
  "stadt_abschied": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.25,
   "feuer": 0.3,
   "wind": 0
@@ -256,31 +256,25 @@
   "hell": 1.4
  },
  "stadt_kirche": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
   "wind": 0
  },
  "stadt_pastor_blut": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
   "wind": 0
  },
  "stadt_pastor_segen": {
-  "partikel": "staub",
-  "nebel": 0.1,
-  "feuer": 1,
-  "wind": 0
- },
- "stadt_kutscher": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
   "wind": 0
  },
  "stadt_tisch": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
   "wind": 0
@@ -310,19 +304,19 @@
   "wind": 0
  },
  "ruine_hof_bildnis": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.2,
   "feuer": 1,
   "wind": 0
  },
  "ruine_hof_tagebuch": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.4,
   "feuer": 0.5,
   "wind": 0
  },
  "ruine_hof_kammer": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.1,
   "feuer": 1,
   "wind": 0
@@ -346,7 +340,7 @@
   "wind": 0
  },
  "ruine_general_bekehrt": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.4,
   "wind": 0
@@ -358,13 +352,13 @@
   "wind": 0
  },
  "ruine_ruhe": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.4,
   "feuer": 0.6,
   "wind": 0
  },
  "ruine_ruhe_ritter": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.5,
   "feuer": 0.5,
   "wind": 0
@@ -394,13 +388,13 @@
   "wind": 0
  },
  "ruine_kerker": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.3,
   "feuer": 0.4,
   "wind": 0
  },
  "ruine_kerker_siegel": {
-  "partikel": "staub",
+  "partikel": "keine",
   "nebel": 0.2,
   "feuer": 0.3,
   "wind": 0
