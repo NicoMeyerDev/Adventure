@@ -8,9 +8,13 @@ import random
 from pathlib import Path
 
 from engine.checks import DC_TABLE, check
+from web.status import ITEMS
 
 PROBEN_PFAD = Path(__file__).resolve().parent.parent / "data" / "proben.json"
-BONI = json.loads(PROBEN_PFAD.read_text(encoding="utf-8"))["boni"]
+_PROBEN = json.loads(PROBEN_PFAD.read_text(encoding="utf-8"))
+BONI = _PROBEN["boni"]
+WERKZEUG_ARTEN = _PROBEN.get("werkzeug_arten", {})  # Probenart -> Art, auf die Werkzeuge passen
+STUFEN = ["trivial", "leicht", "normal", "schwer", "sehr_schwer", "extrem", "aussichtslos"]
 DAUER_KURZ = 1500   # ms, normale Probe
 DAUER_LANG = 3500   # ms, wichtige Entscheidung (spannender)
 
@@ -18,6 +22,25 @@ DAUER_LANG = 3500   # ms, wichtige Entscheidung (spannender)
 def bonus_fuer(art: str, klasse: str | None) -> int:
     """Klassenbonus auf eine Probenart (0, wenn die Klasse keinen hat)."""
     return BONI.get(art, {}).get(klasse or "", 0)
+
+
+def schwierigkeit_senken(schwierigkeit: str, flags: list[str], senkt_bei: list[str]) -> str:
+    """Senkt die Schwierigkeit um eine Stufe je gesetztem Merkpunkt aus senkt_bei (nie unter "leicht")."""
+    schritte = sum(1 for f in senkt_bei if f in flags)
+    if schritte == 0 or schwierigkeit not in STUFEN:
+        return schwierigkeit
+    return STUFEN[max(STUFEN.index("leicht"), STUFEN.index(schwierigkeit) - schritte)]
+
+
+def werkzeug_fuer(art: str, spieler: list) -> tuple | None:
+    """Sucht das erste passende Werkzeug mit Bonus im Beutel der Spieler: (Spieler, Platz, Item-ID) oder None."""
+    ziel = WERKZEUG_ARTEN.get(art, art)
+    for p in spieler:
+        for platz, item_id in enumerate((p.status or {}).get("inventar", [])):
+            item = ITEMS.get(item_id, {})
+            if item.get("art") == "werkzeug" and item.get("probe") == ziel:
+                return p, platz, item_id
+    return None
 
 
 def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
@@ -31,6 +54,7 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
     kandidaten = [p for p in room.players.values() if p.socket is not None and p.klasse]
     if not kandidaten or definition.get("schwierigkeit") not in DC_TABLE:
         return None
+    schwierigkeit = schwierigkeit_senken(definition["schwierigkeit"], room.flags, definition.get("senkt_bei", []))
     art = definition["art"]
     modus = definition.get("modus", "gruppe")
     if modus == "einzel":
@@ -41,18 +65,36 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
         beste = max(kandidaten, key=lambda p: bonus_fuer(art, p.klasse))
         bonus = bonus_fuer(art, beste.klasse)
         bonus_von = beste.klasse if bonus else None
+    # Werkzeug: Der höchste Bonus zählt (nicht addiert). Es wird nur verbraucht, wenn es wirklich hilft.
+    werkzeug = werkzeug_fuer(art, [wer] if modus == "einzel" else kandidaten)
+    werkzeug_name = None
+    if werkzeug and ITEMS[werkzeug[2]].get("bonus", 0) > bonus:
+        bonus, bonus_von = ITEMS[werkzeug[2]]["bonus"], None
+        werkzeug_name = ITEMS[werkzeug[2]]["name"]
+    else:
+        werkzeug = None
     return {
         "id": probe_id, "art": art, "modus": modus, "status": "wartet",
-        "dc": DC_TABLE[definition["schwierigkeit"]],
+        "dc": DC_TABLE[schwierigkeit], "werkzeug": werkzeug_name, "_werkzeug": werkzeug,
         "wer": wer.name, "wer_id": wer.id, "klasse": wer.klasse, "bonus_von": bonus_von,
         "dauer": DAUER_LANG if definition.get("wichtig") else DAUER_KURZ,
-        "_schwierigkeit": definition["schwierigkeit"], "_bonus": bonus,
+        "_schwierigkeit": schwierigkeit, "_bonus": bonus,
         "_ziele": definition["ziele"],
     }
 
 
 def probe_wuerfeln(probe: dict) -> None:
-    """Würfelt die vorbereitete Probe und trägt das Ergebnis ein (Status "gewuerfelt")."""
+    """Würfelt die vorbereitete Probe und trägt das Ergebnis ein (Status "gewuerfelt").
+
+    Ein genutztes Werkzeug verbraucht sich dabei (einmalig, siehe item.json).
+    """
+    werkzeug = probe.get("_werkzeug")
+    if werkzeug:
+        spieler, platz, item_id = werkzeug
+        inventar = spieler.status["inventar"]
+        if platz < len(inventar) and inventar[platz] == item_id:
+            inventar.pop(platz)
+            spieler.meldungen.append(f"{ITEMS[item_id]['name']} wurde verbraucht.")
     ergebnis = check(probe["_schwierigkeit"], bonus=probe["_bonus"])
     ziele = probe["_ziele"]
     probe.update({

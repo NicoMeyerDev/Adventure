@@ -317,6 +317,7 @@ function narrate(para, done) {
 const PROBEN_NAMEN = {
   wahrnehmung: "Wahrnehmung", geschick: "Geschick", wissen: "Wissen", willenskraft: "Willenskraft",
   taktik: "Taktik", sphaeren: "Sphären", standhalten: "Standhalten",
+  kraft: "Kraft", bekehren: "Überzeugen", ruf: "Willenskraft",
 };
 const URTEILE = { success: "Erfolg", partial: "Teilerfolg", fail: "Fehlschlag" };
 
@@ -379,7 +380,8 @@ function showDice(probe) {
     d20.setAttribute("aria-label", "W20");
     diceStop();
     diceRuhe();
-    const bonus = probe.bonus_von ? ` · Bonus durch den ${probe.bonus_von}` : "";
+    const bonus = probe.bonus_von ? ` · Bonus durch den ${probe.bonus_von}`
+      : probe.werkzeug ? ` · Bonus durch ${probe.werkzeug}` : "";
     $("dice-kopf").textContent =
       `${probe.wer} würfelt auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}${bonus}`;
   }
