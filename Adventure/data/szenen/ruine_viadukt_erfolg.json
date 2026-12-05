@@ -1,16 +1,16 @@
 {
   "id": "ruine_viadukt_erfolg",
-  "titel": "Über die Bögen",
+  "titel": "Der Aufstieg",
   "bild": "ruine_viadukt",
   "absaetze": [
     {
-      "text": "Ihr geht Schritt für Schritt, und der Stein hält. Unter euch ruft der Nebel, aber ihr antwortet nicht.",
-      "sprechtext": "Ihr geht Schritt für Schritt, und der Stein hält. Unter euch ruft der Nebel, aber ihr antwortet nicht.",
+      "text": "Ihr setzt Schritt für Schritt auf den nassen Stein, und er hält. Aus dem Nebel ruft etwas, aber ihr antwortet nicht.",
+      "sprechtext": "Ihr setzt Schritt für Schritt auf den nassen Stein, und er hält. Aus dem Nebel ruft etwas, aber ihr antwortet nicht.",
       "ton": "ruine_viadukt_erfolg_01"
     },
     {
-      "text": "Auf der anderen Seite steht ihr schwer atmend im Gras, und niemand lacht.",
-      "sprechtext": "Auf der anderen Seite steht ihr schwer atmend im Gras, und niemand lacht.",
+      "text": "Am Torbogen steht ihr schwer atmend, und niemand lacht.",
+      "sprechtext": "Am Torbogen steht ihr schwer atmend, und niemand lacht.",
       "ton": "ruine_viadukt_erfolg_02"
     }
   ],

@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_viadukt_fehl_01
-Der Bogen gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.
+Der Hang gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.
 
 2. ruine_viadukt_fehl_02
 Ihr müsst einen Umweg über Geröll und Dornen nehmen. Als ihr oben ankommt, blutet jeder von euch irgendwo.

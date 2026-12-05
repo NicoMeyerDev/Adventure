@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_viadukt_teil_01
-Ein Stein bricht unter dem ersten Fuß weg und poltert in die Tiefe, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.
+Ein Stein bricht unter dem ersten Fuß weg und poltert den Hang hinab, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.
 
 2. ruine_viadukt_teil_02
-Es kostet euch Haut und Atem, doch ihr kommt hinüber.
+Es kostet euch Haut und Atem, doch ihr kommt hinauf.

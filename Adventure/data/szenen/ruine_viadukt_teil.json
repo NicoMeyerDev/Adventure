@@ -4,13 +4,13 @@
   "bild": "ruine_viadukt",
   "absaetze": [
     {
-      "text": "Ein Stein bricht unter dem ersten Fuß weg und poltert in die Tiefe, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.",
-      "sprechtext": "Ein Stein bricht unter dem ersten Fuß weg und poltert in die Tiefe, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.",
+      "text": "Ein Stein bricht unter dem ersten Fuß weg und poltert den Hang hinab, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.",
+      "sprechtext": "Ein Stein bricht unter dem ersten Fuß weg und poltert den Hang hinab, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.",
       "ton": "ruine_viadukt_teil_01"
     },
     {
-      "text": "Es kostet euch Haut und Atem, doch ihr kommt hinüber.",
-      "sprechtext": "Es kostet euch Haut und Atem, doch ihr kommt hinüber.",
+      "text": "Es kostet euch Haut und Atem, doch ihr kommt hinauf.",
+      "sprechtext": "Es kostet euch Haut und Atem, doch ihr kommt hinauf.",
       "ton": "ruine_viadukt_teil_02"
     }
   ],

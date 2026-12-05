@@ -9,8 +9,8 @@
       "ton": "ruine_01"
     },
     {
-      "text": "Der Weg führt über ein Tal, das ein uraltes Viadukt überspannt. Seine Bögen sind gesprungen, die Brüstung ist fort, und der Nebel darunter bewegt sich wie Wasser.",
-      "sprechtext": "Der Weg führt über ein Tal, das ein uraltes Viadukt überspannt. Seine Bögen sind gesprungen, die Brüstung ist fort, und der Nebel darunter bewegt sich wie Wasser.",
+      "text": "Der Pfad windet sich zwischen morschen Zäunen den Hang hinauf, nass und glitschig vom Nebel. Zwei Feuerschalen glimmen am zerfallenen Torbogen vor euch, und dahinter zeichnet sich im Dunst ein uraltes Viadukt ab, dessen Bögen längst gesprungen sind.",
+      "sprechtext": "Der Pfad windet sich zwischen morschen Zäunen den Hang hinauf, nass und glitschig vom Nebel. Zwei Feuerschalen glimmen am zerfallenen Torbogen vor euch, und dahinter zeichnet sich im Dunst ein uraltes Viadukt ab, dessen Bögen längst gesprungen sind.",
       "ton": "ruine_02"
     },
     {
@@ -24,11 +24,11 @@
       "ton": "ruine_04"
     }
   ],
-  "gruppenhinweis": "Sprecht euch ab: Der Weg führt über das Viadukt. Wer geht voran, und wer sichert? Werkzeuge helfen, wenn ihr welche dabeihabt.",
+  "gruppenhinweis": "Sprecht euch ab: Der Pfad ist steil, nass und von Nebel verhüllt. Wer geht voran, und wer sichert die anderen? Werkzeuge helfen, wenn ihr welche dabeihabt.",
   "optionen": [
     {
       "id": "viadukt",
-      "text": "Das Viadukt betreten",
+      "text": "Den Pfad hinaufsteigen",
       "ziel": "ruine_viadukt_erfolg",
       "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
       "probe": {

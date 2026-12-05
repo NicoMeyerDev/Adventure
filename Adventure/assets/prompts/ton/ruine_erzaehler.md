@@ -13,7 +13,7 @@
 Der Wald lichtet sich, und der Berg steht plötzlich da, als wäre er die ganze Zeit hinter euch gewachsen. Auf seinem Gipfel ragt eine Burg in den Himmel, zerklüftet und schwarz, und in ihren Fenstern liegt ein violettes Leuchten, das nicht flackert.
 
 2. ruine_02
-Der Weg führt über ein Tal, das ein uraltes Viadukt überspannt. Seine Bögen sind gesprungen, die Brüstung ist fort, und der Nebel darunter bewegt sich wie Wasser.
+Der Pfad windet sich zwischen morschen Zäunen den Hang hinauf, nass und glitschig vom Nebel. Zwei Feuerschalen glimmen am zerfallenen Torbogen vor euch, und dahinter zeichnet sich im Dunst ein uraltes Viadukt ab, dessen Bögen längst gesprungen sind.
 
 3. ruine_03
 An einem Pfosten am Wegrand hängt ein zerrissenes Banner mit einem violetten Kompassstern. Der Wind steht still, doch der Stoff bewegt sich.

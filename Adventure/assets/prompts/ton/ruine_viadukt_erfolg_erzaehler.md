@@ -1,4 +1,4 @@
-# Erzähler: Über die Bögen (Szene "ruine_viadukt_erfolg")
+# Erzähler: Der Aufstieg (Szene "ruine_viadukt_erfolg")
 
 ## Stimmvorgabe (für das KI-Sprachtool)
 - Sprache: Deutsch (Hochdeutsch)
@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_viadukt_erfolg_01
-Ihr geht Schritt für Schritt, und der Stein hält. Unter euch ruft der Nebel, aber ihr antwortet nicht.
+Ihr setzt Schritt für Schritt auf den nassen Stein, und er hält. Aus dem Nebel ruft etwas, aber ihr antwortet nicht.
 
 2. ruine_viadukt_erfolg_02
-Auf der anderen Seite steht ihr schwer atmend im Gras, und niemand lacht.
+Am Torbogen steht ihr schwer atmend, und niemand lacht.
