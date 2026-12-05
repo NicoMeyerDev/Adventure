@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Werte nach docs/regeln_kurz.md Abschnitt 4 und docs/ruine_zahlen.md. leben_faktor skaliert das Gesamtleben 2 + 5 x Spieler (Boss-Phasen 0,75). angriffe: Bosse greifen zweimal pro Runde an (Mechanik-Vorschlag, auf 1 setzen für den Entwurfswert).",
+  "_hinweis": "Werte nach docs/regeln_kurz.md Abschnitt 4 und docs/ruine_zahlen.md. leben_faktor skaliert das Gesamtleben 2 + 5 x Spieler (Boss-Phasen 0,75). angriffe: Bosse greifen ab 3 Spielern zweimal pro Runde an (Mechanik-Vorschlag, auf 1 setzen für den Entwurfswert).",
   "wolf": {
     "name": "Wolf",
     "plural": "Wölfe",

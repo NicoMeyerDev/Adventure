@@ -28,7 +28,10 @@ def rundenlimit(spielerzahl: int, boss: bool) -> int:
 
 
 def gegner_aufbauen(gegner_id: str, spielerzahl: int, geschwaecht: bool = False, daemon_flags: tuple = ()) -> list[dict]:
-    """Erzeugt die Gegner nach der Formel: Anzahl max(1, aufgerundet Spieler/2), Gesamtleben 2 + 5 x Spieler."""
+    """Erzeugt die Gegner nach der Formel: Anzahl max(1, aufgerundet Spieler/2), Gesamtleben 2 + 5 x Spieler.
+
+    Bosse mit "angriffe": 2 greifen erst ab 3 Spielern zweimal an, damit Solo und Duo fair bleiben.
+    """
     g = GEGNER[gegner_id]
     anzahl = max(1, math.ceil(spielerzahl / 2)) if g["anzahl"] == "rudel" else 1
     gesamt = math.ceil(g["leben_faktor"] * (2 + 5 * spielerzahl))
@@ -38,7 +41,7 @@ def gegner_aufbauen(gegner_id: str, spielerzahl: int, geschwaecht: bool = False,
     schutz = g["schutz"] - (2 if geschwaecht else 0) - (1 if "general_beistand" in daemon_flags else 0)
     return [{"id": i, "name": g["name"], "schutz": schutz, "treffer": g["treffer"], "schaden": g["schaden"],
              "leben": basis + (1 if i < rest else 0), "leben_max": basis + (1 if i < rest else 0),
-             "tags": list(g["tags"]), "angriffe": g.get("angriffe", 1), "nachteil": 0, "betaeubt": 0, "markiert": False}
+             "tags": list(g["tags"]), "angriffe": g.get("angriffe", 1) if spielerzahl >= 3 else 1, "nachteil": 0, "betaeubt": 0, "markiert": False}
             for i in range(anzahl)]
 
 

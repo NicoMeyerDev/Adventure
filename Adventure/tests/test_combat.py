@@ -49,6 +49,10 @@ class FormelTest(unittest.TestCase):
         self.assertEqual(schwach["gegner"][0]["leben"], 10)  # 13 * 0,75 aufgerundet
 
 
+    def test_boss_greift_erst_ab_drei_spielern_zweimal_an(self):
+        self.assertEqual([aufbau(n, "lich")[0]["gegner"][0]["angriffe"] for n in range(1, 6)], [1, 1, 2, 2, 2])
+
+
 class AblaufTest(unittest.TestCase):
     def test_nur_autoangriff_endet_immer(self):
         for n in range(1, 6):
