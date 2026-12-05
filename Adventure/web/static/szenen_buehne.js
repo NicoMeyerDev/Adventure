@@ -9,7 +9,7 @@ const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA, uB, uDA, uDB;
-uniform float uMix, uTime, uZoom, uFlicker, uNebel;
+uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer;
 uniform vec2 uMaus;
 uniform vec2 uRes;
 
@@ -23,7 +23,8 @@ float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a *
 
 vec4 szene(sampler2D bild, sampler2D tiefe, vec2 uv, out float h){
   h = texture2D(tiefe, uv).r;
-  vec2 versatz = uMaus * (h - 0.4) * 0.03;
+  vec2 wind = vec2(sin(uTime * 0.9 + uv.y * 6.0) + 0.5 * sin(uTime * 1.7 + uv.x * 9.0), 0.4 * sin(uTime * 1.3 + uv.x * 7.0)) * 0.0045 * uWind * (0.3 + h);
+  vec2 versatz = uMaus * (h - 0.4) * 0.05 + wind;
   vec2 q = uv + versatz;
   h = texture2D(tiefe, q).r;
   return texture2D(bild, q);
@@ -45,6 +46,9 @@ void main(){
   // Glühen heller Stellen (einfaches Bloom)
   float hell = dot(farbe.rgb, vec3(0.299, 0.587, 0.114));
   farbe.rgb += farbe.rgb * pow(max(hell - 0.55, 0.0), 2.0) * 0.9;
+
+  float warm = max(farbe.r - farbe.b, 0.0) * smoothstep(0.35, 0.8, hell);
+  farbe.rgb += vec3(1.0, 0.55, 0.2) * warm * uFeuer * (0.25 * sin(uTime * 11.0) + 0.2 * sin(uTime * 17.3 + 1.0) + 0.15 * sin(uTime * 5.1));
 
   // Geister-Flackern: kurze Helligkeitseinbrüche, Farbversatz und Rauschen
   float f = uFlicker * step(0.55, hash(vec2(floor(uTime * 24.0), 3.0)));
@@ -106,11 +110,11 @@ export class SzenenBuehne {
       uniforms: {
         uA: { value: this.leer }, uB: { value: this.leer }, uDA: { value: this.flach }, uDB: { value: this.flach },
         uMix: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }, uFlicker: { value: 0 },
-        uNebel: { value: optionen.nebel ?? 0.7 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
+        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
     this.szene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
-    this._partikel(optionen.partikel ?? "glut");
+    this._partikel(optionen.partikel ?? "keine");
     this._events();
     this.groesse();
     this._schleife = this._schleife.bind(this);
@@ -121,8 +125,9 @@ export class SzenenBuehne {
   _flacheTiefe() { const t = new THREE.DataTexture(new Uint8Array([100, 100, 100, 255]), 1, 1); t.needsUpdate = true; return t; }
 
   _partikel(art) {
+    if (this.punkte) { this.szene.remove(this.punkte); this.punkte.geometry.dispose(); this.punkte = null; this.pmat = null; }
     if (art === "keine") return;
-    const n = art === "nebel" ? 40 : 90;
+    const n = art === "nebel" ? 40 : art === "staub" ? 60 : 90;
     const werte = new Float32Array(n * 4);
     for (let i = 0; i < n; i++) werte.set([Math.random(), Math.random() * 1.2, 0.3 + Math.random() * 0.9, Math.random()], i * 4);
     const geo = new THREE.BufferGeometry();
@@ -131,13 +136,13 @@ export class SzenenBuehne {
     this.pmat = new THREE.ShaderMaterial({
       vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthTest: false, blending: THREE.AdditiveBlending,
       uniforms: {
-        uTime: { value: 0 }, uMaus: { value: this.maus }, uGroesse: { value: art === "nebel" ? 90 : 14 },
-        uFarbe: { value: new THREE.Color(art === "nebel" ? 0x55607a : 0xffa24a) },
+        uTime: { value: 0 }, uMaus: { value: this.maus }, uGroesse: { value: art === "nebel" ? 90 : art === "staub" ? 7 : 14 },
+        uFarbe: { value: new THREE.Color(art === "nebel" ? 0x55607a : art === "staub" ? 0xb9b2c8 : 0xffa24a) },
       },
     });
-    const punkte = new THREE.Points(geo, this.pmat);
-    punkte.frustumCulled = false;
-    this.szene.add(punkte);
+    this.punkte = new THREE.Points(geo, this.pmat);
+    this.punkte.frustumCulled = false;
+    this.szene.add(this.punkte);
   }
 
   _events() {
@@ -163,9 +168,14 @@ export class SzenenBuehne {
   }
 
   /** Wechselt zum Bild der Szene und blendet über. Das erste Bild erscheint sofort. */
-  async zeige(id, sofort = false) {
+  async zeige(id, sofort = false, profil = {}) {
     const { bild, tiefe } = await this._laden(id);
     const u = this.mat.uniforms;
+    // Profil je Szene: partikel ("glut" | "nebel" | "staub" | "keine"), nebel, wind, feuer (je 0 bis 1)
+    this._partikel(profil.partikel ?? "keine");
+    u.uNebel.value = profil.nebel ?? 0.6;
+    u.uWind.value = profil.wind ?? 1;
+    u.uFeuer.value = profil.feuer ?? 0;
     if (sofort || (this.mix === 0 && u.uA.value === this.leer)) {
       u.uA.value = bild; u.uDA.value = tiefe; this.mix = this.ziel = 0;
       return;
@@ -188,7 +198,7 @@ export class SzenenBuehne {
     const t = (jetzt - this.start) / 1000;
     const u = this.mat.uniforms;
     const still = !this.zuletztBewegt || jetzt - this.zuletztBewegt > 2500;
-    if (still && !this.ruhig) this.zielMaus.set(Math.sin(t * 0.25) * 0.6, Math.cos(t * 0.19) * 0.25); // sanftes Schwanken
+    if (still && !this.ruhig) this.zielMaus.set(Math.sin(t * 0.3) * 0.9, Math.cos(t * 0.21) * 0.4); // sanftes Schwanken
     this.maus.lerp(this.zielMaus, 0.04);
     if (this.mix !== this.ziel) {
       this.mix += Math.sign(this.ziel - this.mix) * Math.min(Math.abs(this.ziel - this.mix), 1 / (this.dauer * 60));
@@ -196,7 +206,7 @@ export class SzenenBuehne {
     }
     u.uMix.value = this.mix;
     u.uTime.value = this.ruhig ? 0 : t;
-    u.uZoom.value = this.ruhig ? 1.04 : 1.06 + 0.025 * Math.sin(t * 0.08);
+    u.uZoom.value = this.ruhig ? 1.04 : 1.08 + 0.04 * Math.sin(t * 0.1);
     u.uFlicker.value = jetzt < this.flackernBis ? 1 : 0;
     if (this.pmat) this.pmat.uniforms.uTime.value = this.ruhig ? 0 : t;
     this.renderer.render(this.szene, this.kamera);

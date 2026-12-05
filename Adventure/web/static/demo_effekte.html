@@ -22,6 +22,9 @@
       <button data-szene="lager">Lager</button>
       <button data-szene="lager_lichtung">Lichtung</button>
       <button data-szene="stadt_kirche">Kirche</button>
+      <button data-szene="einleitung">Einleitung</button>
+      <button data-szene="bruecke">Brücke</button>
+      <button data-szene="mitte_augen">Augen</button>
       <button id="geist">Geister-Flackern</button>
     </div>
     <p class="text" id="text"></p>
@@ -31,12 +34,24 @@
     const TEXTE = {
       lager: "Das Lager ist echt. Kein altes, überwuchertes, sondern eines, das erst vor kurzer Zeit verlassen wurde. Ein Feuer glimmt noch.",
       lager_lichtung: "Zwischen den Bäumen öffnet sich eine Lichtung. Ein hagerer junger Mann steht mit dem Rücken an einem Felsen.",
+      einleitung: "Vor den Toren der Hauptstadt wartet ihr auf den Auftrag der Krone.",
+      bruecke: "Die Brücke knarrt unter jedem Schritt, unten rauscht das Wasser.",
+      mitte_augen: "Im Dickicht öffnen sich Augen. Viele Augen.",
       stadt_kirche: "Die Kirche ist kalt, und die Kerzen brennen, als hätte jemand sie vor einem Atemzug entzündet.",
     };
-    const buehne = new SzenenBuehne(document.getElementById("c"), { partikel: "glut", nebel: 0.7 });
+    // Profil je Szene: Partikelart passend zum Bild
+    const PROFIL = {
+      lager: { partikel: "glut", feuer: 1, nebel: 0.5, wind: 1 },
+      lager_lichtung: { partikel: "nebel", nebel: 0.8, wind: 1.3 },
+      stadt_kirche: { partikel: "staub", feuer: 0.8, nebel: 0.3, wind: 0.3 },
+      einleitung: { partikel: "nebel", nebel: 0.7, wind: 0.8 },
+      bruecke: { partikel: "nebel", nebel: 0.9, wind: 1.5 },
+      mitte_augen: { partikel: "keine", nebel: 0.5, wind: 1 },
+    };
+    const buehne = new SzenenBuehne(document.getElementById("c"));
     const text = document.getElementById("text");
     async function zeige(id, sofort) {
-      await buehne.zeige(id, sofort);
+      await buehne.zeige(id, sofort, PROFIL[id]);
       schreibmaschine(text, TEXTE[id]);
     }
     document.querySelectorAll("[data-szene]").forEach((b) => (b.onclick = () => zeige(b.dataset.szene)));
