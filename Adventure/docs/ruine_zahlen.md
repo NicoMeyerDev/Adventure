@@ -110,6 +110,7 @@ Jede Klasse öffnet mindestens eine Szene. Ohne sie bleibt die Szene lösbar, nu
 5. **Schwierigkeit:** Eine Stufe für den ersten Durchgang, Schwierigkeitsgrade später.
 6. **Teilerfolg beim Bekehren:** Nur der umgelenkte Treffer pro Runde, nicht die Schutzstufe −1 (`general_beistand_halb`). Erfolg gibt beides (`general_beistand`).
 
-## Abweichungen vom Entwurf (Stand Code)
-- **Der Ruf im Thronsaal** läuft vorerst als Gruppenprobe (Willen, normal), weil "Gefahr für alle" (jeder würfelt) im Code noch fehlt. Misserfolg: 1 Leben für alle.
-- **Ultimates** gibt es im Code noch nicht, die Rast setzt sie später zurück.
+## Umsetzung im Code
+- **Der Ruf im Thronsaal** läuft als Probe "alle": Jeder würfelt selbst auf Willenskraft (Werkzeug und Klassenbonus zählen je Spieler), bestanden ist sie bei mindestens der Hälfte Erfolgen (aufgerundet). Teilerfolge zählen als Fehlschlag. Misserfolg: 1 Leben für alle.
+- **Ultimates** sind im Code (einmal pro Kapitel, die Rast setzt sie zurück).
+- **Bosse** (Lich, Dämon) greifen ab 3 Spielern zweimal pro Runde an, damit Solo und Duo fair bleiben.
