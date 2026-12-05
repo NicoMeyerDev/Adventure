@@ -9,7 +9,7 @@ const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA, uB, uDA, uDB;
-uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer;
+uniform float uMix, uTime, uZoom, uFlicker, uNebel, uWind, uFeuer, uHell, uTag;
 uniform vec2 uMaus;
 uniform vec2 uRes;
 
@@ -43,11 +43,23 @@ void main(){
   float nebel = n * (1.15 - h) * uNebel;
   farbe.rgb = mix(farbe.rgb, vec3(0.42, 0.46, 0.58), clamp(nebel, 0.0, 0.5));
 
+  // Tageslicht: kühler, weniger Abendorange, heller; Helligkeit für Morgenszenen
+  float grau = dot(farbe.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 tagfarbe = vec3(grau) * vec3(1.0, 1.0, 1.06) * 1.35 + 0.06;
+  farbe.rgb = mix(farbe.rgb, tagfarbe, uTag);
+  farbe.rgb = pow(farbe.rgb, vec3(1.0 / pow(uHell, 1.2))) * (1.0 + (uHell - 1.0) * 0.3);
+
   // Glühen heller Stellen (einfaches Bloom)
   float hell = dot(farbe.rgb, vec3(0.299, 0.587, 0.114));
   farbe.rgb += farbe.rgb * pow(max(hell - 0.55, 0.0), 2.0) * 0.9;
 
-  float warm = max(farbe.r - farbe.b, 0.0) * smoothstep(0.35, 0.8, hell);
+  float rund = 0.0;
+  for (int i = 0; i < 4; i++){
+    vec2 o = vec2(i == 0 ? 0.014 : i == 1 ? -0.014 : 0.0, i == 2 ? 0.025 : i == 3 ? -0.025 : 0.0);
+    rund += dot(texture2D(uA, uv + o).rgb, vec3(0.299, 0.587, 0.114)) * (1.0 - uMix) + dot(texture2D(uB, uv + o).rgb, vec3(0.299, 0.587, 0.114)) * uMix;
+  }
+  float punkt = smoothstep(0.12, 0.3, hell - rund * 0.25);
+  float warm = max(farbe.r - farbe.b, 0.0) * smoothstep(0.35, 0.8, hell) * punkt;
   farbe.rgb += vec3(1.0, 0.55, 0.2) * warm * uFeuer * (0.25 * sin(uTime * 11.0) + 0.2 * sin(uTime * 17.3 + 1.0) + 0.15 * sin(uTime * 5.1));
 
   // Geister-Flackern: kurze Helligkeitseinbrüche, Farbversatz und Rauschen
@@ -110,7 +122,7 @@ export class SzenenBuehne {
       uniforms: {
         uA: { value: this.leer }, uB: { value: this.leer }, uDA: { value: this.flach }, uDB: { value: this.flach },
         uMix: { value: 0 }, uTime: { value: 0 }, uZoom: { value: 1.06 }, uFlicker: { value: 0 },
-        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
+        uNebel: { value: optionen.nebel ?? 0.6 }, uWind: { value: 1 }, uFeuer: { value: 0 }, uHell: { value: 1 }, uTag: { value: 0 }, uMaus: { value: this.maus }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
     this.szene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
@@ -176,6 +188,8 @@ export class SzenenBuehne {
     u.uNebel.value = profil.nebel ?? 0.6;
     u.uWind.value = profil.wind ?? 1;
     u.uFeuer.value = profil.feuer ?? 0;
+    u.uHell.value = profil.hell ?? 1;
+    u.uTag.value = profil.tag ?? 0;
     if (sofort || (this.mix === 0 && u.uA.value === this.leer)) {
       u.uA.value = bild; u.uDA.value = tiefe; this.mix = this.ziel = 0;
       return;
