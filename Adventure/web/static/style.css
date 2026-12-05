@@ -236,3 +236,10 @@ button.link { min-height: 36px; }
 .kampf-host { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; }
 .kampf-host button { min-height: 52px; }
 .kampf-host .primary { min-width: 12rem; margin-left: auto; }
+
+/* Probe "Gefahr für alle": jeder würfelt selbst, die Liste zeigt die Würfe */
+.dice-alle { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; min-width: min(30rem, 90vw); font-size: clamp(1rem, 2.2vw, 1.4rem); }
+.dice-alle li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .4rem .9rem; border-left: 3px solid var(--line); background: rgba(30, 24, 48, .7); }
+.dice-alle li.success { border-color: #6ee7a8; }
+.dice-alle li.partial { border-color: #d4af6a; }
+.dice-alle li.fail { border-color: #c0504d; }

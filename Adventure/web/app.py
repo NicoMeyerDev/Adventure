@@ -250,10 +250,10 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                 # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.
                 room.step = min(room.step + 1, paragraph_count(room.scene))
             elif (player is not None and kind == "wuerfeln" and room.probe
-                  and room.probe["status"] == "wartet" and player.id == room.probe["wer_id"]
-                  and message.get("id") == room.probe["id"]):
-                # Nur der bestimmte Würfler (Host bei Gruppenproben, sonst der Spieler selbst)
-                probe_wuerfeln(room.probe)
+                  and room.probe["status"] == "wartet" and message.get("id") == room.probe["id"]
+                  and (player.id == room.probe["wer_id"] or room.probe["modus"] == "alle")):
+                # Nur der bestimmte Würfler (Host bei Gruppenproben, sonst der Spieler selbst); bei "alle" jeder für sich
+                probe_wuerfeln(room.probe, player)
             elif (player is not None and kind == "probe_weiter" and room.probe
                   and room.probe["status"] == "gewuerfelt"
                   and player.id == room.host_id and message.get("id") == room.probe["id"]):

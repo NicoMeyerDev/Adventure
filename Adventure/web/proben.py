@@ -49,6 +49,7 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
     definition: {"art", "schwierigkeit", "ziele": {...}, "modus": "gruppe"|"einzel", "wichtig": bool}
     - gruppe: der Host würfelt, es zählt der beste Bonus der Gruppe
     - einzel: ein Spieler (zufällig) würfelt selbst mit seinem eigenen Bonus
+    - alle: Gefahr für alle, jeder würfelt selbst; bestanden, wenn mindestens die Hälfte (aufgerundet) Erfolg hat
     Schlüssel mit "_" sind geheim und werden nicht an die Clients gesendet.
     """
     kandidaten = [p for p in room.players.values() if p.socket is not None and p.klasse]
@@ -57,6 +58,15 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
     schwierigkeit = schwierigkeit_senken(definition["schwierigkeit"], room.flags, definition.get("senkt_bei", []))
     art = definition["art"]
     modus = definition.get("modus", "gruppe")
+    if modus == "alle":
+        return {
+            "id": probe_id, "art": art, "modus": "alle", "status": "wartet", "dc": DC_TABLE[schwierigkeit],
+            "wer": None, "wer_id": None, "klasse": None, "bonus_von": None, "werkzeug": None,
+            "dauer": DAUER_LANG if definition.get("wichtig") else DAUER_KURZ,
+            "wuerfe": [{"id": p.id, "name": p.name, "status": "wartet"} for p in kandidaten],
+            "_spieler": {p.id: p for p in kandidaten}, "_schwierigkeit": schwierigkeit,
+            "_ziele": definition["ziele"],
+        }
     if modus == "einzel":
         wer = random.choice(kandidaten)
         bonus, bonus_von = bonus_fuer(art, wer.klasse), None
@@ -83,11 +93,38 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
     }
 
 
-def probe_wuerfeln(probe: dict) -> None:
+def _wuerfeln_alle(probe: dict, spieler) -> None:
+    """Würfelt für einen Spieler einer Probe "alle"; wenn alle gewürfelt haben, steht das Gruppenergebnis fest."""
+    eintrag = next((e for e in probe["wuerfe"] if e["id"] == spieler.id and e["status"] == "wartet"), None)
+    if eintrag is None:
+        return
+    bonus = bonus_fuer(probe["art"], spieler.klasse)
+    werkzeug = werkzeug_fuer(probe["art"], [spieler])
+    if werkzeug and ITEMS[werkzeug[2]].get("bonus", 0) > bonus:
+        bonus = ITEMS[werkzeug[2]]["bonus"]
+        spieler.status["inventar"].pop(werkzeug[1])
+        spieler.meldungen.append(f"{ITEMS[werkzeug[2]]['name']} wurde verbraucht.")
+    ergebnis = check(probe["_schwierigkeit"], bonus=bonus)
+    eintrag.update({"status": "gewuerfelt", "wurf": ergebnis.roll.nat, "bonus": ergebnis.bonus,
+                    "summe": ergebnis.final_total, "ergebnis": ergebnis.outcome})
+    if any(e["status"] == "wartet" for e in probe["wuerfe"]):
+        return
+    erfolge = sum(1 for e in probe["wuerfe"] if e["ergebnis"] == "success")
+    noetig = -(-len(probe["wuerfe"]) // 2)
+    urteil = "success" if erfolge >= noetig else "fail"
+    probe.update({"status": "gewuerfelt", "ergebnis": urteil, "erfolge": erfolge, "noetig": noetig,
+                  "ziel": probe["_ziele"].get(urteil) or probe["_ziele"]["success"]})
+
+
+def probe_wuerfeln(probe: dict, spieler=None) -> None:
     """Würfelt die vorbereitete Probe und trägt das Ergebnis ein (Status "gewuerfelt").
 
     Ein genutztes Werkzeug verbraucht sich dabei (einmalig, siehe item.json).
+    Bei einer Probe "alle" würfelt nur der übergebene Spieler für sich.
     """
+    if probe.get("modus") == "alle":
+        _wuerfeln_alle(probe, spieler)
+        return
     werkzeug = probe.get("_werkzeug")
     if werkzeug:
         spieler, platz, item_id = werkzeug

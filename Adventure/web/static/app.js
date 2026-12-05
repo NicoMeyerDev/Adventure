@@ -361,10 +361,13 @@ function diceStop() {
 
 /** Zeigt die Würfelprobe: erst wartet sie auf den Würfler (Tippen), dann rollt der W20 und bremst ab. */
 function showDice(probe) {
+  if (probe.modus === "alle") { showDiceAlle(probe); return; }
   const isHost = lastState && lastState.host === myId;
   const mine = probe.wer_id === myId;
   const box = $("dice");
   const d20 = $("dice-d20");
+  $("dice-alle").hidden = true;
+  d20.hidden = false;
   if (shownProbe !== probe.id) {
     shownProbe = probe.id;
     stopNarration();
@@ -422,6 +425,57 @@ function showDice(probe) {
       diceTimer = setTimeout(fertig, ruhig ? 0 : Math.min(probe.dauer, 900));
     }
   });
+}
+
+/** Probe "Gefahr für alle": jeder würfelt selbst, bestanden ist sie, wenn mindestens die Hälfte Erfolg hat. */
+function showDiceAlle(probe) {
+  const isHost = lastState && lastState.host === myId;
+  const box = $("dice");
+  if (shownProbe !== probe.id) {
+    shownProbe = probe.id;
+    stopNarration();
+    clearTimeout(diceTimer);
+    clearTimeout(stepTimer);
+    diceStop();
+    box.hidden = false;
+    $("dice-d20").hidden = true;
+    $("dice-canvas").hidden = true;
+    $("dice-rechnung").textContent = "";
+    $("dice-urteil").textContent = "";
+    $("dice-urteil").className = "";
+    $("dice-weiter").hidden = true;
+  }
+  $("dice-kopf").textContent = `Alle würfeln auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}`;
+  const liste = $("dice-alle");
+  liste.hidden = false;
+  liste.replaceChildren(...probe.wuerfe.map((e) => {
+    const li = document.createElement("li");
+    li.className = e.status === "gewuerfelt" ? e.ergebnis : "";
+    const name = document.createElement("span");
+    name.textContent = e.name;
+    const wert = document.createElement("span");
+    if (e.status === "gewuerfelt") {
+      const bonus = e.bonus ? ` ${e.bonus > 0 ? "+" : "−"} ${Math.abs(e.bonus)}` : "";
+      wert.textContent = `${e.wurf}${bonus} = ${e.summe} · ${URTEILE[e.ergebnis]}`;
+    } else {
+      wert.textContent = "würfelt gleich...";
+    }
+    li.append(name, wert);
+    return li;
+  }));
+  const ichOffen = probe.wuerfe.some((e) => e.id === myId && e.status === "wartet");
+  $("dice-wurf").hidden = !(probe.status === "wartet" && ichOffen);
+  $("dice-wartet").hidden = !(probe.status === "wartet" && !ichOffen);
+  $("dice-wartet").textContent = "Warte auf die anderen...";
+  if (probe.status !== "gewuerfelt" || animatedProbe === probe.id) return;
+  animatedProbe = probe.id;
+  $("dice-wurf").hidden = true;
+  $("dice-wartet").hidden = true;
+  $("dice-rechnung").textContent = `${probe.erfolge} von ${probe.wuerfe.length} bestanden, nötig sind ${probe.noetig}`;
+  $("dice-urteil").textContent = URTEILE[probe.ergebnis];
+  $("dice-urteil").className = probe.ergebnis;
+  $("dice-weiter").hidden = !isHost;
+  if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 4500);
 }
 
 /** Der Host bestätigt die Probe, danach wechselt die Szene für alle. */
