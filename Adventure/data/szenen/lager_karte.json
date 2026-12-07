@@ -1,0 +1,34 @@
+{
+  "id": "lager_karte",
+  "titel": "Die Karte",
+  "bild": "lager_karte",
+  "absaetze": [
+    {
+      "text": "Auf dem Klapptisch im roten Zelt liegt eine Karte, sorgfältig gezeichnet, im Schein der Laterne. Ihr erkennt das Dorf Dornthal, den Fluss, die Brücke und das Lager, in dem ihr steht.",
+      "sprechtext": "Auf dem Klapptisch im roten Zelt liegt eine Karte, sorgfältig gezeichnet, im Schein der Laterne. Ihr erkennt das Dorf Dornthal, den Fluss, die Brücke und das Lager, in dem ihr steht.",
+      "ton": "lager_karte_01"
+    },
+    {
+      "text": "An der Brücke hat jemand an den Rand geschrieben: Brücke gefährlich, aber schnell! Vom Lager führt eine gestrichelte Linie über Hügel und durch Wald zu einer Burg auf einem Berg.",
+      "sprechtext": "An der Brücke hat jemand an den Rand geschrieben: Brücke gefährlich, aber schnell! Vom Lager führt eine gestrichelte Linie über Hügel und durch Wald zu einer Burg auf einem Berg.",
+      "ton": "lager_karte_02"
+    },
+    {
+      "text": "Unten links stehen ein paar Zeilen, vom Regen aufgeweicht. Die Tinte ist verlaufen, nur ein einziges Wort ist noch lesbar: Berg.",
+      "sprechtext": "Unten links stehen ein paar Zeilen, vom Regen aufgeweicht. Die Tinte ist verlaufen, nur ein einziges Wort ist noch lesbar: Berg.",
+      "ton": "lager_karte_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück zum Tisch",
+      "ziel": "lager_zelt_rot",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr faltet die Karte zusammen und legt sie zurück."
+    }
+  ],
+  "setzt": [
+    "lager_karte_gesehen"
+  ]
+}

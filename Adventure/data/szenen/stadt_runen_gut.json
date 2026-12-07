@@ -1,0 +1,29 @@
+{
+  "id": "stadt_runen_gut",
+  "titel": "Der Altar: Zeichen des Haltens",
+  "bild": "stadt_kirche",
+  "absaetze": [
+    {
+      "text": "Ihr tretet an den Altar, als wolltet ihr beten, und lest stattdessen die Zeichen im Stein, abgewetzt von vielen Händen. Es sind keine Runen des Segens, es sind Runen des Haltens.",
+      "sprechtext": "Ihr tretet an den Altar, als wolltet ihr beten, und lest stattdessen die Zeichen im Stein, abgewetzt von vielen Händen. Es sind keine Runen des Segens, es sind Runen des Haltens.",
+      "ton": "stadt_runen_gut_01"
+    },
+    {
+      "text": "Sie sind alle nach Westen ausgerichtet, und sie sind von innen in den Stein geritzt, nicht von außen. Hier wird etwas festgehalten, oder jemand hält etwas fern, und es hält nicht mehr lange.",
+      "sprechtext": "Sie sind alle nach Westen ausgerichtet, und sie sind von innen in den Stein geritzt, nicht von außen. Hier wird etwas festgehalten, oder jemand hält etwas fern, und es hält nicht mehr lange.",
+      "ton": "stadt_runen_gut_02"
+    }
+  ],
+  "setzt": [
+    "runen_gelesen"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr wischt den Staub von den Fingern und geht zurück.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

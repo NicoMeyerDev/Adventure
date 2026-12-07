@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_salz",
+  "titel": "Der Lederbeutel",
+  "bild": "lager_feuerstelle",
+  "absaetze": [
+    {
+      "text": "Im Lederbeutel liegt, trocken geblieben, ein Säckchen mit grauem Salz. Es glitzert silbern und riecht nach Kirche.",
+      "sprechtext": "Im Lederbeutel liegt, trocken geblieben, ein Säckchen mit grauem Salz. Es glitzert silbern und riecht nach Kirche.",
+      "ton": "lager_fund_salz_01"
+    },
+    {
+      "text": "Salz hält Schlechtes fern, sagt man im Dorf. Ihr steckt es ein, für den Fall, dass es stimmt.",
+      "sprechtext": "Salz hält Schlechtes fern, sagt man im Dorf. Ihr steckt es ein, für den Fall, dass es stimmt.",
+      "ton": "lager_fund_salz_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_salz"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_feuerstelle",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "silbersalz",
+    "wer": "zufall"
+  }
+}

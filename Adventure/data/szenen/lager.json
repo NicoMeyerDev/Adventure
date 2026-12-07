@@ -1,0 +1,75 @@
+{
+  "id": "lager",
+  "titel": "Das Lager",
+  "bild": "lager",
+  "absaetze": [
+    {
+      "text": "Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch an das Tageslicht gewöhnt, beginnt es zu sterben.",
+      "sprechtext": "Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch an das Tageslicht gewöhnt, beginnt es zu sterben.",
+      "ton": "lager_01"
+    },
+    {
+      "text": "Das Lager ist echt. Kein altes, überwuchertes, sondern eines, das erst vor kurzer Zeit verlassen wurde. Ein Feuer glimmt noch, zwei Zelte stehen daneben, das eine halb eingestürzt, das andere zu ordentlich.",
+      "sprechtext": "Das Lager ist echt. Kein altes, überwuchertes, sondern eines, das erst vor kurzer Zeit verlassen wurde. Ein Feuer glimmt noch, zwei Zelte stehen daneben, das eine halb eingestürzt, das andere zu ordentlich.",
+      "ton": "lager_02"
+    },
+    {
+      "text": "Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Im roten Zelt flackert noch Licht.",
+      "sprechtext": "Im Schlamm zeichnen sich Spuren ab, viele, einige verwischt, andere mit Absicht unkenntlich gemacht. Im roten Zelt flackert noch Licht.",
+      "ton": "lager_03"
+    },
+    {
+      "text": "Der Wald ist still. Nicht ruhig. Still. So, als würde er abwarten, ob ihr den Mut habt, näher zu treten.",
+      "sprechtext": "Der Wald ist still. Nicht ruhig. Still. So, als würde er abwarten, ob ihr den Mut habt, näher zu treten.",
+      "ton": "lager_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was schaut ihr euch zuerst an? Ihr müsst nicht alles ansehen, aber die Dämmerung wartet nicht.",
+  "optionen": [
+    {
+      "id": "feuer",
+      "text": "Zur Feuerstelle gehen",
+      "ziel": "lager_feuerstelle",
+      "folge": "Ihr geht zum glimmenden Feuer.",
+      "verborgen_wenn": [
+        "lager_feuer_besucht"
+      ],
+      "setzt": [
+        "lager_feuer_besucht"
+      ]
+    },
+    {
+      "id": "zelte",
+      "text": "Die Zelte untersuchen",
+      "ziel": "lager_zelte",
+      "folge": "Ihr geht zu den Zelten.",
+      "verborgen_wenn": [
+        "lager_zelt_besucht"
+      ],
+      "setzt": [
+        "lager_zelt_besucht"
+      ]
+    },
+    {
+      "id": "spuren",
+      "text": "Die Spuren im Schlamm betrachten",
+      "ziel": "lager_spuren",
+      "folge": "Ihr geht in die Hocke.",
+      "verborgen_wenn": [
+        "lager_spuren_besucht"
+      ],
+      "setzt": [
+        "lager_spuren_besucht"
+      ]
+    },
+    {
+      "id": "folgen",
+      "text": "Den Spuren in den Wald folgen",
+      "ziel": "lager_lichtung",
+      "folge": "Ihr folgt den Spuren in den Wald.",
+      "sichtbar_wenn": [
+        "lager_spuren_besucht"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "stadt_gasthaus_witterung",
+  "titel": "Gasthaus: Gleichklang",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Ihr lasst den Blick wandern und zählt, statt zu lauschen. Jahre auf der Jagd haben euch gelehrt, dass nicht das Laute verdächtig ist, sondern das, was zusammenpasst.",
+      "sprechtext": "Ihr lasst den Blick wandern und zählt, statt zu lauschen. Jahre auf der Jagd haben euch gelehrt, dass nicht das Laute verdächtig ist, sondern das, was zusammenpasst.",
+      "ton": "stadt_gasthaus_witterung_01"
+    },
+    {
+      "text": "Jedes Mal, wenn jemand ein Wort wie „Westen“ oder „Wald“ sagt, verstummen alle im Raum für einen Atemzug, und danach geht das Gespräch weiter, als wäre es nie unterbrochen worden.",
+      "sprechtext": "Jedes Mal, wenn jemand ein Wort wie „Westen“ oder „Wald“ sagt, verstummen alle im Raum für einen Atemzug, und danach geht das Gespräch weiter, als wäre es nie unterbrochen worden.",
+      "ton": "stadt_gasthaus_witterung_02"
+    },
+    {
+      "text": "Etwas stimmt hier nicht, und niemand sieht aus, als wüsste er es.",
+      "sprechtext": "Etwas stimmt hier nicht, und niemand sieht aus, als wüsste er es.",
+      "ton": "stadt_gasthaus_witterung_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr behaltet es für euch.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "kreuzung_haendler_schlecht",
   "titel": "Der Schweineschwanz",
-  "bild": "kreuzung_haendler",
+  "bild": "kreuzung_haendler_schlecht",
   "absaetze": [
     {
       "text": "Der Trank schmeckt nach nassem Stall, und euer Magen beschließt, darüber zu verhandeln. Als es vorbei ist, grinst der Händler verlegen.",
@@ -9,9 +9,14 @@
       "ton": "kreuzung_haendler_schlecht_01"
     },
     {
-      "text": "„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“",
-      "sprechtext": "„Falsche Flasche. Aber hier, als Entschädigung.“ Er schnippt mit den Fingern, und hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor. „Bringt Glück. Irgendwem.“",
+      "text": "Hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor, und der Händler hebt hastig die Hände. „Das war der Trank, nicht ich! Falsche Flasche, ich schwöre.“",
+      "sprechtext": "Hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor, und der Händler hebt hastig die Hände. „Das war der Trank, nicht ich! Falsche Flasche, ich schwöre.“",
       "ton": "kreuzung_haendler_schlecht_02"
+    },
+    {
+      "text": "Verlegen drückt er euch ein schimmerndes Fläschchen in die Hand. „Als Entschädigung. Das hier … nun, es soll sehr nützlich sein. Irgendwann. Glaube ich.“",
+      "sprechtext": "Verlegen drückt er euch ein schimmerndes Fläschchen in die Hand. „Als Entschädigung. Das hier … nun, es soll sehr nützlich sein. Irgendwann. Glaube ich.“",
+      "ton": "kreuzung_haendler_schlecht_03"
     }
   ],
   "setzt": [
@@ -19,6 +24,7 @@
   ],
   "wirkung": {
     "makel": "schweineschwanz",
+    "item": "raetseltrank",
     "wer": "wuerfler"
   },
   "optionen": [

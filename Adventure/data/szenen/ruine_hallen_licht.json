@@ -1,0 +1,50 @@
+{
+  "id": "ruine_hallen_licht",
+  "titel": "Das Gefolge",
+  "bild": "ruine_hallen",
+  "absaetze": [
+    {
+      "text": "Ihr entdeckt sie, bevor sie euch entdecken: Gestalten zwischen den Säulen, durchsichtig wie Rauch, in Kleidern, die ihr kennt. Bauernkittel. Ein Schürzenband. Ein Hirtenstab.",
+      "sprechtext": "Ihr entdeckt sie, bevor sie euch entdecken: Gestalten zwischen den Säulen, durchsichtig wie Rauch, in Kleidern, die ihr kennt. Bauernkittel. Ein Schürzenband. Ein Hirtenstab.",
+      "ton": "ruine_hallen_licht_01"
+    },
+    {
+      "text": "Sie sind keine Soldaten. Es sind Menschen, die irgendwann einem Ruf gefolgt sind, schwach, müde, und nie wieder umgekehrt. Ihre Gesichter sind leer, nur ihre Münder bewegen sich, im Takt einer Glocke, die ihr nur ahnt.",
+      "sprechtext": "Sie sind keine Soldaten. Es sind Menschen, die irgendwann einem Ruf gefolgt sind, schwach, müde, und nie wieder umgekehrt. Ihre Gesichter sind leer, nur ihre Münder bewegen sich, im Takt einer Glocke, die ihr nur ahnt.",
+      "ton": "ruine_hallen_licht_02"
+    },
+    {
+      "text": "Sie kommen auf euch zu, langsam und ohne Wut.",
+      "sprechtext": "Sie kommen auf euch zu, langsam und ohne Wut.",
+      "ton": "ruine_hallen_licht_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch verteidigen",
+      "ziel": "ruine_general",
+      "folge": "Der Kampf beginnt.",
+      "verborgen_wenn": [
+        "knappe_ruf_gefolgt"
+      ],
+      "kampf": {
+        "gegner": "geisterdiener",
+        "ziele": {
+          "sieg": "ruine_general",
+          "flucht": "ruine_general",
+          "niederlage": "ruine_ende_flucht"
+        }
+      }
+    },
+    {
+      "id": "erkennen",
+      "text": "Die Gestalten genauer ansehen",
+      "ziel": "ruine_hallen_knappe",
+      "folge": "Ihr erkennt ein Gesicht.",
+      "sichtbar_wenn": [
+        "knappe_ruf_gefolgt"
+      ]
+    }
+  ]
+}

@@ -14,7 +14,12 @@ def neuer_status(klasse: str | None) -> dict:
     """Startwerte einer Klasse: volles Leben, volle Ressource, leeres Inventar, kein Makel."""
     leben = WERTE["leben"].get(klasse, 10)
     return {"leben": leben, "leben_max": leben, "ressource": WERTE["ressource_max"],
-            "inventar": [], "makel": None}
+            "inventar": [], "makel": None, "plaetze": WERTE["plaetze"], "ultimate_genutzt": False}
+
+
+def plaetze_von(s: dict) -> int:
+    """Inventarplätze eines Spielers (ältere Spielstände kennen das Feld nicht, dann gilt der Standard)."""
+    return s.get("plaetze", WERTE["plaetze"])
 
 
 def fuer_spieler(player) -> dict:
@@ -29,8 +34,9 @@ def fuer_spieler(player) -> dict:
                  "stufe": "klein" if m["rest"] <= 1 else "voll"}
     return {"type": "status", "leben": s["leben"], "leben_max": s["leben_max"],
             "ressource_name": name, "ressource": s["ressource"],
-            "ressource_max": WERTE["ressource_max"], "plaetze": WERTE["plaetze"],
-            "inventar": items, "makel": makel}
+            "ressource_max": WERTE["ressource_max"], "plaetze": plaetze_von(s),
+            "inventar": items, "makel": makel,
+            "ultimate_genutzt": bool(s.get("ultimate_genutzt"))}
 
 
 def _heilen(s: dict, menge: int) -> None:
@@ -38,10 +44,25 @@ def _heilen(s: dict, menge: int) -> None:
     s["leben"] = max(1, min(s["leben_max"], s["leben"] + menge))
 
 
+def _item_geben(room, p, item: str, wer: str) -> None:
+    """Legt item in den Beutel von p. Bei vollem Beutel und Einzelziel (wer != "alle") geht es privat
+    an den nächsten Mitspieler mit freiem Platz (Reihenfolge im Raum, ohne p), sonst verfällt es."""
+    kandidaten = [p]
+    if wer != "alle":
+        kandidaten += [q for q in room.players.values() if q.status and q is not p]
+    for q in kandidaten:
+        if len(q.status["inventar"]) < plaetze_von(q.status):
+            q.status["inventar"].append(item)
+            if q is not p:
+                q.meldungen.append(f"Für dich war noch Platz im Beutel: {ITEMS[item]['name']}.")
+            return
+
+
 def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> None:
     """Wendet die "wirkung" einer Szene an.
 
-    Felder: leben (+/-), ressource (+/-), item (ID), makel (ID, ersetzt den alten), rast (true), wer: alle | wuerfler | zufall.
+    Felder: leben (+/-), ressource (+/-), plaetze (+n Inventarplätze, dauerhaft), item (ID; bei vollem Beutel siehe _item_geben),
+    makel (ID, ersetzt den alten), rast (true), wer: alle | wuerfler | zufall.
     """
     spieler = [p for p in room.players.values() if p.status]
     wer = wirkung.get("wer", "alle")
@@ -55,9 +76,11 @@ def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> Non
             _heilen(s, wirkung["leben"])
         if "ressource" in wirkung:
             s["ressource"] = max(0, min(WERTE["ressource_max"], s["ressource"] + wirkung["ressource"]))
+        if "plaetze" in wirkung:
+            s["plaetze"] = plaetze_von(s) + wirkung["plaetze"]
         item = wirkung.get("item")
-        if item in ITEMS and len(s["inventar"]) < WERTE["plaetze"]:
-            s["inventar"].append(item)
+        if item in ITEMS:
+            _item_geben(room, p, item, wer)
         if wirkung.get("makel") in MAKEL:
             s["makel"] = {"id": wirkung["makel"], "rest": MAKEL[wirkung["makel"]]["dauer"]}
         if wirkung.get("rast"):
@@ -65,6 +88,7 @@ def wirkung_anwenden(room, wirkung: dict, wuerfler_id: str | None = None) -> Non
             plus = max(4, -(-s["leben_max"] // 2)) + WERTE["rast_bonus"].get(p.klasse, 0)
             _heilen(s, plus)
             s["ressource"] = WERTE["ressource_max"]
+            s["ultimate_genutzt"] = False  # die Rast setzt die Ultimates zurück
 
 
 def makel_weiter(room) -> None:
@@ -87,6 +111,21 @@ def makel_weiter(room) -> None:
             p.meldungen.append(MAKEL[m["id"]]["meldung_klein"])
 
 
+def _ressource_fuellen(ziel, geber, inv: list, platz: int, item: dict) -> tuple[str, str | None]:
+    """Trank mit effekt "ressource_voll": setzt die Ressource des Ziels aufs Maximum.
+
+    Ist sie schon voll, bleibt der Trank erhalten ("Du spürst gerade nichts.").
+    """
+    if ziel.status["ressource"] >= WERTE["ressource_max"]:
+        return "Du spürst gerade nichts.", None
+    ziel.status["ressource"] = WERTE["ressource_max"]
+    inv.pop(platz)
+    text = "Eine fremde Kraft durchströmt dich. Deine Reserven sind wieder voll."
+    if ziel is geber:
+        return text, None
+    return f"{item['name']} an {ziel.name} verabreicht.", f"{geber.name} hat dir {item['name']} gegeben. {text}"
+
+
 def item_bewegen(room, geber, platz, ziel_id: str, reichen: bool) -> tuple[str, str | None]:
     """Benutzt ein Item aus dem Inventar des Gebers an einem Ziel oder reicht es weiter.
 
@@ -101,12 +140,14 @@ def item_bewegen(room, geber, platz, ziel_id: str, reichen: bool) -> tuple[str, 
     if reichen:
         if selbst:
             return "Du hast es schon.", None
-        if len(ziel.status["inventar"]) >= WERTE["plaetze"]:
+        if len(ziel.status["inventar"]) >= plaetze_von(ziel.status):
             return f"{ziel.name} hat keinen Platz im Beutel.", None
         ziel.status["inventar"].append(inv.pop(platz))
         return f"{item['name']} an {ziel.name} gereicht.", f"{geber.name} hat dir {item['name']} gegeben."
     if item["art"] != "trank":
         return "Das lässt sich nicht benutzen.", None
+    if item.get("effekt") == "ressource_voll":
+        return _ressource_fuellen(ziel, geber, inv, platz, item)
     vorher = ziel.status["leben"]
     if vorher >= ziel.status["leben_max"]:
         return ("Dein Leben ist schon voll." if selbst else f"{ziel.name} ist unverletzt."), None

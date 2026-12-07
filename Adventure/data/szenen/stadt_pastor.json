@@ -1,0 +1,67 @@
+{
+  "id": "stadt_pastor",
+  "titel": "Der Pastor",
+  "bild": "stadt_kirche",
+  "absaetze": [
+    {
+      "text": "„Ich bete für sie. Für die Soldaten, die vor euch kamen. Ich kenne ihre Namen, und ich habe ihnen jeden Tag gesagt, sie sollen umkehren.“",
+      "sprechtext": "„Ich bete für sie. Für die Soldaten, die vor euch kamen. Ich kenne ihre Namen, und ich habe ihnen jeden Tag gesagt, sie sollen umkehren.“",
+      "ton": "stadt_pastor_01"
+    },
+    {
+      "text": "„Ihr sucht Antworten. Doch das Tal gibt keine, es nimmt. Man erzählt sich, sie folgten einem Geruch: kalter Rauch, altes Eisen. Man erzählt sich, es spricht mit den Stimmen derer, die man liebt.“",
+      "sprechtext": "„Ihr sucht Antworten. Doch das Tal gibt keine, es nimmt. Man erzählt sich, sie folgten einem Geruch: kalter Rauch, altes Eisen. Man erzählt sich, es spricht mit den Stimmen derer, die man liebt.“",
+      "ton": "stadt_pastor_02"
+    },
+    {
+      "text": "„Wenn ihr Stimmen hört, die euch kennen, antwortet ihnen nicht.“ Seine Hände zittern auf dem Stein. „Ich habe wenig Hoffnung für euch. Kehrt um. Bitte.“",
+      "sprechtext": "„Wenn ihr Stimmen hört, die euch kennen, antwortet ihnen nicht.“ Seine Hände zittern auf dem Stein. „Ich habe wenig Hoffnung für euch. Kehrt um. Bitte.“",
+      "ton": "stadt_pastor_03"
+    },
+    {
+      "text": "Als er sich endlich zu euch dreht, ist sein Gesicht grau vor Müdigkeit. „Der Wald prüft nicht eure Stärke. Er prüft, was ihr bereit seid zu verlieren.“",
+      "sprechtext": "Als er sich endlich zu euch dreht, ist sein Gesicht grau vor Müdigkeit. „Der Wald prüft nicht eure Stärke. Er prüft, was ihr bereit seid zu verlieren.“",
+      "ton": "stadt_pastor_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Bleibt ihr eisern, oder hört ihr ihm zu, ohne zu widersprechen? Er wird euch nicht aufhalten, nur warnen.",
+  "setzt": [
+    "geistlicher_gewarnt",
+    "stimmen_gewarnt",
+    "pastor_gehoert"
+  ],
+  "optionen": [
+    {
+      "id": "standhaft",
+      "text": "Standhaft bleiben: Wir gehen trotzdem",
+      "ziel": "stadt_pastor_segen",
+      "folge": "Eine Gruppenprobe auf Willenskraft, die Schwierigkeit ist leicht.",
+      "probe": {
+        "art": "willenskraft",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_pastor_segen",
+          "partial": "stadt_pastor_segen",
+          "fail": "stadt_pastor_blut"
+        }
+      }
+    },
+    {
+      "id": "zuhoeren",
+      "text": "Schweigend zuhören, bis er fertig ist",
+      "ziel": "stadt_pastor_segen",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist leicht.",
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_pastor_segen",
+          "partial": "stadt_pastor_segen",
+          "fail": "stadt_pastor_blut"
+        }
+      }
+    }
+  ]
+}

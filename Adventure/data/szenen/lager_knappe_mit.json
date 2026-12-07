@@ -1,0 +1,43 @@
+{
+  "id": "lager_knappe_mit",
+  "titel": "Ein Träger mehr",
+  "bild": "lager_lichtung_gerettet",
+  "absaetze": [
+    {
+      "text": "Ihr verbindet seinen Arm, so gut es geht. Der Knappe will zuerst nicht, dann nickt er nur. „Ich kann tragen. Mehr kann ich nicht.“",
+      "sprechtext": "Ihr verbindet seinen Arm, so gut es geht. Der Knappe will zuerst nicht, dann nickt er nur. „Ich kann tragen. Mehr kann ich nicht.“",
+      "ton": "lager_knappe_mit_01"
+    },
+    {
+      "text": "Er nimmt euch Last von den Schultern, Seile, Flaschen, Verband, und schnallt sie sich selbst auf den Rücken. Ihr geht leichter als zuvor, auch wenn niemand es laut sagt.",
+      "sprechtext": "Er nimmt euch Last von den Schultern, Seile, Flaschen, Verband, und schnallt sie sich selbst auf den Rücken. Ihr geht leichter als zuvor, auch wenn niemand es laut sagt.",
+      "ton": "lager_knappe_mit_02"
+    },
+    {
+      "text": "Hinter euch bleibt die Lichtung leer zurück. Vor euch liegt der Berg.",
+      "sprechtext": "Hinter euch bleibt die Lichtung leer zurück. Vor euch liegt der Berg.",
+      "ton": "lager_knappe_mit_03"
+    }
+  ],
+  "setzt": [
+    "knappe_begleitet"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Weg zum Berg folgen",
+      "ziel": "ruine",
+      "folge": "Ihr geht weiter, der Knappe humpelt hinter euch."
+    },
+    {
+      "id": "rasten",
+      "text": "Zuerst rasten",
+      "ziel": "lager_rast",
+      "folge": "Ihr sucht euch einen geschützten Platz."
+    }
+  ],
+  "wirkung": {
+    "plaetze": 1,
+    "wer": "alle"
+  }
+}

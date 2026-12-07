@@ -1,0 +1,50 @@
+{
+  "id": "ruine_ruhe",
+  "titel": "Ruhe",
+  "bild": "ruine_ruhe",
+  "absaetze": [
+    {
+      "text": "Vael'Zhur schreit, und der Schrei wird zu Asche. Der Dämon zerfällt in dunklen Staub, der zu Boden fällt, und mit ihm das violette Licht.",
+      "sprechtext": "Vael'Zhur schreit, und der Schrei wird zu Asche. Der Dämon zerfällt in dunklen Staub, der zu Boden fällt, und mit ihm das violette Licht.",
+      "ton": "ruine_ruhe_01"
+    },
+    {
+      "text": "Der Lich sinkt zu Boden, und unter dem Mantel aus Nebel wird ein Mann sichtbar, alt, müde, mit Händen, die nicht mehr zittern. „Aldric“, sagt er. „Mein Name war Aldric.“",
+      "sprechtext": "Der Lich sinkt zu Boden, und unter dem Mantel aus Nebel wird ein Mann sichtbar, alt, müde, mit Händen, die nicht mehr zittern. „Aldric“, sagt er. „Mein Name war Aldric.“",
+      "ton": "ruine_ruhe_02"
+    },
+    {
+      "text": "„Ich habe sie nicht geliebt, ich habe sie besessen. Das ist der Unterschied. Danke, dass ihr ihn mir gezeigt habt.“ Er lächelt, zum ersten Mal seit Jahrhunderten. „Sie wartet nicht auf mich. Aber ich werde sie suchen.“",
+      "sprechtext": "„Ich habe sie nicht geliebt, ich habe sie besessen. Das ist der Unterschied. Danke, dass ihr ihn mir gezeigt habt.“ Er lächelt, zum ersten Mal seit Jahrhunderten. „Sie wartet nicht auf mich. Aber ich werde sie suchen.“",
+      "ton": "ruine_ruhe_03"
+    },
+    {
+      "text": "Dann ist er fort. Der Mantel fällt leer zu Boden. Die Glocke, die ihr den ganzen Weg über gehört habt, läutet ein letztes Mal und schweigt.",
+      "sprechtext": "Dann ist er fort. Der Mantel fällt leer zu Boden. Die Glocke, die ihr den ganzen Weg über gehört habt, läutet ein letztes Mal und schweigt.",
+      "ton": "ruine_ruhe_04"
+    }
+  ],
+  "setzt": [
+    "graf_erloest"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Euch umsehen",
+      "ziel": "ruine_kerker",
+      "folge": "Ihr geht zum Thron.",
+      "verborgen_wenn": [
+        "general_beistand"
+      ]
+    },
+    {
+      "id": "weiter_ritter",
+      "text": "Euch umsehen",
+      "ziel": "ruine_ruhe_ritter",
+      "folge": "Ihr geht zum Thron.",
+      "sichtbar_wenn": [
+        "general_beistand"
+      ]
+    }
+  ]
+}

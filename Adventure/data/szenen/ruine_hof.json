@@ -1,0 +1,72 @@
+{
+  "id": "ruine_hof",
+  "titel": "Der Burghof",
+  "bild": "ruine_hof",
+  "absaetze": [
+    {
+      "text": "Der Burghof liegt still unter dem Vollmond. Gebrochene Säulen stehen wie Zähne im Boden, und in der Mitte steht ein trockener Brunnen, aus dem es nach feuchter Erde riecht.",
+      "sprechtext": "Der Burghof liegt still unter dem Vollmond. Gebrochene Säulen stehen wie Zähne im Boden, und in der Mitte steht ein trockener Brunnen, aus dem es nach feuchter Erde riecht.",
+      "ton": "ruine_hof_01"
+    },
+    {
+      "text": "Hier ist niemand. Und doch ist der Hof nicht leer: In den Fenstern gegenüber bewegt sich Licht, violett und kalt, und manchmal ist es, als sähe es zurück.",
+      "sprechtext": "Hier ist niemand. Und doch ist der Hof nicht leer: In den Fenstern gegenüber bewegt sich Licht, violett und kalt, und manchmal ist es, als sähe es zurück.",
+      "ton": "ruine_hof_02"
+    },
+    {
+      "text": "Es ist der einzige Ort in dieser Burg, an dem euch niemand jagt.",
+      "sprechtext": "Es ist der einzige Ort in dieser Burg, an dem euch niemand jagt.",
+      "ton": "ruine_hof_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was seht ihr euch an? Ihr müsst nicht alles ansehen, aber in der Burg gibt es keine Zeit, die ihr zurückholen könnt.",
+  "optionen": [
+    {
+      "id": "tagebuch",
+      "text": "Den eingestürzten Anbau durchsuchen",
+      "ziel": "ruine_hof_tagebuch",
+      "folge": "Ihr schiebt Balken beiseite.",
+      "verborgen_wenn": [
+        "hinweis_tagebuch"
+      ]
+    },
+    {
+      "id": "bildnis",
+      "text": "Das Bildnis in der Kapelle betrachten",
+      "ziel": "ruine_hof_bildnis_gut",
+      "folge": "Eine Gruppenprobe auf Wissen, die Schwierigkeit ist leicht.",
+      "verborgen_wenn": [
+        "hof_bildnis_gesehen"
+      ],
+      "setzt": [
+        "hof_bildnis_gesehen"
+      ],
+      "probe": {
+        "art": "wissen",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "ruine_hof_bildnis_gut",
+          "partial": "ruine_hof_bildnis_stumm",
+          "fail": "ruine_hof_bildnis_stumm"
+        }
+      }
+    },
+    {
+      "id": "kammer",
+      "text": "Die verriegelte Seitentür öffnen",
+      "ziel": "ruine_hof_kammer",
+      "folge": "Ihr kniet vor dem Schloss.",
+      "nur_klasse": "Dieb",
+      "verborgen_wenn": [
+        "hof_kammer"
+      ]
+    },
+    {
+      "id": "weiter",
+      "text": "Die Haupttreppe hinaufgehen",
+      "ziel": "ruine_hallen",
+      "folge": "Ihr betretet die Burg."
+    }
+  ]
+}

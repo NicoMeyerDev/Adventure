@@ -1,0 +1,33 @@
+{
+  "id": "lager_fund_feuerstein",
+  "titel": "Das Holz",
+  "bild": "lager_feuerstelle",
+  "absaetze": [
+    {
+      "text": "Zwischen dem gestapelten Holz liegt ein kleines Lederbeutelchen mit Feuerstein und Stahl, trocken und griffbereit.",
+      "sprechtext": "Zwischen dem gestapelten Holz liegt ein kleines Lederbeutelchen mit Feuerstein und Stahl, trocken und griffbereit.",
+      "ton": "lager_fund_feuerstein_01"
+    },
+    {
+      "text": "Wenn im Wald eine Fackel erlischt, ist so etwas mehr wert als jede Waffe.",
+      "sprechtext": "Wenn im Wald eine Fackel erlischt, ist so etwas mehr wert als jede Waffe.",
+      "ton": "lager_fund_feuerstein_02"
+    }
+  ],
+  "setzt": [
+    "lager_fund_feuerstein"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Weitersuchen",
+      "ziel": "lager_feuerstelle",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr steckt den Fund ein."
+    }
+  ],
+  "wirkung": {
+    "item": "feuerstein",
+    "wer": "zufall"
+  }
+}

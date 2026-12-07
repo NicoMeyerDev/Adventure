@@ -1,0 +1,36 @@
+{
+  "id": "stadt_abschied",
+  "titel": "Abschied vom Dorf",
+  "bild": "stadt_abschied",
+  "absaetze": [
+    {
+      "text": "Ihr geht durch das Dorf zurück zum Weg, und niemand hält euch auf. Die Menschen am Wegrand heben die Hand und lächeln, als hätten sie es lange geübt, und sehen dabei nach Westen.",
+      "sprechtext": "Ihr geht durch das Dorf zurück zum Weg, und niemand hält euch auf. Die Menschen am Wegrand heben die Hand und lächeln, als hätten sie es lange geübt, und sehen dabei nach Westen.",
+      "ton": "stadt_abschied_01"
+    },
+    {
+      "text": "Dann läutet die Glocke. Einmal, zweimal, dreimal, ohne Ziel, ohne Anlass, und niemand im Dorf hebt den Kopf.",
+      "sprechtext": "Dann läutet die Glocke. Einmal, zweimal, dreimal, ohne Ziel, ohne Anlass, und niemand im Dorf hebt den Kopf.",
+      "ton": "stadt_abschied_02"
+    },
+    {
+      "text": "Hinter dem letzten Haus beginnt ein schmaler Pfad in den Wald, ausgetreten von Füßen, die nicht zurückgekommen sind. Er riecht nach kaltem Rauch und altem Eisen, und er führt dorthin, wohin alle Blicke zeigen.",
+      "sprechtext": "Hinter dem letzten Haus beginnt ein schmaler Pfad in den Wald, ausgetreten von Füßen, die nicht zurückgekommen sind. Er riecht nach kaltem Rauch und altem Eisen, und er führt dorthin, wohin alle Blicke zeigen.",
+      "ton": "stadt_abschied_03"
+    },
+    {
+      "text": "Ihr geht hinein, und die Bäume schließen sich hinter euch wie Hände. Der Tag war lang. Das Licht ist schon müde.",
+      "sprechtext": "Ihr geht hinein, und die Bäume schließen sich hinter euch wie Hände. Der Tag war lang. Das Licht ist schon müde.",
+      "ton": "stadt_abschied_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Ist alles besprochen, was ihr aus dem Dorf mitnehmt?",
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Dem Pfad in den Wald folgen",
+      "ziel": "lager",
+      "folge": "Der Pfad führt euch zum Lager."
+    }
+  ]
+}

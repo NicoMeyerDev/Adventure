@@ -1,4 +1,7 @@
 // Spieler-Client (PC oder Handy): Raum erstellen/beitreten, Lobby, automatisches Wiederverbinden.
+// Entwickler-Szenentest: auf false setzen, um den Button und die Szenenliste auszublenden
+// (der Server hat dafür ein eigenes DEV_SZENEN in web/app.py).
+const DEV_SZENEN = true;
 const $ = (id) => document.getElementById(id);
 let socket = null;
 let myId = null;
@@ -24,12 +27,13 @@ function show(text) {
   $("detail-note").textContent = text;
 }
 
-async function createRoom() {
+/** Legt einen Online-Raum an und tritt bei; dev=true erzeugt einen Raum für den Szenentest. */
+async function createRoom(dev = false) {
   try {
     const res = await fetch("/api/rooms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "online" }),
+      body: JSON.stringify({ mode: "online", dev }),
     });
     if (!res.ok) throw new Error();
     connect((await res.json()).code);
@@ -313,15 +317,57 @@ function narrate(para, done) {
 const PROBEN_NAMEN = {
   wahrnehmung: "Wahrnehmung", geschick: "Geschick", wissen: "Wissen", willenskraft: "Willenskraft",
   taktik: "Taktik", sphaeren: "Sphären", standhalten: "Standhalten",
+  kraft: "Kraft", bekehren: "Überzeugen", ruf: "Willenskraft",
 };
 const URTEILE = { success: "Erfolg", partial: "Teilerfolg", fail: "Fehlschlag" };
 
+// --- W20 mit Three.js (Modul dice3d.js, wird erst beim ersten Wurf geladen) ---
+const dice3d = { api: null, laden: null, ausfall: false };
+
+/** Lädt dice3d.js und legt den Würfel an; liefert die Steuerung oder null, wenn WebGL/Laden scheitert. */
+function holeDice() {
+  if (dice3d.api) return Promise.resolve(dice3d.api);
+  if (dice3d.ausfall) return Promise.resolve(null);
+  if (!dice3d.laden) {
+    dice3d.laden = import("/static/dice3d.js")
+      .then((m) => { dice3d.api = m.createDice($("dice-canvas"), $("dice-d20")); return dice3d.api; })
+      .catch(() => { dice3d.ausfall = true; return null; });
+  }
+  return dice3d.laden;
+}
+
+/** Wartet höchstens ms auf den 3D-Würfel; danach null, damit die Probe nie blockiert. */
+function holeDiceSchnell(ms) {
+  return Promise.race([holeDice(), new Promise((r) => setTimeout(() => r(null), ms))]);
+}
+
+/** Zeigt den ruhenden Würfel mit "?" (3D, sobald geladen; sonst als einfache Zahl-Anzeige). */
+function diceRuhe() {
+  const d20 = $("dice-d20");
+  const zeige = (api) => {
+    d20.classList.toggle("ohne-3d", !api);
+    $("dice-canvas").hidden = !api;
+    if (api) api.rest(20, "?"); else d20.querySelector(".d20-zahl").textContent = "?";
+  };
+  zeige(dice3d.api);
+  if (!dice3d.api && !dice3d.ausfall) holeDice().then((api) => { if (api && !$("dice").hidden && animatedProbe !== shownProbe) zeige(api); });
+}
+
+/** Schließt die Würfel-Animation (Schleife stoppen). */
+function diceStop() {
+  if (dice3d.api) dice3d.api.stop();
+}
+// --- Ende W20 ---
+
 /** Zeigt die Würfelprobe: erst wartet sie auf den Würfler (Tippen), dann rollt der W20 und bremst ab. */
 function showDice(probe) {
+  if (probe.modus === "alle") { showDiceAlle(probe); return; }
   const isHost = lastState && lastState.host === myId;
   const mine = probe.wer_id === myId;
   const box = $("dice");
   const d20 = $("dice-d20");
+  $("dice-alle").hidden = true;
+  d20.hidden = false;
   if (shownProbe !== probe.id) {
     shownProbe = probe.id;
     stopNarration();
@@ -334,8 +380,11 @@ function showDice(probe) {
     $("dice-urteil").textContent = "";
     $("dice-urteil").className = "";
     d20.className = "d20";
-    $("dice-zahl").textContent = "?";
-    const bonus = probe.bonus_von ? ` · Bonus durch den ${probe.bonus_von}` : "";
+    d20.setAttribute("aria-label", "W20");
+    diceStop();
+    diceRuhe();
+    const bonus = probe.bonus_von ? ` · Bonus durch den ${probe.bonus_von}`
+      : probe.werkzeug ? ` · Bonus durch ${probe.werkzeug}` : "";
     $("dice-kopf").textContent =
       `${probe.wer} würfelt auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}${bonus}`;
   }
@@ -346,29 +395,87 @@ function showDice(probe) {
   animatedProbe = probe.id;
   $("dice-wurf").hidden = true;
   $("dice-wartet").hidden = true;
-  void d20.offsetWidth;
-  d20.style.animationDuration = `${probe.dauer}ms`;
   d20.classList.add("rollt");
-  const start = Date.now();
-  const tick = () => {
-    const t = Date.now() - start;
-    if (t < probe.dauer) {
-      $("dice-zahl").textContent = 1 + Math.floor(Math.random() * 20);
-      // Je näher das Ende, desto langsamer wechseln die Zahlen (Spannung)
-      diceTimer = setTimeout(tick, 50 + 220 * (t / probe.dauer) ** 2);
-      return;
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const id = probe.id;
+  holeDiceSchnell(2500).then((api) => {
+    if (shownProbe !== id) return;
+    const fertig = () => {
+      clearTimeout(diceTimer);
+      d20.classList.remove("rollt");
+      d20.classList.add(`ergebnis-${probe.ergebnis}`);
+      if (probe.kritisch === "erfolg") d20.classList.add("erfolg-krit");
+      if (probe.kritisch === "patzer") d20.classList.add("patzer");
+      d20.setAttribute("aria-label", `W20: ${probe.wurf}`);
+      if (api) api.glow(probe.kritisch === "erfolg" ? "krit" : probe.kritisch === "patzer" ? "patzer" : probe.ergebnis, ruhig);
+      const bonus = probe.bonus ? ` ${probe.bonus > 0 ? "+" : "−"} ${Math.abs(probe.bonus)}` : "";
+      $("dice-rechnung").textContent = `${probe.wurf}${bonus} = ${probe.summe}`;
+      $("dice-urteil").textContent = URTEILE[probe.ergebnis];
+      $("dice-urteil").className = probe.ergebnis;
+      $("dice-weiter").hidden = !isHost;
+      if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 3500);
+    };
+    d20.classList.toggle("ohne-3d", !api);
+    $("dice-canvas").hidden = !api;
+    if (api) {
+      api.roll(probe.wurf, ruhig ? 0 : probe.dauer, ruhig, fertig);
+      diceTimer = setTimeout(() => api.finish(), probe.dauer + 400);
+    } else {
+      d20.querySelector(".d20-zahl").textContent = probe.wurf;
+      diceTimer = setTimeout(fertig, ruhig ? 0 : Math.min(probe.dauer, 900));
     }
-    $("dice-zahl").textContent = probe.wurf;
-    if (probe.kritisch === "erfolg") d20.classList.add("erfolg-krit");
-    if (probe.kritisch === "patzer") d20.classList.add("patzer");
-    const bonus = probe.bonus ? ` ${probe.bonus > 0 ? "+" : "−"} ${Math.abs(probe.bonus)}` : "";
-    $("dice-rechnung").textContent = `${probe.wurf}${bonus} = ${probe.summe}`;
-    $("dice-urteil").textContent = URTEILE[probe.ergebnis];
-    $("dice-urteil").className = probe.ergebnis;
-    $("dice-weiter").hidden = !isHost;
-    if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 3500);
-  };
-  tick();
+  });
+}
+
+/** Probe "Gefahr für alle": jeder würfelt selbst, bestanden ist sie, wenn mindestens die Hälfte Erfolg hat. */
+function showDiceAlle(probe) {
+  const isHost = lastState && lastState.host === myId;
+  const box = $("dice");
+  if (shownProbe !== probe.id) {
+    shownProbe = probe.id;
+    stopNarration();
+    clearTimeout(diceTimer);
+    clearTimeout(stepTimer);
+    diceStop();
+    box.hidden = false;
+    $("dice-d20").hidden = true;
+    $("dice-canvas").hidden = true;
+    $("dice-rechnung").textContent = "";
+    $("dice-urteil").textContent = "";
+    $("dice-urteil").className = "";
+    $("dice-weiter").hidden = true;
+  }
+  $("dice-kopf").textContent = `Alle würfeln auf ${PROBEN_NAMEN[probe.art] || probe.art} – Ziel ${probe.dc}`;
+  const liste = $("dice-alle");
+  liste.hidden = false;
+  liste.replaceChildren(...probe.wuerfe.map((e) => {
+    const li = document.createElement("li");
+    li.className = e.status === "gewuerfelt" ? e.ergebnis : "";
+    const name = document.createElement("span");
+    name.textContent = e.name;
+    const wert = document.createElement("span");
+    if (e.status === "gewuerfelt") {
+      const bonus = e.bonus ? ` ${e.bonus > 0 ? "+" : "−"} ${Math.abs(e.bonus)}` : "";
+      wert.textContent = `${e.wurf}${bonus} = ${e.summe} · ${URTEILE[e.ergebnis]}`;
+    } else {
+      wert.textContent = "würfelt gleich...";
+    }
+    li.append(name, wert);
+    return li;
+  }));
+  const ichOffen = probe.wuerfe.some((e) => e.id === myId && e.status === "wartet");
+  $("dice-wurf").hidden = !(probe.status === "wartet" && ichOffen);
+  $("dice-wartet").hidden = !(probe.status === "wartet" && !ichOffen);
+  $("dice-wartet").textContent = "Warte auf die anderen...";
+  if (probe.status !== "gewuerfelt" || animatedProbe === probe.id) return;
+  animatedProbe = probe.id;
+  $("dice-wurf").hidden = true;
+  $("dice-wartet").hidden = true;
+  $("dice-rechnung").textContent = `${probe.erfolge} von ${probe.wuerfe.length} bestanden, nötig sind ${probe.noetig}`;
+  $("dice-urteil").textContent = URTEILE[probe.ergebnis];
+  $("dice-urteil").className = probe.ergebnis;
+  $("dice-weiter").hidden = !isHost;
+  if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 4500);
 }
 
 /** Der Host bestätigt die Probe, danach wechselt die Szene für alle. */
@@ -378,11 +485,19 @@ function confirmProbe(id) {
 }
 
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
+/** Versteckt die Optionen und leert sie, damit nie Buttons einer früheren Szene stehen bleiben. */
+function hideOptions() {
+  const box = $("scene-options");
+  box.replaceChildren();
+  box.hidden = true;
+}
+
+/** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
   // Welche Optionen sichtbar sind, entscheidet der Server (Merkpunkte und Klassen der Gruppe)
   const options = (data.optionen || []).filter((o) => state.optionen.includes(o.id));
-  if (!options.length) { box.hidden = true; return; }
+  if (!options.length) { hideOptions(); return; }
   if (myVote && myVote.key !== key) myVote = null;
   const voted = state.voted.includes(myId) || (myVote && myVote.key === key);
   const waiting = state.players.filter((p) => p.online && p.id !== myId && !state.voted.includes(p.id)).length;
@@ -439,7 +554,7 @@ async function renderScene(state) {
   $("sound").textContent = soundOn ? "Ton an" : "Ton aus";
   const key = `${state.scene}:${state.step}`;
   const voting = state.step >= total && hasOptions;
-  if (voting) renderOptions(state, data, key); else $("scene-options").hidden = true;
+  if (voting) renderOptions(state, data, key); else hideOptions();
   if (key === shownKey) return;
   shownKey = key;
   stopNarration();
@@ -467,9 +582,196 @@ async function renderScene(state) {
   else if (isHost && advance) stepTimer = setTimeout(next, Math.max(6000, para.text.length * 70));
 }
 
+let devData = null;     // Szenenliste und Merkpunkte vom Server (nur Dev)
+
+/** Baut Szenenliste (nach Kapitel gruppiert) und Merkpunkt-Checkboxen einmalig auf. */
+function buildDevBox(data) {
+  const box = $("dev-scenes");
+  box.replaceChildren();
+  for (const g of data.gruppen) {
+    const h = document.createElement("h3");
+    h.textContent = g.name;
+    const grid = document.createElement("div");
+    grid.className = "dev-scenes-grid";
+    for (const s of g.szenen) {
+      const btn = document.createElement("button");
+      btn.className = "dev-scene";
+      btn.textContent = `${s.nr}. ${s.titel}`;
+      const id = document.createElement("small");
+      id.textContent = s.id;
+      btn.appendChild(id);
+      btn.onclick = () => {
+        const flags = [...document.querySelectorAll("#dev-flag-list input:checked")].map((i) => i.value);
+        socket.send(JSON.stringify({ type: "dev_scene", scene: s.id, flags }));
+      };
+      grid.append(btn);
+    }
+    box.append(h, grid);
+  }
+  $("dev-flag-list").replaceChildren(...data.flags.map((f) => {
+    const label = document.createElement("label");
+    label.className = "dev-flag";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.value = f;
+    label.append(cb, document.createTextNode(f));
+    return label;
+  }));
+}
+
+/** Lädt die Dev-Daten einmal und baut die Szenenliste. */
+async function loadDevData() {
+  if (devData) return;
+  try {
+    const res = await fetch("/api/dev/szenen");
+    if (!res.ok) throw new Error();
+    devData = await res.json();
+    buildDevBox(devData);
+  } catch {
+    show("Verbindung unterbrochen, bitte erneut versuchen.");
+  }
+}
+
+/** Zeigt den Button "Szenen testen" im Menü, wenn der Server den Szenentest erlaubt. */
+async function initDevButton() {
+  if (!DEV_SZENEN) return;
+  try {
+    const res = await fetch("/api/dev/szenen");
+    if (!res.ok) return;
+    devData = await res.json();
+    buildDevBox(devData);
+    $("go-dev").hidden = false;
+  } catch {
+    // ohne Server-Freigabe bleibt der Button einfach weg
+  }
+}
+
+
+// --- Kampf: verdeckte Wahl je Runde, der Server löst auf, wenn alle gewählt haben ---
+let kampfAktionen = null;   // Fähigkeiten aller Klassen (vom Server)
+let kampfZiel = null;       // gewählter Gegner (ID)
+let kampfFreund = null;     // gewählter Verbündeter (Spieler-ID)
+let kampfGewaehlt = "";     // Runde, in der ich schon gewählt habe
+const ZIEL_VERBUENDETER = new Set(["heilen", "schutz", "aufhelfen", "vorteil_ziel", "abfangen", "schildwall"]);
+
+/** Lädt die Kampffähigkeiten einmalig. */
+async function ladeKampfAktionen() {
+  if (kampfAktionen) return;
+  try {
+    const res = await fetch("/api/kampf/aktionen");
+    kampfAktionen = res.ok ? await res.json() : {};
+  } catch {
+    kampfAktionen = null;
+    toast("Verbindung unterbrochen, bitte erneut versuchen");
+  }
+}
+
+/** Schickt meine Wahl für die Runde. */
+function sendeKampfWahl(wahl, k) {
+  kampfGewaehlt = `${k.runde}`;
+  socket.send(JSON.stringify({ type: "kampf_wahl", ...wahl }));
+  renderKampf(k);
+}
+
+/** Baut eine Karte (Gegner oder Gruppe) mit Lebensbalken und Hinweisen. */
+function kampfKarte(name, zusatz, leben, max, klasse, gewaehlt, onClick) {
+  const karte = document.createElement("div");
+  karte.className = `kampf-karte ${klasse}${gewaehlt ? " gewaehlt" : ""}`;
+  karte.textContent = name;
+  if (zusatz) { const sm = document.createElement("small"); sm.textContent = zusatz; karte.append(sm); }
+  if (max) {
+    const balken = document.createElement("div");
+    balken.className = "kampf-balken";
+    const fuell = document.createElement("span");
+    fuell.style.width = `${Math.round((leben / max) * 100)}%`;
+    balken.append(fuell);
+    const sm = document.createElement("small");
+    sm.textContent = `${leben}/${max}`;
+    karte.append(balken, sm);
+  }
+  if (onClick) { karte.onclick = onClick; karte.tabIndex = 0; }
+  return karte;
+}
+
+/** Zeigt den Kampf: Gegner, Gruppe, Protokoll der letzten Runde und die Aktionsleiste. */
+function renderKampf(k) {
+  $("kampf").hidden = false;
+  if (!kampfAktionen) { ladeKampfAktionen().then(() => lastState && lastState.kampf && renderKampf(lastState.kampf)); }
+  const lebende = k.gegner.filter((g) => g.leben > 0);
+  if (!lebende.some((g) => g.id === kampfZiel)) kampfZiel = lebende.length ? lebende[0].id : null;
+  const ich = k.spieler.find((p) => p.id === myId);
+  if (!k.spieler.some((p) => p.id === kampfFreund)) kampfFreund = myId;
+  $("kampf-kopf").textContent = k.ende ? k.gegner_name : `${k.gegner_name} · Runde ${k.runde} von ${k.limit}`;
+  $("kampf-gegner").replaceChildren(...k.gegner.map((g) => kampfKarte(
+    g.name, [g.leben <= 0 ? "besiegt" : "", g.nachteil ? "unsicher" : "", g.betaeubt ? "gebunden" : "", g.markiert ? "Beute" : ""].filter(Boolean).join(" · "),
+    g.leben, g.leben_max, "gegner", g.id === kampfZiel && g.leben > 0, g.leben > 0 ? () => { kampfZiel = g.id; renderKampf(k); } : null)));
+  const gruppe = k.spieler.map((p) => kampfKarte(
+    p.name, p.boden ? "am Boden" : (!k.ende && p.gewaehlt ? "bereit" : ""), 0, 0,
+    p.boden ? "boden" : "", p.id === kampfFreund, () => { kampfFreund = p.id; renderKampf(k); }));
+  if (k.schutzbefohlen) {
+    const s = k.schutzbefohlen;
+    gruppe.push(kampfKarte(s.name, s.leben <= 0 ? "gefallen" : "", s.leben, s.leben_max, "", false, null));
+  }
+  $("kampf-gruppe").replaceChildren(...gruppe);
+  $("kampf-log").replaceChildren(...k.log.map((zeile) => { const p = document.createElement("p"); p.textContent = zeile; return p; }));
+  $("kampf-log").scrollTop = $("kampf-log").scrollHeight;
+  // Aktionsleiste
+  const box = $("kampf-aktionen");
+  const info = $("kampf-info");
+  const istHost = lastState && lastState.host === myId;
+  const gewaehlt = kampfGewaehlt === `${k.runde}` && ich && ich.gewaehlt;
+  if (k.ende) {
+    box.replaceChildren();
+    info.textContent = istHost ? "Der Kampf ist vorbei." : "Der Kampf ist vorbei. Der Host führt euch weiter.";
+  } else if (ich && ich.boden) {
+    box.replaceChildren();
+    info.textContent = "Du liegst am Boden. Ein Trank oder eine Heilung bringt dich zurück.";
+  } else if (gewaehlt) {
+    box.replaceChildren();
+    const offen = k.spieler.filter((p) => !p.gewaehlt && !p.boden).length;
+    info.textContent = offen > 0 ? `Gewählt. Warte auf ${offen} weitere...` : "Gewählt.";
+  } else if (kampfAktionen && lastStatus) {
+    const daten = kampfAktionen[myClass];
+    info.textContent = "Wähle deine Aktion.";
+    const knopf = (titel, kosten, text, aus, wahl) => {
+      const b = document.createElement("button");
+      b.textContent = kosten ? `${titel} (${kosten})` : titel;
+      if (text) { const sm = document.createElement("small"); sm.textContent = text; b.append(sm); }
+      b.disabled = aus;
+      b.onclick = () => sendeKampfWahl(wahl, k);
+      return b;
+    };
+    const zielFuer = (typ) => (ZIEL_VERBUENDETER.has(typ) ? kampfFreund : kampfZiel);
+    const knoepfe = [];
+    if (daten) {
+      knoepfe.push(knopf(daten.auto.name, 0, "Kostenlos", false, { art: "auto", ziel: zielFuer(daten.auto.typ) }));
+      daten.aktive.forEach((a, i) => knoepfe.push(knopf(
+        a.name, a.kosten, a.text, a.typ === "ausserhalb" || a.kosten > lastStatus.ressource,
+        { art: "aktive", index: i, ziel: zielFuer(a.typ) })));
+      knoepfe.push(knopf(daten.ultimate.name, 0, daten.ultimate.text, !!lastStatus.ultimate_genutzt,
+        { art: "ultimate", ziel: zielFuer(daten.ultimate.typ) }));
+    }
+    lastStatus.inventar.forEach((item, platz) => {
+      if (item.art === "trank") knoepfe.push(knopf(item.name, 0, "Tippe vorher eine Person an", false, { art: "trank", index: platz, ziel: kampfFreund }));
+    });
+    box.replaceChildren(...knoepfe);
+  }
+  $("kampf-runde").hidden = !(istHost && !k.ende && k.spieler.some((p) => !p.gewaehlt && !p.boden) && k.spieler.some((p) => p.gewaehlt));
+  $("kampf-weiter").hidden = !(istHost && k.ende);
+}
+
+$("kampf-runde").onclick = () => socket.send(JSON.stringify({ type: "kampf_runde" }));
+$("kampf-weiter").onclick = () => socket.send(JSON.stringify({ type: "kampf_weiter" }));
+
 function render(state) {
+  if (state.kampf) renderKampf(state.kampf);
+  else $("kampf").hidden = true;
   if (state.probe) showDice(state.probe);
-  else { $("dice").hidden = true; clearTimeout(diceTimer); }
+  else { $("dice").hidden = true; clearTimeout(diceTimer); diceStop(); }
+  const devHost = DEV_SZENEN && state.dev && state.host === myId;
+  $("dev-list").hidden = !devHost;
+  $("dev-box").hidden = !(devHost && !state.scene);
+  if (devHost) loadDevData();
   if (state.scene) {
     $("menu").hidden = $("start").hidden = $("klasse").hidden = $("lobby").hidden = true;
     $("back-top").hidden = false;
@@ -485,6 +787,7 @@ function render(state) {
   const picking = !myClass || changingClass;
   $("klasse").hidden = !picking;
   if (!picking) closeDetail();
+  $("dev-box").hidden = !devHost || picking;
   $("lobby").hidden = picking;
   if (picking) {
     show("");
@@ -495,8 +798,8 @@ function render(state) {
   $("players").replaceChildren(...state.players.map((p) => playerRow(p, state)));
   $("ready").textContent = isReady ? "Nicht bereit" : "Bereit";
   $("ready").classList.toggle("ready-on", isReady);
-  $("begin").hidden = state.host !== myId || state.started;
-  show(state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
+  $("begin").hidden = state.host !== myId || state.started || (DEV_SZENEN && state.dev);
+  show(DEV_SZENEN && state.dev ? `Szenentest · ${state.players.length} von ${state.max} Spielern` : state.started ? "Das Spiel beginnt..." : `${state.players.length} von ${state.max} Spielern`);
 }
 
 /** Zeigt wieder das Startmenü (ohne Raum). */
@@ -546,7 +849,9 @@ $("back-top").onclick = () => {
   else leaveRoom();
 };
 $("go-online").onclick = () => { $("menu").hidden = true; $("start").hidden = false; $("back-top").hidden = false; $("name").focus(); };
-$("create").onclick = createRoom;
+$("create").onclick = () => createRoom();
+$("go-dev").onclick = () => { $("name").value = "Entwickler"; createRoom(true); };
+$("dev-list").onclick = () => socket.send(JSON.stringify({ type: "dev_liste" }));
 $("join").onclick = joinRoom;
 $("ready").onclick = () => {
   isReady = !isReady;
@@ -588,5 +893,6 @@ $("dice-weiter").onclick = () => confirmProbe(shownProbe);
 $("begin").onclick = () => socket.send(JSON.stringify({ type: "start" }));
 
 restore();
+initDevButton();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");

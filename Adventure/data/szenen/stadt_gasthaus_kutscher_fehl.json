@@ -1,0 +1,26 @@
+{
+  "id": "stadt_gasthaus_kutscher_fehl",
+  "titel": "Gasthaus: Streit am Fenster",
+  "bild": "stadt_tisch",
+  "absaetze": [
+    {
+      "text": "Der Kutscher spricht halblaut mit sich selbst und widerspricht sich im selben Atemzug. „Die Straße ist sicher. Nein, ist sie nicht. Die Truppen kommen zurück, bald, gestern schon.“",
+      "sprechtext": "Der Kutscher spricht halblaut mit sich selbst und widerspricht sich im selben Atemzug. „Die Straße ist sicher. Nein, ist sie nicht. Die Truppen kommen zurück, bald, gestern schon.“",
+      "ton": "stadt_gasthaus_kutscher_fehl_01"
+    },
+    {
+      "text": "Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.",
+      "sprechtext": "Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.",
+      "ton": "stadt_gasthaus_kutscher_fehl_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück an euren Tisch",
+      "ziel": "stadt_gasthaus",
+      "folge": "Ihr wendet den Blick ab.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

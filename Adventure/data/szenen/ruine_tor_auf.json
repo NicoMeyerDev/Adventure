@@ -1,0 +1,20 @@
+{
+  "id": "ruine_tor_auf",
+  "titel": "Offen",
+  "bild": "ruine_tor",
+  "absaetze": [
+    {
+      "text": "Der Flügel schwingt auf, ohne einen Laut, als hätte er nur auf euch gewartet. Ihr tretet ein, und hinter euch schließt sich nichts.",
+      "sprechtext": "Der Flügel schwingt auf, ohne einen Laut, als hätte er nur auf euch gewartet. Ihr tretet ein, und hinter euch schließt sich nichts.",
+      "ton": "ruine_tor_auf_01"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "In den Burghof gehen",
+      "ziel": "ruine_hof",
+      "folge": "Ihr betretet den Hof."
+    }
+  ]
+}

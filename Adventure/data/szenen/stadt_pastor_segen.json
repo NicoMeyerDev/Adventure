@@ -1,0 +1,34 @@
+{
+  "id": "stadt_pastor_segen",
+  "titel": "Der Pastor: Ein Segen",
+  "bild": "stadt_pastor_segen",
+  "absaetze": [
+    {
+      "text": "Er verstummt. Dann legt er euch nacheinander zwei Finger auf die Stirn, kalt und trocken wie Papier. „Wenn es sein muss. Möge irgendetwas von euch zurückkommen.“",
+      "sprechtext": "Er verstummt. Dann legt er euch nacheinander zwei Finger auf die Stirn, kalt und trocken wie Papier. „Wenn es sein muss. Möge irgendetwas von euch zurückkommen.“",
+      "ton": "stadt_pastor_segen_01"
+    },
+    {
+      "text": "Eine Wärme geht durch euch, kurz und leise, und der Pastor sinkt wieder auf die Knie, als hätte ihn das Segnen mehr gekostet als euch.",
+      "sprechtext": "Eine Wärme geht durch euch, kurz und leise, und der Pastor sinkt wieder auf die Knie, als hätte ihn das Segnen mehr gekostet als euch.",
+      "ton": "stadt_pastor_segen_02"
+    }
+  ],
+  "setzt": [
+    "pastor_segen"
+  ],
+  "wirkung": {
+    "leben": 2,
+    "ressource": 1,
+    "wer": "alle"
+  },
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr geht hinaus, und die Wärme bleibt noch ein Stück bei euch.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

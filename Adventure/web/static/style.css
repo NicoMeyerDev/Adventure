@@ -21,7 +21,7 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .moon, .tagline { display: none; }
 
 /* Szene: Bild als Hintergrund, Text unten */
-.scene { position: absolute; inset: 0; z-index: 3; background: center / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; }
+.scene { position: absolute; inset: 0; z-index: 3; background: center top / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; }
 .scene[hidden] { display: none; }
 .status { position: absolute; top: .8rem; right: .8rem; z-index: 2; display: flex; flex-direction: column; gap: .35rem; width: min(15rem, 40vw); }
 .status[hidden] { display: none; }
@@ -48,29 +48,34 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 @keyframes delta-an { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes delta { to { opacity: 0; } }
 .scene h2 { margin: 0 0 -3rem 8%; position: relative; z-index: 1; font-size: clamp(1rem, 2.4vw, 1.8rem); letter-spacing: .12em; text-shadow: 0 2px 8px #000; }
-.scene-box { margin: 0; padding: 4rem 8% 3.5%; background: linear-gradient(to bottom, transparent, rgba(5, 3, 10, .85) 55%); min-height: 7.5rem; display: flex; flex-direction: column; gap: .6rem; }
-.scene-box p { margin: 0; text-shadow: 0 2px 8px #000, 0 0 3px #000; font-size: clamp(.95rem, 1.9vw, 1.35rem); line-height: 1.55; transition: opacity .25s ease-out; }
+.scene-box { margin: 0; padding: 3rem 8% 1rem; min-height: 7.5rem; max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; }
+.scene-box p { margin: 0; text-shadow: 0 0 3px #000, 0 0 8px #000, 0 2px 14px #000, 0 0 26px rgba(0, 0, 0, .9); font-size: clamp(.95rem, 1.9vw, 1.35rem); line-height: 1.55; transition: opacity .25s ease-out; }
 .scene-box p.aus { opacity: 0; }
-.options { display: flex; flex-direction: column; gap: .5rem; }
-.options button { width: 100%; text-align: left; min-height: 52px; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .4rem .6rem; }
+.options[hidden] { display: none; }
+.options button { width: 100%; text-align: left; min-height: 48px; }
 .options button.gewaehlt { filter: brightness(1.4); }
 .options small { display: block; opacity: .75; font-size: .8em; font-weight: normal; }
-.options .wartet { margin: 0; font-size: .9rem; opacity: .75; }
+.options .wartet { grid-column: 1 / -1; margin: 0; font-size: .9rem; opacity: .75; }
 .scene-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .scene-actions .primary { min-width: 12rem; min-height: 52px; margin-left: auto; }
 
 /* Würfelprobe: Overlay über der Szene */
-.dice { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; background: rgba(5, 3, 10, .97); text-shadow: 0 2px 8px #000; text-align: center; }
+.dice { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: clamp(1rem, 7vh, 4rem); gap: .8rem; background: rgba(5, 3, 10, .97); text-shadow: 0 2px 8px #000; text-align: center; }
 .dice[hidden] { display: none; }
 .dice p { margin: 0; font-size: clamp(1rem, 2.2vw, 1.5rem); }
 #dice-kopf { letter-spacing: .08em; opacity: .9; }
-.d20 { width: clamp(9rem, 22vw, 14rem); aspect-ratio: 1 / 1.1; display: grid; place-items: center; clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); background: radial-gradient(circle at 35% 30%, #6b4bc4, #2a1c55 70%); box-shadow: inset 0 0 2rem rgba(0, 0, 0, .6); }
-.d20 span { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: bold; }
-.d20 { cursor: default; }
-.d20.rollt { animation: wuerfeln 1.5s cubic-bezier(.2, .7, .3, 1); }
-.d20.erfolg-krit { background: radial-gradient(circle at 35% 30%, #f5d47a, #8a6a1c 70%); }
-.d20.patzer { background: radial-gradient(circle at 35% 30%, #d9544f, #5a1210 70%); }
-@keyframes wuerfeln { 0% { transform: rotate(0) scale(.6); } 60% { transform: rotate(540deg) scale(1.1); } 100% { transform: rotate(720deg) scale(1); } }
+/* W20: Three.js-Canvas über dem ganzen Overlay (dice3d.js); .d20 ist Platzhalter für Größe und Position, ohne WebGL zeigt es die Zahl */
+#dice-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dice > :not(#dice-canvas) { position: relative; }
+.d20 { width: min(34rem, 80vw); height: min(40vh, 21rem); cursor: default; display: flex; align-items: center; justify-content: center; }
+.d20-zahl { display: none; font-size: clamp(5rem, 22vh, 9rem); font-weight: bold; line-height: 1; color: #f1eefb; text-shadow: 0 0 .6rem rgba(200, 190, 255, .85), 0 1px 2px #000; }
+.d20.ohne-3d .d20-zahl { display: block; }
+.d20.ohne-3d.ergebnis-success .d20-zahl { color: #b9e6a0; text-shadow: 0 0 1.2rem rgba(110, 231, 168, .85); }
+.d20.ohne-3d.ergebnis-partial .d20-zahl { color: #f0d58c; text-shadow: 0 0 1rem rgba(212, 175, 106, .75); }
+.d20.ohne-3d.ergebnis-fail .d20-zahl { color: #e88a86; text-shadow: 0 0 .8rem rgba(200, 50, 45, .6); }
+.d20.ohne-3d.erfolg-krit .d20-zahl { color: #f7e3ae; text-shadow: 0 0 1.4rem rgba(212, 175, 106, .95); }
+.d20.ohne-3d.patzer .d20-zahl { color: #e88a86; text-shadow: 0 0 1.2rem rgba(200, 50, 45, .8); }
 #dice-urteil { font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: bold; letter-spacing: .1em; }
 #dice-urteil.success { color: #b9e6a0; }
 #dice-urteil.partial { color: #f0d58c; }
@@ -193,3 +198,48 @@ button.link { min-height: 36px; }
 #lobby .avatar { width: 1.6rem; height: 1.6rem; font-size: .85rem; }
 #room-code { font-size: 1.6rem; margin-top: .1rem; }
 #lobby .code-label { font-size: .7rem; }
+
+/* Entwickler-Szenentest (DEV_SZENEN): Szenenliste rechts neben dem Lobby-Menü */
+.dev-box { position: absolute; left: 38%; right: 3%; top: 4%; bottom: 4%; z-index: 2; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .8rem; background: rgba(10, 6, 18, .88); border: 1px solid var(--line); border-radius: .5rem; }
+.dev-box[hidden] { display: none; }
+.dev-box h2 { margin: 0; font-size: 1.1rem; letter-spacing: .1em; }
+.dev-box h3 { margin: .6rem 0 .3rem; font-size: .85rem; color: var(--gold); text-transform: uppercase; letter-spacing: .12em; }
+.dev-scenes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .4rem; }
+.dev-scene { display: grid; gap: .1rem; min-height: 48px; padding: .4rem 1.8rem; text-align: center; }
+.dev-scene small { color: var(--muted); font-size: .7rem; }
+.dev-box summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent-soft); }
+.dev-flag { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.dev-flag input { width: 1.6rem; min-height: 0; height: 1.6rem; flex: none; }
+@media (max-aspect-ratio: 4/3) { .dev-box { position: static; margin: 1rem 0 0; } }
+
+/* Kampf: Overlay mit Gegnern, Gruppe, Protokoll und Aktionsleiste (Tablet quer, Touch-Ziele mind. 48px) */
+.kampf { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; gap: .6rem; padding: clamp(.6rem, 2.5vh, 1.6rem) clamp(.8rem, 4vw, 3rem); background: rgba(5, 3, 10, .95); text-shadow: 0 2px 8px #000; overflow-y: auto; }
+.kampf[hidden] { display: none; }
+.kampf p { margin: 0; }
+#kampf-kopf { letter-spacing: .1em; text-transform: uppercase; opacity: .9; text-align: center; }
+.kampf-reihe { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.kampf-karte { min-width: 9.5rem; min-height: 48px; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); cursor: pointer; text-align: center; }
+.kampf-karte.gegner { border-color: #7a3a3a; }
+.kampf-karte.gewaehlt { outline: 2px solid var(--gold); }
+.kampf-karte.boden { opacity: .55; }
+.kampf-karte small { display: block; opacity: .8; }
+.kampf-balken { height: .45rem; margin-top: .3rem; border-radius: .25rem; background: #000; overflow: hidden; }
+.kampf-balken > span { display: block; height: 100%; background: #c0504d; }
+.kampf-karte:not(.gegner) .kampf-balken > span { background: var(--ok); }
+.kampf-log { min-height: 4.5rem; max-height: 22vh; overflow-y: auto; padding: .5rem .8rem; border-left: 3px solid var(--line); font-size: clamp(.9rem, 1.8vw, 1.15rem); }
+.kampf-log p + p { margin-top: .25rem; }
+#kampf-info { text-align: center; opacity: .85; }
+.kampf-aktionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .5rem; }
+.kampf-aktionen button { min-height: 56px; text-align: left; }
+.kampf-aktionen button:disabled { opacity: .4; cursor: not-allowed; }
+.kampf-aktionen small { display: block; opacity: .75; font-size: .78em; font-weight: normal; }
+.kampf-host { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; }
+.kampf-host button { min-height: 52px; }
+.kampf-host .primary { min-width: 12rem; margin-left: auto; }
+
+/* Probe "Gefahr für alle": jeder würfelt selbst, die Liste zeigt die Würfe */
+.dice-alle { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; min-width: min(30rem, 90vw); font-size: clamp(1rem, 2.2vw, 1.4rem); }
+.dice-alle li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .4rem .9rem; border-left: 3px solid var(--line); background: rgba(30, 24, 48, .7); }
+.dice-alle li.success { border-color: #6ee7a8; }
+.dice-alle li.partial { border-color: #d4af6a; }
+.dice-alle li.fail { border-color: #c0504d; }

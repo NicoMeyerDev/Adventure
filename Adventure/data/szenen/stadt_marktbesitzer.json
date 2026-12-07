@@ -1,0 +1,29 @@
+{
+  "id": "stadt_marktbesitzer",
+  "titel": "Der Marktbesitzer",
+  "bild": "stadt_markt",
+  "absaetze": [
+    {
+      "text": "Der Marktbesitzer ist ein breiter Mann mit rotem Gesicht, und er schimpft schon, bevor ihr ihn erreicht. Der Dieb hat ihm Ware und eine Handvoll Münzen vom Stand gerissen, zum dritten Mal in dieser Woche.",
+      "sprechtext": "Der Marktbesitzer ist ein breiter Mann mit rotem Gesicht, und er schimpft schon, bevor ihr ihn erreicht. Der Dieb hat ihm Ware und eine Handvoll Münzen vom Stand gerissen, zum dritten Mal in dieser Woche.",
+      "ton": "stadt_marktbesitzer_01"
+    },
+    {
+      "text": "„Die Soldaten sind vor einer Woche durchgekommen“, sagt er plötzlich, leiser. „Nach Westen, in Reih und Glied. Ich habe ihnen Brot verkauft, sie haben bezahlt.“ Er lächelt. „Zurückgekommen ist keiner, um sich zu beschweren.“",
+      "sprechtext": "„Die Soldaten sind vor einer Woche durchgekommen“, sagt er plötzlich, leiser. „Nach Westen, in Reih und Glied. Ich habe ihnen Brot verkauft, sie haben bezahlt.“ Er lächelt. „Zurückgekommen ist keiner, um sich zu beschweren.“",
+      "ton": "stadt_marktbesitzer_02"
+    }
+  ],
+  "setzt": [
+    "markt_zugehoert"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück auf den Markt",
+      "ziel": "stadt_markt",
+      "folge": "Ihr lasst ihn stehen, und er ruft schon wieder.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

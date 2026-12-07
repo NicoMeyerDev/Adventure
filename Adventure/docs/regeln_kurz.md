@@ -30,7 +30,7 @@ Warum: Die Spanne ist klein (9 bis 16), damit sich keine Klasse zerbrechlich anf
 
 ## 3. Würfel und Proben
 
-**W20 + Bonus gegen Schwierigkeit** (so in `checks.py`): trivial 8, leicht 10, normal 12, schwer 15, sehr_schwer 17, extrem 18.
+**W20 + Bonus gegen Schwierigkeit** (so in `checks.py`): trivial 8, leicht 10, normal 12, schwer 15, sehr_schwer 17, extrem 18, aussichtslos 19 (nur 10 % ohne Bonus).
 - **Nat 20** ist immer Erfolg, **Nat 1** immer Fehlschlag.
 - **Teilerfolg:** 1 bis 2 Punkte unter der Schwierigkeit. Es gelingt mit Preis (Zeit, Leben, Lärm, Ressource).
 - **Vorteil/Nachteil:** zwei Würfel, besserer bzw. schlechterer zählt. Beides zusammen hebt sich auf.
@@ -69,6 +69,7 @@ Lücken: Bollwerk (Eiserne Haut ist nur ein Kampf-Passiv) und freies Überzeugen
 - **4 Plätze pro Spieler.** Schlüssel und Story-Gegenstände (Karten, Briefe) belegen keinen Platz.
 - **Arten:** *Trank* (heilt 4, einmalig), *Werkzeug* (Seil, Fackel, Öl, Keil: +2 auf die passende Probe, verbraucht sich bei Nutzung), *Schlüssel/Fundstück* (kein Platz, wird von der Story geprüft).
 - **Benutzen:** Außerhalb des Kampfes frei, im Kampf kostet es die Aktion. Man darf einem anderen Spieler etwas geben.
+- **Rätseltrank:** Der "Unbekannte Trank" (Geschenk des Händlers) füllt beim Trinken die Ressource des Trinkers auf das Maximum, heilt aber kein Leben. Ist die Ressource schon voll, wird er nicht verbraucht ("Du spürst gerade nichts."). Er belegt einen Platz und lässt sich reichen. Hat der Empfänger keinen Platz, geht er privat an den nächsten Mitspieler mit freiem Platz, sonst verfällt er.
 - **Start:** Gruppe hat 2 Tränke. Wer im Kapitel keinen Priester hat, findet unauffällig einen dritten.
 - **Kein Gold.** Es gibt keine Läden in 60 bis 90 Minuten, Gold wäre toter Ballast. Belohnungen sind Gegenstände und Story-Folgen.
 

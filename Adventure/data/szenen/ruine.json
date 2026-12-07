@@ -1,0 +1,46 @@
+{
+  "id": "ruine",
+  "titel": "Der Weg zum Berg",
+  "bild": "ruine",
+  "absaetze": [
+    {
+      "text": "Der Wald lichtet sich, und der Berg steht plötzlich da, als wäre er die ganze Zeit hinter euch gewachsen. Auf seinem Gipfel ragt eine Burg in den Himmel, zerklüftet und schwarz, und in ihren Fenstern liegt ein violettes Leuchten, das nicht flackert.",
+      "sprechtext": "Der Wald lichtet sich, und der Berg steht plötzlich da, als wäre er die ganze Zeit hinter euch gewachsen. Auf seinem Gipfel ragt eine Burg in den Himmel, zerklüftet und schwarz, und in ihren Fenstern liegt ein violettes Leuchten, das nicht flackert.",
+      "ton": "ruine_01"
+    },
+    {
+      "text": "Der Pfad windet sich zwischen morschen Zäunen den Hang hinauf, nass und glitschig vom Nebel. Zwei Feuerschalen glimmen am zerfallenen Torbogen vor euch, und dahinter zeichnet sich im Dunst ein uraltes Viadukt ab, dessen Bögen längst gesprungen sind.",
+      "sprechtext": "Der Pfad windet sich zwischen morschen Zäunen den Hang hinauf, nass und glitschig vom Nebel. Zwei Feuerschalen glimmen am zerfallenen Torbogen vor euch, und dahinter zeichnet sich im Dunst ein uraltes Viadukt ab, dessen Bögen längst gesprungen sind.",
+      "ton": "ruine_02"
+    },
+    {
+      "text": "An einem Pfosten am Wegrand hängt ein zerrissenes Banner mit einem violetten Kompassstern. Der Wind steht still, doch der Stoff bewegt sich.",
+      "sprechtext": "An einem Pfosten am Wegrand hängt ein zerrissenes Banner mit einem violetten Kompassstern. Der Wind steht still, doch der Stoff bewegt sich.",
+      "ton": "ruine_03"
+    },
+    {
+      "text": "Irgendwo unter euch läutet eine Glocke. Einmal, zweimal, dreimal.",
+      "sprechtext": "Irgendwo unter euch läutet eine Glocke. Einmal, zweimal, dreimal.",
+      "ton": "ruine_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Der Pfad ist steil, nass und von Nebel verhüllt. Wer geht voran, und wer sichert die anderen? Werkzeuge helfen, wenn ihr welche dabeihabt.",
+  "optionen": [
+    {
+      "id": "viadukt",
+      "text": "Den Pfad hinaufsteigen",
+      "ziel": "ruine_viadukt_erfolg",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "ruine_viadukt_erfolg",
+          "partial": "ruine_viadukt_teil",
+          "fail": "ruine_viadukt_fehl"
+        }
+      }
+    }
+  ]
+}

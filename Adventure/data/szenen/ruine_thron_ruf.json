@@ -1,0 +1,29 @@
+{
+  "id": "ruine_thron_ruf",
+  "titel": "Eine Stimme, die ihr kennt",
+  "bild": "ruine_thron",
+  "absaetze": [
+    {
+      "text": "Ihr haltet nicht stand, nicht ganz. Jemand flüstert euren Namen, mit der Stimme einer Mutter, eines Freundes, eines Toten, und ein Teil von euch antwortet.",
+      "sprechtext": "Ihr haltet nicht stand, nicht ganz. Jemand flüstert euren Namen, mit der Stimme einer Mutter, eines Freundes, eines Toten, und ein Teil von euch antwortet.",
+      "ton": "ruine_thron_ruf_01"
+    },
+    {
+      "text": "Es kostet euch Kraft, euch wieder loszureißen. Als ihr es geschafft habt, steht der Lich vor euch.",
+      "sprechtext": "Es kostet euch Kraft, euch wieder loszureißen. Als ihr es geschafft habt, steht der Lich vor euch.",
+      "ton": "ruine_thron_ruf_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Euch dem Lich stellen",
+      "ziel": "ruine_thron_lich",
+      "folge": "Ihr hebt die Waffen."
+    }
+  ],
+  "wirkung": {
+    "leben": -1,
+    "wer": "alle"
+  }
+}

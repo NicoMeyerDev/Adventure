@@ -23,6 +23,7 @@
     <section id="menu">
       <button id="go-online" class="primary">Online spielen</button>
       <a class="button" href="/table">Lokal spielen</a>
+      <button id="go-dev" class="secondary" hidden>Szenen testen</button>
     </section>
 
     <section id="start" hidden>
@@ -52,6 +53,15 @@
 
     <p id="message" role="status"></p>
     </div>
+    <!-- Entwickler-Szenentest: nur für den Host im Dev-Raum, Szene wählen und Merkpunkte setzen -->
+    <section id="dev-box" class="dev-box" hidden>
+      <h2>Szenen testen</h2>
+      <div id="dev-scenes"></div>
+      <details id="dev-flags">
+        <summary>Merkpunkte setzen</summary>
+        <div id="dev-flag-list"></div>
+      </details>
+    </section>
   </main>
   <!-- Szene: Bild im Hintergrund, Erzähltext unten, Weiter nur für den Host -->
   <div id="scene" class="scene" hidden>
@@ -70,14 +80,18 @@
       <div id="scene-options" class="options" hidden></div>
       <div class="scene-actions">
         <button id="sound" class="link" aria-label="Ton an oder aus">Ton an</button>
+        <button id="dev-list" class="secondary" hidden>Szenenliste</button>
         <button id="scene-next" class="primary" hidden>Weiter</button>
       </div>
     </div>
   </div>
   <!-- Würfelprobe: W20 rollt, danach Ergebnis; der Host bestätigt (oder es geht automatisch weiter) -->
   <div id="dice" class="dice" hidden>
+    <!-- Der Würfel wird per Three.js auf das Canvas gezeichnet (dice3d.js, erst beim ersten Wurf geladen); #dice-d20 ist Platzhalter und Fallback -->
+    <canvas id="dice-canvas" aria-hidden="true"></canvas>
     <p id="dice-kopf"></p>
-    <div id="dice-d20" class="d20"><span id="dice-zahl">20</span></div>
+    <ul id="dice-alle" class="dice-alle" hidden></ul>
+    <div id="dice-d20" class="d20" role="img" aria-label="W20"><span class="d20-zahl"></span></div>
     <p id="dice-rechnung"></p>
     <p id="dice-urteil"></p>
     <button id="dice-wurf" class="primary" hidden>Würfeln</button>
@@ -86,6 +100,19 @@
   </div>
   </div>
   <!-- Inventar (Taste I) und Charakter (Taste C): immer nur eins offen -->
+  <!-- Kampf: Gegner, Gruppe, Rundenprotokoll und Aktionsleiste; jeder wählt verdeckt, der Host schließt die Runde ab -->
+  <div id="kampf" class="kampf" hidden>
+    <p id="kampf-kopf"></p>
+    <div id="kampf-gegner" class="kampf-reihe"></div>
+    <div id="kampf-gruppe" class="kampf-reihe"></div>
+    <div id="kampf-log" class="kampf-log" aria-live="polite"></div>
+    <p id="kampf-info"></p>
+    <div id="kampf-aktionen" class="kampf-aktionen"></div>
+    <div class="kampf-host">
+      <button id="kampf-runde" class="secondary" hidden>Runde jetzt beenden</button>
+      <button id="kampf-weiter" class="primary" hidden>Weiter</button>
+    </div>
+  </div>
   <p id="toast" class="toast" role="status" hidden></p>
   <div id="panel" class="panel-win" hidden role="dialog" aria-modal="true">
     <div class="panel-body">

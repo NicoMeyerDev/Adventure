@@ -1,0 +1,341 @@
+{
+  "_hinweis": "Kampfwirkung der Klassenfähigkeiten (Entwurf des Mechanik-Agenten, Nico gibt frei). typ 'ausserhalb' = im Kampf nicht nutzbar. Ultimates: einmal pro Kapitel, die Rast setzt sie zurück.",
+  "Krieger": {
+    "auto": {
+      "name": "Wuchtiger Schlag",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 3,
+      "taumeln": true
+    },
+    "aktive": [
+      {
+        "name": "Kampfschrei",
+        "kosten": 1,
+        "typ": "nachteil_gegner",
+        "text": "Ein Gegner schreckt zurück."
+      },
+      {
+        "name": "Wilde Schläge",
+        "kosten": 2,
+        "typ": "angriff",
+        "text": "Zwei Angriffe mit -2.",
+        "schaden": 3,
+        "treffer": 2,
+        "bonus": -2
+      },
+      {
+        "name": "Durchbrechen",
+        "kosten": 0,
+        "typ": "ausserhalb",
+        "text": "Nur außerhalb des Kampfes."
+      }
+    ],
+    "ultimate": {
+      "name": "Standarte des Krieges",
+      "kosten": 0,
+      "typ": "standarte",
+      "text": "Verbündete +1 auf Angriffe, Gegner Schutzstufe -1."
+    }
+  },
+  "Dieb": {
+    "auto": {
+      "name": "Dolchstich",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2,
+      "bonus_wenn_geschwaecht": 1
+    },
+    "aktive": [
+      {
+        "name": "Verstohlenheit",
+        "kosten": 1,
+        "typ": "vorteil_selbst",
+        "text": "Dein nächster Angriff hat Vorteil."
+      },
+      {
+        "name": "Nierenhieb",
+        "kosten": 2,
+        "typ": "angriff",
+        "text": "+2 auf den Wurf, der Gegner ist betäubt.",
+        "schaden": 4,
+        "bonus": 2,
+        "betaeubt": 1
+      },
+      {
+        "name": "Dietrich",
+        "kosten": 0,
+        "typ": "ausserhalb",
+        "text": "Nur außerhalb des Kampfes."
+      }
+    ],
+    "ultimate": {
+      "name": "Schattenmeister",
+      "kosten": 0,
+      "typ": "sicherer_treffer",
+      "text": "Dein nächster Angriff trifft sicher mit doppeltem Schaden."
+    }
+  },
+  "Zauberer": {
+    "auto": {
+      "name": "Arkanes Geschoss",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2,
+      "trifft_immer": true
+    },
+    "aktive": [
+      {
+        "name": "Fesselnder Bann",
+        "kosten": 2,
+        "typ": "betaeubt",
+        "text": "Ein Gegner ist gefesselt und setzt aus.",
+        "runden": 1
+      },
+      {
+        "name": "Nebel der Starre",
+        "kosten": 3,
+        "typ": "nachteil_alle",
+        "text": "Alle Gegner haben Nachteil auf ihre Angriffe."
+      },
+      {
+        "name": "Wundersames Mahl",
+        "kosten": 0,
+        "typ": "ausserhalb",
+        "text": "Nur außerhalb des Kampfes."
+      }
+    ],
+    "ultimate": {
+      "name": "Stunde der Starre",
+      "kosten": 0,
+      "typ": "alle_betaeubt",
+      "text": "Alle Gegner setzen eine Runde aus."
+    }
+  },
+  "Priester": {
+    "auto": {
+      "name": "Strahlender Funke",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2
+    },
+    "aktive": [
+      {
+        "name": "Heilendes Licht",
+        "kosten": 2,
+        "typ": "heilen",
+        "text": "Heilt einen Verbündeten um 4.",
+        "menge": 4
+      },
+      {
+        "name": "Schutzsegen",
+        "kosten": 1,
+        "typ": "schutz",
+        "text": "Der nächste Schaden eines Verbündeten sinkt um 2.",
+        "menge": 2
+      },
+      {
+        "name": "Reinigung",
+        "kosten": 1,
+        "typ": "aufhelfen",
+        "text": "Hilft einem gefallenen Verbündeten auf die Beine."
+      }
+    ],
+    "ultimate": {
+      "name": "Letztes Gebet",
+      "kosten": 0,
+      "typ": "letztes_gebet",
+      "text": "Alle stehen auf und werden um 3 geheilt. Deine Ressource ist danach leer.",
+      "leert": true
+    }
+  },
+  "Waldläufer": {
+    "auto": {
+      "name": "Gezielter Schuss",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 3
+    },
+    "aktive": [
+      {
+        "name": "Falle legen",
+        "kosten": 2,
+        "typ": "angriff",
+        "text": "Verletzt einen Gegner und setzt ihn fest.",
+        "schaden": 4,
+        "betaeubt": 1
+      },
+      {
+        "name": "Tier zähmen",
+        "kosten": 0,
+        "typ": "ausserhalb",
+        "text": "Nur außerhalb des Kampfes."
+      },
+      {
+        "name": "Zielsicherer Schuss",
+        "kosten": 1,
+        "typ": "angriff",
+        "text": "+2 auf den Wurf, Teilerfolg zählt als Erfolg.",
+        "schaden": 3,
+        "bonus": 2,
+        "teil_ist_treffer": true
+      }
+    ],
+    "ultimate": {
+      "name": "Ruf der Wildnis",
+      "kosten": 0,
+      "typ": "gruppe_vorteil",
+      "text": "Die Gruppe greift diese Runde mit Vorteil an."
+    }
+  },
+  "Unterstützer": {
+    "auto": {
+      "name": "Schleuderwurf",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2
+    },
+    "aktive": [
+      {
+        "name": "Schlachtplan",
+        "kosten": 2,
+        "typ": "vorteil_ziel",
+        "text": "Ein Verbündeter greift als Nächstes mit Vorteil an."
+      },
+      {
+        "name": "Ausrüsten",
+        "kosten": 0,
+        "typ": "ausserhalb",
+        "text": "Nur außerhalb des Kampfes."
+      },
+      {
+        "name": "Heiltrank reichen",
+        "kosten": 1,
+        "typ": "heilen",
+        "text": "Ein Verbündeter erholt 3 Leben, ohne Trank aus dem Beutel.",
+        "menge": 3
+      }
+    ],
+    "ultimate": {
+      "name": "Wendepunkt",
+      "kosten": 0,
+      "typ": "gruppe_vorteil",
+      "text": "Die Gruppe greift diese Runde mit Vorteil an."
+    }
+  },
+  "Hexenjäger": {
+    "auto": {
+      "name": "Silberklinge",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 3,
+      "bonus_gegen": [
+        "untot",
+        "daemon"
+      ]
+    },
+    "aktive": [
+      {
+        "name": "Zeichen des Banns",
+        "kosten": 1,
+        "typ": "nachteil_gegner",
+        "text": "Ein Gegner hat Nachteil, gegen Dämonen eine Runde länger.",
+        "daemon_runden": 2
+      },
+      {
+        "name": "Schwarzer Trank",
+        "kosten": 2,
+        "typ": "bonus_bis_ende",
+        "text": "+2 auf deine Angriffe bis zum Kampfende.",
+        "bonus": 2
+      },
+      {
+        "name": "Öl der Jagd",
+        "kosten": 1,
+        "typ": "vorteil_selbst",
+        "text": "Dein nächster Angriff hat Vorteil."
+      }
+    ],
+    "ultimate": {
+      "name": "Zorn des Jägers",
+      "kosten": 0,
+      "typ": "markieren",
+      "text": "Ein Wesen ist Beute: alle Angriffe gegen es haben +2."
+    }
+  },
+  "Beschwörer": {
+    "auto": {
+      "name": "Seelenpfeil",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2
+    },
+    "aktive": [
+      {
+        "name": "Schattenwächter rufen",
+        "kosten": 2,
+        "typ": "nachteil_gegner",
+        "text": "Ein Wesen hält einen Gegner auf. Nachteil für zwei Runden.",
+        "runden": 2
+      },
+      {
+        "name": "Fesselndes Siegel",
+        "kosten": 1,
+        "typ": "betaeubt",
+        "text": "Ein Siegel bindet einen Gegner für eine Runde.",
+        "runden": 1
+      },
+      {
+        "name": "Wesen entsenden",
+        "kosten": 0,
+        "typ": "ausserhalb",
+        "text": "Nur außerhalb des Kampfes."
+      }
+    ],
+    "ultimate": {
+      "name": "Pforte der Sphären",
+      "kosten": 0,
+      "typ": "begleiter",
+      "text": "Ein mächtiges Wesen kämpft bis zum Kampfende mit (3 Schaden pro Runde). Deine Ressource ist danach leer.",
+      "schaden": 3,
+      "leert": true
+    }
+  },
+  "Bollwerk": {
+    "auto": {
+      "name": "Schildstoß",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2,
+      "nachteil": true
+    },
+    "aktive": [
+      {
+        "name": "Spott",
+        "kosten": 1,
+        "typ": "spott",
+        "text": "Alle Gegner greifen in dieser und der nächsten Runde dich an.",
+        "runden": 2
+      },
+      {
+        "name": "Abfangen",
+        "kosten": 1,
+        "typ": "abfangen",
+        "text": "Angriffe auf einen Verbündeten treffen stattdessen dich."
+      },
+      {
+        "name": "Schildwall",
+        "kosten": 2,
+        "typ": "schildwall",
+        "text": "Der Schaden sinkt in dieser Runde für dich und einen Verbündeten um 2.",
+        "menge": 2
+      }
+    ],
+    "ultimate": {
+      "name": "Letzte Bastion",
+      "kosten": 0,
+      "typ": "bastion",
+      "text": "Bis Kampfende gehen alle Angriffe auf dich, und du fällst nicht."
+    }
+  }
+}

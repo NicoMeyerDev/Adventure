@@ -1,0 +1,33 @@
+{
+  "id": "ruine_knappe_weg",
+  "titel": "Der Ruf",
+  "bild": "ruine_knappe_weg",
+  "absaetze": [
+    {
+      "text": "Ihr greift nach ihm, aber er ist schneller. Mit einem Schritt ist er im Schatten des Tores, und die Dunkelheit schließt sich hinter ihm, als hätte es ihn nie gegeben.",
+      "sprechtext": "Ihr greift nach ihm, aber er ist schneller. Mit einem Schritt ist er im Schatten des Tores, und die Dunkelheit schließt sich hinter ihm, als hätte es ihn nie gegeben.",
+      "ton": "ruine_knappe_weg_01"
+    },
+    {
+      "text": "Auf dem Boden liegt der Ast, den er trug. Ihr hört seine Schritte noch, immer leiser, nach oben.",
+      "sprechtext": "Auf dem Boden liegt der Ast, den er trug. Ihr hört seine Schritte noch, immer leiser, nach oben.",
+      "ton": "ruine_knappe_weg_02"
+    },
+    {
+      "text": "Euch bleibt nur, ihm zu folgen. Ob er noch der ist, der er war, wird sich zeigen.",
+      "sprechtext": "Euch bleibt nur, ihm zu folgen. Ob er noch der ist, der er war, wird sich zeigen.",
+      "ton": "ruine_knappe_weg_03"
+    }
+  ],
+  "setzt": [
+    "knappe_ruf_gefolgt"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Durch das Tor gehen",
+      "ziel": "ruine_tor",
+      "folge": "Ihr geht hinein, wo er verschwunden ist."
+    }
+  ]
+}

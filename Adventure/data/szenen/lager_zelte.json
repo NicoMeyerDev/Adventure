@@ -1,0 +1,60 @@
+{
+  "id": "lager_zelte",
+  "titel": "Die Zelte",
+  "bild": "lager_zelte",
+  "absaetze": [
+    {
+      "text": "Ihr geht zu den Unterkünften. Einige Zelte sind zusammengefallen, andere stehen noch. Es sieht nach schnellem Aufbruch aus, hastig gepackt und doch nicht mitgenommen.",
+      "sprechtext": "Ihr geht zu den Unterkünften. Einige Zelte sind zusammengefallen, andere stehen noch. Es sieht nach schnellem Aufbruch aus, hastig gepackt und doch nicht mitgenommen.",
+      "ton": "lager_zelte_01"
+    },
+    {
+      "text": "Neben einem Zelt liegt noch Ausrüstung, eine leichte Rüstung und ein Kurzschwert. Ihr fragt euch, wem diese Dinge gehören.",
+      "sprechtext": "Neben einem Zelt liegt noch Ausrüstung, eine leichte Rüstung und ein Kurzschwert. Ihr fragt euch, wem diese Dinge gehören.",
+      "ton": "lager_zelte_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "seil",
+      "text": "Die liegengebliebene Ausrüstung durchsuchen",
+      "ziel": "lager_fund_seil",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_seil"
+      ]
+    },
+    {
+      "id": "kiste",
+      "text": "Die Kiste vor dem ordentlichen Zelt öffnen",
+      "ziel": "lager_fund_keil",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_keil"
+      ]
+    },
+    {
+      "id": "hammer",
+      "text": "In der Kiste beim zerrissenen Zelt nachsehen",
+      "ziel": "lager_fund_hammer",
+      "folge": "Ihr seht genauer hin.",
+      "verborgen_wenn": [
+        "lager_fund_hammer"
+      ]
+    },
+    {
+      "id": "laterne",
+      "text": "Das rote Zelt betreten, in dem noch Licht brennt",
+      "ziel": "lager_zelt_rot",
+      "folge": "Ihr schiebt die Zeltbahn beiseite."
+    },
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Lager",
+      "ziel": "lager",
+      "ziel_schritt": "optionen",
+      "folge": "Ihr verlasst die Zelte."
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was nehmt ihr mit? Jeder trägt nur vier Dinge."
+}

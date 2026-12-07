@@ -21,17 +21,20 @@
     {
       "text": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ihr könnt sie vermutlich besser gebrauchen als ich.“",
       "sprechtext": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ihr könnt sie vermutlich besser gebrauchen als ich.“",
-      "ton": "aufbruch_gauner_04"
+      "ton": "aufbruch_gauner_04",
+      "bild": "aufbruch_gauner_wuerfel"
     },
     {
       "text": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Nutzt sie vor wichtigen Entscheidungen. Sie werden euch helfen, oder sie ziehen euch tiefer ins Verderben.“",
       "sprechtext": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Nutzt sie vor wichtigen Entscheidungen. Sie werden euch helfen, oder sie ziehen euch tiefer ins Verderben.“",
-      "ton": "aufbruch_gauner_05"
+      "ton": "aufbruch_gauner_05",
+      "bild": "aufbruch_gauner_wuerfel"
     },
     {
       "text": "„Mal führen sie euch sicher durch die Nacht, mal lachen sie euch aus.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
       "sprechtext": "„Mal führen sie euch sicher durch die Nacht, mal lachen sie euch aus.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
-      "ton": "aufbruch_gauner_06"
+      "ton": "aufbruch_gauner_06",
+      "bild": "aufbruch_gauner_wuerfel"
     }
   ],
   "setzt": [

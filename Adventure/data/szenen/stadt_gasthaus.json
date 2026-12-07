@@ -1,0 +1,114 @@
+{
+  "id": "stadt_gasthaus",
+  "titel": "Das Gasthaus",
+  "bild": "stadt_gasthaus",
+  "absaetze": [
+    {
+      "text": "Im Gasthaus ist es voll und doch leise. Niemand fragt, was ihr trinken wollt, vor jedem von euch steht schon ein Krug, und der Schaum ist noch frisch.",
+      "sprechtext": "Im Gasthaus ist es voll und doch leise. Niemand fragt, was ihr trinken wollt, vor jedem von euch steht schon ein Krug, und der Schaum ist noch frisch.",
+      "ton": "stadt_gasthaus_01"
+    },
+    {
+      "text": "Ihr müsst niemanden ausfragen. Es genügt, still zu sitzen und zuzuhören, denn hier wird geflüstert, und Flüstern trägt weiter als Rufen.",
+      "sprechtext": "Ihr müsst niemanden ausfragen. Es genügt, still zu sitzen und zuzuhören, denn hier wird geflüstert, und Flüstern trägt weiter als Rufen.",
+      "ton": "stadt_gasthaus_02"
+    },
+    {
+      "text": "In der Ecke sitzen drei Holzfäller über ihren Bechern. In der Mitte hängt ein Kutscher über seinem Krug, und am Tresen lehnt ein Dorfwächter und spricht leise mit der Gastwirtin, die dasselbe Glas wischt, seit ihr hereingekommen seid.",
+      "sprechtext": "In der Ecke sitzen drei Holzfäller über ihren Bechern. In der Mitte hängt ein Kutscher über seinem Krug, und am Tresen lehnt ein Dorfwächter und spricht leise mit der Gastwirtin, die dasselbe Glas wischt, seit ihr hereingekommen seid.",
+      "ton": "stadt_gasthaus_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: An welchem Tisch hört ihr zu? Ihr hört nur Bruchstücke, und nicht alles davon muss stimmen.",
+  "optionen": [
+    {
+      "id": "holzfaeller",
+      "text": "Sich in die Nähe der Holzfäller setzen",
+      "ziel": "stadt_gasthaus_holz_gut",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist leicht.",
+      "verborgen_wenn": [
+        "tisch_holz"
+      ],
+      "setzt": [
+        "tisch_holz"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_gasthaus_holz_gut",
+          "partial": "stadt_gasthaus_holz_fehl",
+          "fail": "stadt_gasthaus_holz_fehl"
+        }
+      }
+    },
+    {
+      "id": "kutscher",
+      "text": "Dem Kutscher am Fenster zuhören",
+      "ziel": "stadt_gasthaus_kutscher_gut",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist leicht.",
+      "verborgen_wenn": [
+        "tisch_kutscher"
+      ],
+      "setzt": [
+        "tisch_kutscher"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_gasthaus_kutscher_gut",
+          "partial": "stadt_gasthaus_kutscher_fehl",
+          "fail": "stadt_gasthaus_kutscher_fehl"
+        }
+      }
+    },
+    {
+      "id": "wache",
+      "text": "Der Dorfwache und der Gastwirtin am Tresen zuhören",
+      "ziel": "stadt_gasthaus_wache_gut",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist normal.",
+      "verborgen_wenn": [
+        "tisch_wache"
+      ],
+      "setzt": [
+        "tisch_wache"
+      ],
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "stadt_gasthaus_wache_gut",
+          "partial": "stadt_gasthaus_wache_fehl",
+          "fail": "stadt_gasthaus_wache_fehl"
+        }
+      }
+    },
+    {
+      "id": "witterung",
+      "text": "Den Raum überblicken",
+      "ziel": "stadt_gasthaus_witterung",
+      "folge": "Ihr lasst den Blick durch den Raum wandern.",
+      "nur_klasse": "Hexenjäger",
+      "verborgen_wenn": [
+        "gasthaus_witterung"
+      ],
+      "setzt": [
+        "gasthaus_witterung"
+      ]
+    },
+    {
+      "id": "weiter",
+      "text": "Das Gasthaus verlassen",
+      "ziel": "stadt",
+      "folge": "Ihr zahlt nicht, und niemand verlangt es. Die Tür fällt hinter euch zu.",
+      "ziel_schritt": "optionen",
+      "setzt": [
+        "gasthaus_besucht"
+      ]
+    }
+  ]
+}

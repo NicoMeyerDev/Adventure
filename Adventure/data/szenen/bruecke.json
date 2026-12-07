@@ -1,0 +1,94 @@
+{
+  "id": "bruecke",
+  "titel": "Die Brücke",
+  "bild": "bruecke",
+  "absaetze": [
+    {
+      "text": "Die Straße endet an einem Fluss. Zuerst hört ihr nur das Plätschern, dann seht ihr das Wasser, schwarz und träge zwischen den Ufern.",
+      "sprechtext": "Die Straße endet an einem Fluss. Zuerst hört ihr nur das Plätschern, dann seht ihr das Wasser, schwarz und träge zwischen den Ufern.",
+      "ton": "bruecke_01"
+    },
+    {
+      "text": "Das Wasser bewegt sich nicht mit der Strömung, sondern gegen sie. Niemand spricht es aus, aber alle haben es gesehen.",
+      "sprechtext": "Das Wasser bewegt sich nicht mit der Strömung, sondern gegen sie. Niemand spricht es aus, aber alle haben es gesehen.",
+      "ton": "bruecke_02"
+    },
+    {
+      "text": "Vor euch spannt sich eine alte Brücke über den Fluss. Das Holz ist grau und rissig, manche Planken sehen nicht mehr stabil aus, und der Wind lässt das Ganze leise schwanken.",
+      "sprechtext": "Vor euch spannt sich eine alte Brücke über den Fluss. Das Holz ist grau und rissig, manche Planken sehen nicht mehr stabil aus, und der Wind lässt das Ganze leise schwanken.",
+      "ton": "bruecke_03",
+      "bild": "bruecke_nahe"
+    },
+    {
+      "text": "Das Geländerseil ist stark gespannt und knarzt, als trüge es mehr, als es tragen kann. Irgendwo ächzt das Holz unter der eigenen Last, obwohl niemand die Brücke betritt.",
+      "sprechtext": "Das Geländerseil ist stark gespannt und knarzt, als trüge es mehr, als es tragen kann. Irgendwo ächzt das Holz unter der eigenen Last, obwohl niemand die Brücke betritt.",
+      "ton": "bruecke_04",
+      "bild": "bruecke_nahe"
+    },
+    {
+      "text": "Drüben führt ein Pfad in den Wald, frisch ausgetreten. Eine Abkürzung, denkt einer von euch. Oder der schnellste Weg in den Tod, denkt ein anderer, und keiner widerspricht.",
+      "sprechtext": "Drüben führt ein Pfad in den Wald, frisch ausgetreten. Eine Abkürzung, denkt einer von euch. Oder der schnellste Weg in den Tod, denkt ein anderer, und keiner widerspricht.",
+      "ton": "bruecke_05",
+      "bild": "bruecke_nahe"
+    },
+    {
+      "text": "Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere, und zwei hängen nur noch schief in ihren Nägeln. Das Seil ist straff gespannt wie eine Sehne. Es ächzt bei jedem Windstoß, und tief unten zieht das Wasser gegen den Strom.",
+      "sprechtext": "Ihr seht noch einmal genauer hin. In der Mitte wirken die Planken dunkler und fester, doch am rechten Rand fehlen gleich mehrere, und zwei hängen nur noch schief in ihren Nägeln. Das Seil ist straff gespannt wie eine Sehne. Es ächzt bei jedem Windstoß, und tief unten zieht das Wasser gegen den Strom.",
+      "ton": "bruecke_06",
+      "bild": "bruecke_nahe"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Was habt ihr an der Brücke gesehen, und was davon wiegt für euch schwerer? Zurück zur Kreuzung könnt ihr jederzeit.",
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Umkehren und zur Kreuzung zurückgehen",
+      "ziel": "kreuzung",
+      "folge": "Ihr wendet euch ab. Niemand widerspricht.",
+      "setzt": [
+        "bruecke_zurueck"
+      ]
+    },
+    {
+      "id": "pruefen",
+      "text": "Die Brücke prüfen: Holz, Seile, Pfeiler",
+      "ziel": "bruecke_erfolg",
+      "folge": "Eine Gruppenprobe auf Wahrnehmung, die Schwierigkeit ist aussichtslos. Die Brücke sieht nicht aus, als würde sie halten.",
+      "probe": {
+        "art": "wahrnehmung",
+        "schwierigkeit": "aussichtslos",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_erfolg",
+          "partial": "bruecke_fehl",
+          "fail": "bruecke_fehl"
+        }
+      },
+      "setzt": [
+        "bruecke_geprueft"
+      ]
+    },
+    {
+      "id": "wagen",
+      "text": "Die Brücke direkt überqueren",
+      "ziel": "bruecke_erfolg",
+      "folge": "Eine Gruppenprobe auf Geschick, die Schwierigkeit ist aussichtslos. Die Brücke sieht nicht aus, als würde sie halten.",
+      "probe": {
+        "art": "geschick",
+        "schwierigkeit": "aussichtslos",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "bruecke_erfolg",
+          "partial": "bruecke_fehl",
+          "fail": "bruecke_fehl"
+        }
+      },
+      "setzt": [
+        "bruecke_gewagt"
+      ],
+      "verborgen_wenn": [
+        "bruecke_geprueft"
+      ]
+    }
+  ]
+}

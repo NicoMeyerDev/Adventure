@@ -1,0 +1,34 @@
+{
+  "id": "stadt_pastor_blut",
+  "titel": "Der Pastor: Blut",
+  "bild": "stadt_pastor_blut",
+  "absaetze": [
+    {
+      "text": "Er stockt mitten im Satz. Aus seinen Augen rinnt Blut, langsam, ohne Schmerz, und er wischt es nicht fort, als gehörte es nicht ihm.",
+      "sprechtext": "Er stockt mitten im Satz. Aus seinen Augen rinnt Blut, langsam, ohne Schmerz, und er wischt es nicht fort, als gehörte es nicht ihm.",
+      "ton": "stadt_pastor_blut_01"
+    },
+    {
+      "text": "„Geht“, flüstert er, in einer Stimme, die nicht ganz seine ist. „Geht, bevor es euch hört. Verschwindet.“",
+      "sprechtext": "„Geht“, flüstert er, in einer Stimme, die nicht ganz seine ist. „Geht, bevor es euch hört. Verschwindet.“",
+      "ton": "stadt_pastor_blut_02"
+    },
+    {
+      "text": "Er sinkt nach vorn auf den Altar und betet weiter, mit blutigem Gesicht, und ihr habt das Gefühl, dass nicht ihr es seid, die er meint.",
+      "sprechtext": "Er sinkt nach vorn auf den Altar und betet weiter, mit blutigem Gesicht, und ihr habt das Gefühl, dass nicht ihr es seid, die er meint.",
+      "ton": "stadt_pastor_blut_03"
+    }
+  ],
+  "setzt": [
+    "pastor_blut"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück ins Kirchenschiff",
+      "ziel": "stadt_kirche",
+      "folge": "Ihr geht rückwärts zur Tür, bis das Gebet nicht mehr zu verstehen ist.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

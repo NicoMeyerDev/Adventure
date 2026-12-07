@@ -1,0 +1,33 @@
+{
+  "id": "ruine_hof_kammer",
+  "titel": "Die Seitenkammer",
+  "bild": "ruine_hof_kammer",
+  "absaetze": [
+    {
+      "text": "Das Schloss ist alt und stolz, aber es hat nie mit einem Dieb gerechnet. Dahinter liegt eine kleine Kammer, in der ein Wächter einst seine Vorräte hielt.",
+      "sprechtext": "Das Schloss ist alt und stolz, aber es hat nie mit einem Dieb gerechnet. Dahinter liegt eine kleine Kammer, in der ein Wächter einst seine Vorräte hielt.",
+      "ton": "ruine_hof_kammer_01"
+    },
+    {
+      "text": "Verbände, ein paar Fläschchen, eine Laterne ohne Öl. Eines der Fläschchen ist noch gut.",
+      "sprechtext": "Verbände, ein paar Fläschchen, eine Laterne ohne Öl. Eines der Fläschchen ist noch gut.",
+      "ton": "ruine_hof_kammer_02"
+    }
+  ],
+  "setzt": [
+    "hof_kammer"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück in den Hof",
+      "ziel": "ruine_hof",
+      "folge": "Ihr schließt die Tür hinter euch.",
+      "ziel_schritt": "optionen"
+    }
+  ],
+  "wirkung": {
+    "item": "heiltrank",
+    "wer": "zufall"
+  }
+}
