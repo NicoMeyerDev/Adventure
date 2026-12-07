@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_kerker_siegel_01
-In der Asche des Dämons liegt ein Siegel, sieben Zeichen im Kreis, noch warm. Ihr könnt es lesen, so wie man eine Warnung liest, die man nicht verstehen will.
+In der Asche des Dämons liegt ein Siegel, sieben Zeichen im Kreis. Ihr könnt es lesen, so wie man eine Warnung liest, die man nicht verstehen will.
 
 2. ruine_kerker_siegel_02
 Sieben Namen. Der sechste ist Vael'Zhur, der Dämon, der hier fiel. Die anderen schweigen. Er war nicht allein, und er war nicht der Erste.
