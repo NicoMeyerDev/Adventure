@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_ruhe_ritter_01
-Der Ritter steht neben euch. Das Violett ist aus seinen Augen gewichen, und der weiße Baum auf seiner Brust glänzt wieder.
+Der Ritter steht neben euch. Das Blau ist aus seinen Augen gewichen, und der weiße Baum auf seiner Brust glänzt wieder.
 
 2. ruine_ruhe_ritter_02
 „Ich danke euch“, sagt Berthold. „Wenn ihr meinen Knappen seht, sagt ihm, dass ich seinen Namen nie vergessen habe.“

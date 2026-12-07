@@ -16,7 +16,7 @@ Hinter den Hallen öffnet sich ein Saal, an dessen Ende eine Gestalt in schwerer
 Auf dem Brustpanzer ist ein weißer Baum auf rotem Grund, derselbe, den der Knappe trug. Ihr wisst, wer er ist, noch bevor er sich umdreht: Ritter Berthold vom Weißen Baum, der Herr, der in den Berg ging.
 
 3. ruine_general_03
-Er dreht sich um. Seine Augen glimmen violett, und aus seinem Mund kommen zwei Stimmen, eine fremde und seine eigene. „Ich kann nicht … er lässt mich nicht … geht.“
+Er dreht sich um. Seine Augen glimmen blau, und aus seinem Mund kommen zwei Stimmen, eine fremde und seine eigene. „Ich kann nicht … er lässt mich nicht … geht.“
 
 4. ruine_general_04
 Er hebt das Schwert, aber seine Hand zittert. Ein Teil von ihm kämpft noch.
