@@ -32,6 +32,26 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .panel-win { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(5, 3, 10, .9); }
 .panel-win[hidden] { display: none; }
 .panel-body { width: min(30rem, 92vw); max-height: 90vh; overflow: auto; display: flex; flex-direction: column; gap: .7rem; }
+.panel-body.breit { width: min(46rem, 94vw); }
+.char-layout { display: flex; gap: 1rem; align-items: flex-start; }
+.char-layout .panel-karte { flex: 0 0 auto; max-width: 48%; max-height: 62vh; }
+.char-werte { flex: 1; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.char-werte h3 { margin: .6rem 0 0; font-size: .85rem; color: var(--gold); text-transform: uppercase; letter-spacing: .12em; }
+.char-bar { height: 2.2rem; }
+.char-bar b { line-height: 2.2rem; font-size: 1rem; }
+.effekt { display: flex; flex-direction: column; gap: .2rem; padding: .6rem .8rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--panel); }
+.effekt.klein { border-left-color: var(--gold); }
+.effekt span, .effekt-leer { color: var(--muted); font-size: .9rem; margin: 0; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.slot-kachel { aspect-ratio: 1; min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; padding: .3rem; border: 2px solid var(--line); border-radius: 8px; background: var(--panel-2); text-align: center; }
+.slot-kachel.leer { border-style: dashed; background: transparent; opacity: .5; }
+.slot-kachel.gewaehlt { border-color: var(--gold); }
+.slot-symbol { font-size: 1.8rem; line-height: 1; }
+.slot-name { font-size: .78rem; line-height: 1.1; overflow-wrap: anywhere; }
+.slot-info { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .7rem; border: 1px solid var(--line); border-radius: 6px; min-height: 3.2rem; }
+.slot-info p { flex: 1 1 100%; margin: 0; }
+.slot-info button, .slot-info select { min-height: 44px; }
+@media (max-aspect-ratio: 4/3) { .char-layout { flex-direction: column; } .char-layout .panel-karte { max-width: 100%; } }
 .panel-karte { max-width: 100%; max-height: 55vh; object-fit: contain; border-radius: 8px; }
 .slot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 6px; min-height: 44px; }
 .slot span { flex: 1 1 100%; }
