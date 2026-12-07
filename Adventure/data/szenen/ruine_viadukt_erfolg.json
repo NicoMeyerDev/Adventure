@@ -1,0 +1,37 @@
+{
+  "id": "ruine_viadukt_erfolg",
+  "titel": "Der Aufstieg",
+  "bild": "ruine_viadukt",
+  "absaetze": [
+    {
+      "text": "Ihr setzt Schritt für Schritt auf den nassen Stein, und er hält. Aus dem Nebel ruft etwas, aber ihr antwortet nicht.",
+      "sprechtext": "Ihr setzt Schritt für Schritt auf den nassen Stein, und er hält. Aus dem Nebel ruft etwas, aber ihr antwortet nicht.",
+      "ton": "ruine_viadukt_erfolg_01"
+    },
+    {
+      "text": "Am Torbogen steht ihr schwer atmend, und niemand lacht.",
+      "sprechtext": "Am Torbogen steht ihr schwer atmend, und niemand lacht.",
+      "ton": "ruine_viadukt_erfolg_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Zum Burgtor gehen",
+      "ziel": "ruine_tor",
+      "folge": "Ihr geht den Pfad hinauf.",
+      "verborgen_wenn": [
+        "knappe_begleitet"
+      ]
+    },
+    {
+      "id": "weiter_knappe",
+      "text": "Zum Burgtor gehen",
+      "ziel": "ruine_knappe_ruf",
+      "folge": "Ihr geht den Pfad hinauf, der Knappe humpelt hinter euch.",
+      "sichtbar_wenn": [
+        "knappe_begleitet"
+      ]
+    }
+  ]
+}

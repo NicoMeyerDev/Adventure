@@ -28,6 +28,12 @@
       "text": "Dem Weg zum Berg folgen",
       "ziel": "ruine",
       "folge": "Ihr geht weiter, der Knappe humpelt hinter euch."
+    },
+    {
+      "id": "rasten",
+      "text": "Zuerst rasten",
+      "ziel": "lager_rast",
+      "folge": "Ihr sucht euch einen geschützten Platz."
     }
   ],
   "wirkung": {

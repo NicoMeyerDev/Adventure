@@ -1,0 +1,36 @@
+{
+  "id": "ruine_tor",
+  "titel": "Das Burgtor",
+  "bild": "ruine_tor",
+  "absaetze": [
+    {
+      "text": "Das Tor ist riesig, aus schwarzem Holz und verrostetem Eisen, und ein Flügel hängt schief in den Angeln. Dahinter liegt Dunkelheit, die nicht einmal der Mond berührt.",
+      "sprechtext": "Das Tor ist riesig, aus schwarzem Holz und verrostetem Eisen, und ein Flügel hängt schief in den Angeln. Dahinter liegt Dunkelheit, die nicht einmal der Mond berührt.",
+      "ton": "ruine_tor_01"
+    },
+    {
+      "text": "Die Mauern der Burg sind zerfallen, doch an diesem Tor ist die Zeit seltsam stehen geblieben. Das Holz ist feucht, als hätte erst vor Kurzem jemand dagegengeklopft.",
+      "sprechtext": "Die Mauern der Burg sind zerfallen, doch an diesem Tor ist die Zeit seltsam stehen geblieben. Das Holz ist feucht, als hätte erst vor Kurzem jemand dagegengeklopft.",
+      "ton": "ruine_tor_02"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wie kommt ihr hinein, leise oder mit Gewalt? Auf Lärm achtet hier jemand.",
+  "optionen": [
+    {
+      "id": "aufbrechen",
+      "text": "Das Tor aufstemmen",
+      "ziel": "ruine_tor_auf",
+      "folge": "Eine Gruppenprobe auf Kraft, die Schwierigkeit ist normal.",
+      "probe": {
+        "art": "kraft",
+        "schwierigkeit": "normal",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "ruine_tor_auf",
+          "partial": "ruine_tor_laut",
+          "fail": "ruine_tor_mauer"
+        }
+      }
+    }
+  ]
+}

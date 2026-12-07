@@ -1,0 +1,46 @@
+{
+  "id": "ruine_hallen_dunkel",
+  "titel": "Aus dem Dunkel",
+  "bild": "ruine_hallen",
+  "absaetze": [
+    {
+      "text": "Ihr seht sie erst, als sie schon da sind: Gestalten, durchsichtig wie Rauch, in Kleidern, die ihr kennt. Bauernkittel. Ein Schürzenband. Ein Hirtenstab.",
+      "sprechtext": "Ihr seht sie erst, als sie schon da sind: Gestalten, durchsichtig wie Rauch, in Kleidern, die ihr kennt. Bauernkittel. Ein Schürzenband. Ein Hirtenstab.",
+      "ton": "ruine_hallen_dunkel_01"
+    },
+    {
+      "text": "Sie sind keine Soldaten. Es sind Menschen, die einem Ruf gefolgt sind und nie umkehrten. Der erste streckt die Hand aus, und seine Finger sind kalt wie ein Brunnen im Winter.",
+      "sprechtext": "Sie sind keine Soldaten. Es sind Menschen, die einem Ruf gefolgt sind und nie umkehrten. Der erste streckt die Hand aus, und seine Finger sind kalt wie ein Brunnen im Winter.",
+      "ton": "ruine_hallen_dunkel_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch verteidigen",
+      "ziel": "ruine_general",
+      "folge": "Der Kampf beginnt.",
+      "verborgen_wenn": [
+        "knappe_ruf_gefolgt"
+      ],
+      "kampf": {
+        "gegner": "geisterdiener",
+        "ziele": {
+          "sieg": "ruine_general",
+          "flucht": "ruine_general",
+          "niederlage": "ruine_ende_flucht"
+        },
+        "gegner_vorteil": true
+      }
+    },
+    {
+      "id": "erkennen",
+      "text": "Die Gestalten genauer ansehen",
+      "ziel": "ruine_hallen_knappe",
+      "folge": "Ihr erkennt ein Gesicht.",
+      "sichtbar_wenn": [
+        "knappe_ruf_gefolgt"
+      ]
+    }
+  ]
+}

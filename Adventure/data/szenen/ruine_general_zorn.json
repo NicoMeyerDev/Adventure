@@ -1,0 +1,33 @@
+{
+  "id": "ruine_general_zorn",
+  "titel": "Taub",
+  "bild": "ruine_general",
+  "absaetze": [
+    {
+      "text": "Er hört euch nicht. Das Violett in seinen Augen flammt auf, und seine Hand findet das Schwert wieder.",
+      "sprechtext": "Er hört euch nicht. Das Violett in seinen Augen flammt auf, und seine Hand findet das Schwert wieder.",
+      "ton": "ruine_general_zorn_01"
+    },
+    {
+      "text": "„Verzeih“, sagt die Stimme, die seine war. Dann greift er an.",
+      "sprechtext": "„Verzeih“, sagt die Stimme, die seine war. Dann greift er an.",
+      "ton": "ruine_general_zorn_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "kampf",
+      "text": "Euch verteidigen",
+      "ziel": "ruine_general_weicht",
+      "folge": "Der Kampf beginnt.",
+      "kampf": {
+        "gegner": "general",
+        "ziele": {
+          "sieg": "ruine_general_weicht",
+          "flucht": "ruine_general_weicht",
+          "niederlage": "ruine_ende_flucht"
+        }
+      }
+    }
+  ]
+}

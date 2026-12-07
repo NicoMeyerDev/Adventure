@@ -28,6 +28,12 @@
       "text": "Dem Weg zum Berg folgen",
       "ziel": "ruine",
       "folge": "Ihr steckt die Fläschchen ein und geht weiter."
+    },
+    {
+      "id": "rasten",
+      "text": "Zuerst rasten",
+      "ziel": "lager_rast",
+      "folge": "Ihr sucht euch einen geschützten Platz."
     }
   ],
   "wirkung": {

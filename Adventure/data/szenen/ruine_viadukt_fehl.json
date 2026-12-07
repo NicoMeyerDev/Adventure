@@ -1,0 +1,41 @@
+{
+  "id": "ruine_viadukt_fehl",
+  "titel": "Der Absturz",
+  "bild": "ruine_viadukt",
+  "absaetze": [
+    {
+      "text": "Der Hang gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.",
+      "sprechtext": "Der Hang gibt nach. Ihr rutscht, greift, haltet euch gegenseitig fest und rettet euch mit Mühe auf den schmalen Rand.",
+      "ton": "ruine_viadukt_fehl_01"
+    },
+    {
+      "text": "Ihr müsst einen Umweg über Geröll und Dornen nehmen. Als ihr oben ankommt, blutet jeder von euch irgendwo.",
+      "sprechtext": "Ihr müsst einen Umweg über Geröll und Dornen nehmen. Als ihr oben ankommt, blutet jeder von euch irgendwo.",
+      "ton": "ruine_viadukt_fehl_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Zum Burgtor gehen",
+      "ziel": "ruine_tor",
+      "folge": "Ihr geht den Pfad hinauf.",
+      "verborgen_wenn": [
+        "knappe_begleitet"
+      ]
+    },
+    {
+      "id": "weiter_knappe",
+      "text": "Zum Burgtor gehen",
+      "ziel": "ruine_knappe_ruf",
+      "folge": "Ihr geht den Pfad hinauf, der Knappe humpelt hinter euch.",
+      "sichtbar_wenn": [
+        "knappe_begleitet"
+      ]
+    }
+  ],
+  "wirkung": {
+    "leben": -1,
+    "wer": "alle"
+  }
+}

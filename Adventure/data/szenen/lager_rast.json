@@ -1,0 +1,38 @@
+{
+  "id": "lager_rast",
+  "titel": "Eine kurze Rast",
+  "bild": "aufbruch_rast",
+  "absaetze": [
+    {
+      "text": "Ihr sucht euch eine geschützte Stelle abseits der Lichtung, wo die Bäume dicht stehen und der Wind nicht hinkommt. Jemand schürt ein kleines Feuer, das kaum raucht.",
+      "sprechtext": "Ihr sucht euch eine geschützte Stelle abseits der Lichtung, wo die Bäume dicht stehen und der Wind nicht hinkommt. Jemand schürt ein kleines Feuer, das kaum raucht.",
+      "ton": "lager_rast_01"
+    },
+    {
+      "text": "Niemand spricht viel. Verbände werden gewechselt, Waffen gewetzt, Flaschen herumgereicht. Das Heulen in der Ferne ist verstummt, und für einen Atemzug fühlt sich der Wald fast friedlich an.",
+      "sprechtext": "Niemand spricht viel. Verbände werden gewechselt, Waffen gewetzt, Flaschen herumgereicht. Das Heulen in der Ferne ist verstummt, und für einen Atemzug fühlt sich der Wald fast friedlich an.",
+      "ton": "lager_rast_02"
+    },
+    {
+      "text": "Bevor ihr aufbrecht, blickt ihr alle nach Westen. Der Berg liegt schwarz über den Wipfeln, und an seinem Gipfel glimmt etwas Violettes, wie ein Auge, das nicht schläft.",
+      "sprechtext": "Bevor ihr aufbrecht, blickt ihr alle nach Westen. Der Berg liegt schwarz über den Wipfeln, und an seinem Gipfel glimmt etwas Violettes, wie ein Auge, das nicht schläft.",
+      "ton": "lager_rast_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wer verletzt ist, hat jetzt Zeit zum Verschnaufen. Wenn ihr bereit seid, brecht ihr auf.",
+  "setzt": [
+    "lager_rast_gemacht"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Zum Berg aufbrechen",
+      "ziel": "ruine",
+      "folge": "Ihr löscht das Feuer und geht weiter."
+    }
+  ],
+  "wirkung": {
+    "rast": true,
+    "wer": "alle"
+  }
+}

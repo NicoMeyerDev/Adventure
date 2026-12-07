@@ -1,0 +1,34 @@
+{
+  "id": "ruine_hof_bildnis_gut",
+  "titel": "Ysolde",
+  "bild": "ruine_hof_bildnis",
+  "absaetze": [
+    {
+      "text": "In der Kapelle hängt ein Gemälde, das jemand mit einem Tuch bedeckt hatte. Das Tuch liegt am Boden. Das Bild zeigt eine junge Frau mit dunklem Haar, die nicht lächelt.",
+      "sprechtext": "In der Kapelle hängt ein Gemälde, das jemand mit einem Tuch bedeckt hatte. Das Tuch liegt am Boden. Das Bild zeigt eine junge Frau mit dunklem Haar, die nicht lächelt.",
+      "ton": "ruine_hof_bildnis_gut_01"
+    },
+    {
+      "text": "Ihr erkennt Runen im Rahmen, feine Zeichen, die um ihr Gesicht gelegt sind. Es ist kein Schmuck. Es ist ein Bann, der einen Namen festhält und zugleich verbirgt.",
+      "sprechtext": "Ihr erkennt Runen im Rahmen, feine Zeichen, die um ihr Gesicht gelegt sind. Es ist kein Schmuck. Es ist ein Bann, der einen Namen festhält und zugleich verbirgt.",
+      "ton": "ruine_hof_bildnis_gut_02"
+    },
+    {
+      "text": "Darunter steht nur ein Wort: Ysolde. Gemalt hat sie ein Mann, der sie nicht gehen lassen konnte.",
+      "sprechtext": "Darunter steht nur ein Wort: Ysolde. Gemalt hat sie ein Mann, der sie nicht gehen lassen konnte.",
+      "ton": "ruine_hof_bildnis_gut_03"
+    }
+  ],
+  "setzt": [
+    "hinweis_bildnis"
+  ],
+  "optionen": [
+    {
+      "id": "zurueck",
+      "text": "Zurück in den Hof",
+      "ziel": "ruine_hof",
+      "folge": "Ihr verlasst die Kapelle.",
+      "ziel_schritt": "optionen"
+    }
+  ]
+}

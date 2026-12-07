@@ -1,0 +1,33 @@
+{
+  "id": "ruine_rast",
+  "titel": "Der Moment davor",
+  "bild": "ruine_hof_kammer",
+  "absaetze": [
+    {
+      "text": "Hinter dem Saal liegt eine kleine, stille Kammer, in der der Geruch von Verwesung nachlässt. Ihr schlagt keine Zelte auf, aber ihr setzt euch.",
+      "sprechtext": "Hinter dem Saal liegt eine kleine, stille Kammer, in der der Geruch von Verwesung nachlässt. Ihr schlagt keine Zelte auf, aber ihr setzt euch.",
+      "ton": "ruine_rast_01"
+    },
+    {
+      "text": "Vor euch führt eine Treppe zu einem hohen Tor, unter dem violettes Licht hervorkriecht. Nichts ruft mehr. Es wartet.",
+      "sprechtext": "Vor euch führt eine Treppe zu einem hohen Tor, unter dem violettes Licht hervorkriecht. Nichts ruft mehr. Es wartet.",
+      "ton": "ruine_rast_02"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Das ist der letzte Ort zum Durchatmen. Wenn ihr bereit seid, geht ihr hinauf.",
+  "setzt": [
+    "ruine_rast_gemacht"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Die Treppe hinaufgehen",
+      "ziel": "ruine_thron",
+      "folge": "Ihr steht auf."
+    }
+  ],
+  "wirkung": {
+    "rast": true,
+    "wer": "alle"
+  }
+}

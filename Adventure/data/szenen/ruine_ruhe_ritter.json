@@ -1,0 +1,30 @@
+{
+  "id": "ruine_ruhe_ritter",
+  "titel": "Der Ritter geht",
+  "bild": "ruine_ruhe_ritter",
+  "absaetze": [
+    {
+      "text": "Der Ritter steht neben euch. Das Violett ist aus seinen Augen gewichen, und der weiße Baum auf seiner Brust glänzt wieder.",
+      "sprechtext": "Der Ritter steht neben euch. Das Violett ist aus seinen Augen gewichen, und der weiße Baum auf seiner Brust glänzt wieder.",
+      "ton": "ruine_ruhe_ritter_01"
+    },
+    {
+      "text": "„Ich danke euch“, sagt Berthold. „Wenn ihr meinen Knappen seht, sagt ihm, dass ich seinen Namen nie vergessen habe.“",
+      "sprechtext": "„Ich danke euch“, sagt Berthold. „Wenn ihr meinen Knappen seht, sagt ihm, dass ich seinen Namen nie vergessen habe.“",
+      "ton": "ruine_ruhe_ritter_02"
+    },
+    {
+      "text": "Dann löst er sich auf, wie Nebel, wenn die Sonne kommt.",
+      "sprechtext": "Dann löst er sich auf, wie Nebel, wenn die Sonne kommt.",
+      "ton": "ruine_ruhe_ritter_03"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Euch umsehen",
+      "ziel": "ruine_kerker",
+      "folge": "Ihr geht weiter."
+    }
+  ]
+}

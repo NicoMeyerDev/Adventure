@@ -1,0 +1,41 @@
+{
+  "id": "ruine_viadukt_teil",
+  "titel": "Ein loser Stein",
+  "bild": "ruine_viadukt",
+  "absaetze": [
+    {
+      "text": "Ein Stein bricht unter dem ersten Fuß weg und poltert den Hang hinab, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.",
+      "sprechtext": "Ein Stein bricht unter dem ersten Fuß weg und poltert den Hang hinab, ohne dass ihr den Aufprall hört. Ihr fangt euch, aber der Schreck sitzt tief.",
+      "ton": "ruine_viadukt_teil_01"
+    },
+    {
+      "text": "Es kostet euch Haut und Atem, doch ihr kommt hinauf.",
+      "sprechtext": "Es kostet euch Haut und Atem, doch ihr kommt hinauf.",
+      "ton": "ruine_viadukt_teil_02"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Zum Burgtor gehen",
+      "ziel": "ruine_tor",
+      "folge": "Ihr geht den Pfad hinauf.",
+      "verborgen_wenn": [
+        "knappe_begleitet"
+      ]
+    },
+    {
+      "id": "weiter_knappe",
+      "text": "Zum Burgtor gehen",
+      "ziel": "ruine_knappe_ruf",
+      "folge": "Ihr geht den Pfad hinauf, der Knappe humpelt hinter euch.",
+      "sichtbar_wenn": [
+        "knappe_begleitet"
+      ]
+    }
+  ],
+  "wirkung": {
+    "leben": -1,
+    "wer": "wuerfler"
+  }
+}

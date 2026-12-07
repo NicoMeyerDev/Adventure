@@ -23,6 +23,24 @@
     },
     "standhalten": {
       "Bollwerk": 2
+    },
+    "kraft": {
+      "Krieger": 2
+    },
+    "bekehren": {
+      "Priester": 2,
+      "Beschwörer": 2,
+      "Hexenjäger": 2
+    },
+    "ruf": {
+      "Bollwerk": 2,
+      "Krieger": 2,
+      "Priester": 2,
+      "Hexenjäger": 2
     }
+  },
+  "werkzeug_arten": {
+    "bekehren": "willenskraft",
+    "ruf": "willenskraft"
   }
 }

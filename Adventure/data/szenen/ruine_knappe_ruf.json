@@ -1,0 +1,42 @@
+{
+  "id": "ruine_knappe_ruf",
+  "titel": "Der Ruf am Tor",
+  "bild": "ruine_tor",
+  "absaetze": [
+    {
+      "text": "Vor dem Burgtor bleibt der Knappe stehen. Er sagt nichts, er sieht nur nach oben, zu den violetten Fenstern, und sein Blick ist leer wie Wasser.",
+      "sprechtext": "Vor dem Burgtor bleibt der Knappe stehen. Er sagt nichts, er sieht nur nach oben, zu den violetten Fenstern, und sein Blick ist leer wie Wasser.",
+      "ton": "ruine_knappe_ruf_01"
+    },
+    {
+      "text": "Seine Lippen bewegen sich. Er flüstert einen Namen, und es ist nicht der seines Herrn, nicht der eines Menschen, den ihr kennt.",
+      "sprechtext": "Seine Lippen bewegen sich. Er flüstert einen Namen, und es ist nicht der seines Herrn, nicht der eines Menschen, den ihr kennt.",
+      "ton": "ruine_knappe_ruf_02"
+    },
+    {
+      "text": "Seine Hand tastet nach dem Tor. Wenn ihr nicht jetzt etwas tut, geht er hinein.",
+      "sprechtext": "Seine Hand tastet nach dem Tor. Wenn ihr nicht jetzt etwas tut, geht er hinein.",
+      "ton": "ruine_knappe_ruf_03"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Wer hält ihn zurück, und womit? Er ist schwach im Geist, aber nicht im Herzen.",
+  "optionen": [
+    {
+      "id": "halten",
+      "text": "Ihn zurückhalten und mit ihm sprechen",
+      "ziel": "ruine_knappe_bleibt",
+      "folge": "Eine Gruppenprobe auf Willenskraft, die Schwierigkeit ist leicht.",
+      "probe": {
+        "art": "willenskraft",
+        "schwierigkeit": "leicht",
+        "modus": "gruppe",
+        "ziele": {
+          "success": "ruine_knappe_bleibt",
+          "partial": "ruine_knappe_bleibt",
+          "fail": "ruine_knappe_weg"
+        },
+        "wichtig": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ruine_general_bekehrt",
+  "titel": "Er erinnert sich",
+  "bild": "ruine_general_bekehrt",
+  "absaetze": [
+    {
+      "text": "Ihr sprecht, und er hört. Nicht auf die Worte, sondern auf den Klang, auf die Namen, die ihr nennt. Seine Hand sinkt, und das Violett in seinen Augen flackert wie eine Kerze im Zug.",
+      "sprechtext": "Ihr sprecht, und er hört. Nicht auf die Worte, sondern auf den Klang, auf die Namen, die ihr nennt. Seine Hand sinkt, und das Violett in seinen Augen flackert wie eine Kerze im Zug.",
+      "ton": "ruine_general_bekehrt_01"
+    },
+    {
+      "text": "„Berthold“, sagt er, als wäre es ein fremdes Wort. Dann: „Mein Knappe. Hat er …“ Er bricht ab. „Gleichgültig. Ich folge euch. Aber nur, bis der Bann fällt.“",
+      "sprechtext": "„Berthold“, sagt er, als wäre es ein fremdes Wort. Dann: „Mein Knappe. Hat er …“ Er bricht ab. „Gleichgültig. Ich folge euch. Aber nur, bis der Bann fällt.“",
+      "ton": "ruine_general_bekehrt_02"
+    },
+    {
+      "text": "Er nimmt sein Schwert in die falsche Hand und geht neben euch her, ein Geist unter Lebenden.",
+      "sprechtext": "Er nimmt sein Schwert in die falsche Hand und geht neben euch her, ein Geist unter Lebenden.",
+      "ton": "ruine_general_bekehrt_03"
+    }
+  ],
+  "setzt": [
+    "general_beistand"
+  ],
+  "optionen": [
+    {
+      "id": "weiter",
+      "text": "Weitergehen",
+      "ziel": "ruine_rast",
+      "folge": "Ihr geht weiter, der Ritter an eurer Seite."
+    }
+  ]
+}

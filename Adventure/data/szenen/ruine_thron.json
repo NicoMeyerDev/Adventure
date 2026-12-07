@@ -1,0 +1,47 @@
+{
+  "id": "ruine_thron",
+  "titel": "Der Thronsaal",
+  "bild": "ruine_thron",
+  "absaetze": [
+    {
+      "text": "Das Tor öffnet sich von allein. Dahinter liegt ein Saal, der größer ist als die ganze Burg von außen, mit einer Decke, die ihr nicht seht, und einem Boden aus schwarzem Glas.",
+      "sprechtext": "Das Tor öffnet sich von allein. Dahinter liegt ein Saal, der größer ist als die ganze Burg von außen, mit einer Decke, die ihr nicht seht, und einem Boden aus schwarzem Glas.",
+      "ton": "ruine_thron_01"
+    },
+    {
+      "text": "Am Ende steht ein Thron aus Dornen. Darauf sitzt eine Gestalt in einem Mantel aus Nebel, den Kopf auf die Hand gestützt, als wäre sie müde. Um sie windet sich ein violettes Licht wie Rauch.",
+      "sprechtext": "Am Ende steht ein Thron aus Dornen. Darauf sitzt eine Gestalt in einem Mantel aus Nebel, den Kopf auf die Hand gestützt, als wäre sie müde. Um sie windet sich ein violettes Licht wie Rauch.",
+      "ton": "ruine_thron_02"
+    },
+    {
+      "text": "„Ysolde“, sagt die Gestalt, und es klingt wie ein Gebet. Dann hebt sie den Kopf, und ihr Gesicht ist ein Schädel, in dem zwei Flammen brennen. „Ihr kommt spät. Ich habe euch gerufen.“",
+      "sprechtext": "„Ysolde“, sagt die Gestalt, und es klingt wie ein Gebet. Dann hebt sie den Kopf, und ihr Gesicht ist ein Schädel, in dem zwei Flammen brennen. „Ihr kommt spät. Ich habe euch gerufen.“",
+      "ton": "ruine_thron_03"
+    },
+    {
+      "text": "Der Ruf trifft euch wie ein kalter Griff: eure Namen, die Stimmen derer, die ihr kennt. Ihr müsst euch entscheiden, ob ihr antwortet.",
+      "sprechtext": "Der Ruf trifft euch wie ein kalter Griff: eure Namen, die Stimmen derer, die ihr kennt. Ihr müsst euch entscheiden, ob ihr antwortet.",
+      "ton": "ruine_thron_04"
+    }
+  ],
+  "gruppenhinweis": "Sprecht euch ab: Antwortet nicht. Haltet euch aneinander fest.",
+  "optionen": [
+    {
+      "id": "standhalten",
+      "text": "Dem Ruf widerstehen",
+      "ziel": "ruine_thron_lich",
+      "folge": "Jeder würfelt auf Willenskraft, die Schwierigkeit ist normal. Die Hälfte muss bestehen.",
+      "probe": {
+        "art": "ruf",
+        "schwierigkeit": "normal",
+        "modus": "alle",
+        "ziele": {
+          "success": "ruine_thron_lich",
+          "partial": "ruine_thron_lich",
+          "fail": "ruine_thron_ruf"
+        },
+        "wichtig": true
+      }
+    }
+  ]
+}
