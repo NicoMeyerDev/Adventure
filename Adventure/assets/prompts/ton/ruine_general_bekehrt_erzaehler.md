@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_general_bekehrt_01
-Ihr sprecht, und er hört. Nicht auf die Worte, sondern auf den Klang, auf die Namen, die ihr nennt. Seine Hand sinkt, und das Violett in seinen Augen flackert wie eine Kerze im Zug.
+Ihr sprecht, und er hört. Nicht auf die Worte, sondern auf den Klang, auf die Namen, die ihr nennt. Seine Hand sinkt, und das Blau in seinen Augen flackert wie eine Kerze im Zug.
 
 2. ruine_general_bekehrt_02
 „Berthold“, sagt er, als wäre es ein fremdes Wort. Dann: „Mein Knappe. Hat er …“ Er bricht ab. „Gleichgültig. Ich folge euch. Aber nur, bis der Bann fällt.“

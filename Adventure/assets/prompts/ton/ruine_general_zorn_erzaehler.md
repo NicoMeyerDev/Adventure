@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_general_zorn_01
-Er hört euch nicht. Das Violett in seinen Augen flammt auf, und seine Hand findet das Schwert wieder.
+Er hört euch nicht. Das Blau in seinen Augen flammt auf, und seine Hand findet das Schwert wieder.
 
 2. ruine_general_zorn_02
 „Verzeih“, sagt die Stimme, die seine war. Dann greift er an.

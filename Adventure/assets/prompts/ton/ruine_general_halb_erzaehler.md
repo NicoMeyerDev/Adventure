@@ -10,7 +10,7 @@
 ## Sprechtexte
 
 1. ruine_general_halb_01
-Er hört euch, aber nur zum Teil. Das Schwert sinkt, doch in seinen Augen kämpfen Violett und Menschliches wie zwei Flammen im selben Docht.
+Er hört euch, aber nur zum Teil. Das Schwert sinkt, doch in seinen Augen kämpfen Blau und Menschliches wie zwei Flammen im selben Docht.
 
 2. ruine_general_halb_02
 „Ich kann euch schützen“, flüstert er. „Nicht lange. Er wird mich holen.“ Dann steht er neben euch, und seine Rüstung klirrt leise.
