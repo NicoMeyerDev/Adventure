@@ -1,0 +1,1366 @@
+[
+ {
+  "szene": "aufbruch_gauner",
+  "ton": "aufbruch_gauner_02",
+  "original": "„Reisende ins Tal? Keine Sorge, eure Beutel sind sicher, ich bestehle euch nicht mehr, und etwas aufschwatzen will ich euch auch nicht.“ Er räuspert sich verlegen und zieht die Hand hastig von eurem Gürtel zurück. „Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen.“",
+  "teile": [
+   {
+    "sprecher": "Gauner",
+    "text": "Reisende ins Tal? Keine Sorge, eure Beutel sind sicher, ich bestehle euch nicht mehr, und etwas aufschwatzen will ich euch auch nicht."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er räuspert sich verlegen und zieht die Hand hastig von eurem Gürtel zurück."
+   },
+   {
+    "sprecher": "Gauner",
+    "text": "Gestern wollte ich einen Mann bestehlen, und am Ende habe ich ihm die Tasche getragen."
+   }
+  ]
+ },
+ {
+  "szene": "aufbruch_gauner",
+  "ton": "aufbruch_gauner_03",
+  "original": "„Ich bin einfach zu schlecht darin, ich gebe es auf. Der Bäcker am Markt nimmt mich als Lehrling, und morgen fahre ich Mehl aus, wenn der Esel mich lässt.“ Er tätschelt den Karren. „Ehrliche Arbeit! Meine Hände riechen nach Brot statt nach Ärger.“",
+  "teile": [
+   {
+    "sprecher": "Gauner",
+    "text": "Ich bin einfach zu schlecht darin, ich gebe es auf. Der Bäcker am Markt nimmt mich als Lehrling, und morgen fahre ich Mehl aus, wenn der Esel mich lässt."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er tätschelt den Karren."
+   },
+   {
+    "sprecher": "Gauner",
+    "text": "Ehrliche Arbeit! Meine Hände riechen nach Brot statt nach Ärger."
+   }
+  ]
+ },
+ {
+  "szene": "aufbruch_gauner",
+  "ton": "aufbruch_gauner_04",
+  "original": "„Aber die hier gehören nicht in einen Mehlsack.“ Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen. „Nehmt sie, geschenkt, ihr könnt sie vermutlich besser gebrauchen als ich.“",
+  "teile": [
+   {
+    "sprecher": "Gauner",
+    "text": "Aber die hier gehören nicht in einen Mehlsack."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Aus dem Beutel am Gürtel holt er Würfel aus dunklem Knochen, Zahlen von Silber durchzogen."
+   },
+   {
+    "sprecher": "Gauner",
+    "text": "Nehmt sie, geschenkt, ihr könnt sie vermutlich besser gebrauchen als ich."
+   }
+  ]
+ },
+ {
+  "szene": "aufbruch_gauner",
+  "ton": "aufbruch_gauner_05",
+  "original": "„Hört gut zu, in diesem Tal werfen die Würfel mit. Nutzt sie vor wichtigen Entscheidungen. Sie werden euch helfen, oder sie ziehen euch tiefer ins Verderben.“",
+  "teile": [
+   {
+    "sprecher": "Gauner",
+    "text": "Hört gut zu, in diesem Tal werfen die Würfel mit. Nutzt sie vor wichtigen Entscheidungen. Sie werden euch helfen, oder sie ziehen euch tiefer ins Verderben."
+   }
+  ]
+ },
+ {
+  "szene": "aufbruch_gauner",
+  "ton": "aufbruch_gauner_06",
+  "original": "„Mal führen sie euch sicher durch die Nacht, mal lachen sie euch aus.“ Er drückt euch den Beutel in die Hand und flüstert: „Sie entscheiden, ob sich Wege öffnen oder verschließen.“",
+  "teile": [
+   {
+    "sprecher": "Gauner",
+    "text": "Mal führen sie euch sicher durch die Nacht, mal lachen sie euch aus."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er drückt euch den Beutel in die Hand und flüstert:"
+   },
+   {
+    "sprecher": "Gauner",
+    "text": "Sie entscheiden, ob sich Wege öffnen oder verschließen."
+   }
+  ]
+ },
+ {
+  "szene": "aufbruch_tor",
+  "ton": "aufbruch_tor_02",
+  "original": "Der Hauptmann tritt noch einmal an euch heran. Er drückt jedem von euch ein kleines Fläschchen in die Hand, tiefrot und warm vom Körper des Wächters. „Heiltrank. Proviant für den Notfall. Verschwendet ihn nicht.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Hauptmann tritt noch einmal an euch heran. Er drückt jedem von euch ein kleines Fläschchen in die Hand, tiefrot und warm vom Körper des Wächters."
+   },
+   {
+    "sprecher": "Hauptmann",
+    "text": "Heiltrank. Proviant für den Notfall. Verschwendet ihn nicht."
+   }
+  ]
+ },
+ {
+  "szene": "aufbruch_tor",
+  "ton": "aufbruch_tor_05",
+  "original": "Und tragen könnt ihr nur vier Dinge, nicht mehr. „Wählt klug, was in euren Taschen bleibt. Das Tal verzeiht keinen Ballast.“ Dann schließt sich das Tor, und der Wald beginnt.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Und tragen könnt ihr nur vier Dinge, nicht mehr."
+   },
+   {
+    "sprecher": "Hauptmann",
+    "text": "Wählt klug, was in euren Taschen bleibt. Das Tal verzeiht keinen Ballast."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann schließt sich das Tor, und der Wald beginnt."
+   }
+  ]
+ },
+ {
+  "szene": "befragung",
+  "ton": "befragung_01",
+  "original": "Kaum ist der Auftrag ausgesprochen, winkt euch der Hauptmann näher. „Ihr habt ein Recht zu wissen, worauf ihr euch einlasst“, sagt er leise und führt euch fort von den Wachen.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Kaum ist der Auftrag ausgesprochen, winkt euch der Hauptmann näher."
+   },
+   {
+    "sprecher": "Hauptmann",
+    "text": "Ihr habt ein Recht zu wissen, worauf ihr euch einlasst,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er leise und führt euch fort von den Wachen."
+   }
+  ]
+ },
+ {
+  "szene": "befragung",
+  "ton": "befragung_02",
+  "original": "Ihr steigt hinab in die unteren Gänge der Festung. Mit jedem Schritt wird die Luft kühler, der Stein ist feucht, irgendwo tropft Wasser. „Die wenigen, die zurückkehrten, konnten nichts Brauchbares berichten“, sagt der Hauptmann.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Ihr steigt hinab in die unteren Gänge der Festung. Mit jedem Schritt wird die Luft kühler, der Stein ist feucht, irgendwo tropft Wasser."
+   },
+   {
+    "sprecher": "Hauptmann",
+    "text": "Die wenigen, die zurückkehrten, konnten nichts Brauchbares berichten,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt der Hauptmann."
+   }
+  ]
+ },
+ {
+  "szene": "befragung",
+  "ton": "befragung_03",
+  "original": "Vor einer schweren Tür bleibt er stehen. „Wenn ihr verstehen wollt, warum niemand sonst diesen Auftrag wollte, dann tretet ein.“ Die Tür öffnet sich knarrend. Drei Gestalten sind darin, oder das, was von ihnen übrig ist.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Vor einer schweren Tür bleibt er stehen."
+   },
+   {
+    "sprecher": "Hauptmann",
+    "text": "Wenn ihr verstehen wollt, warum niemand sonst diesen Auftrag wollte, dann tretet ein."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Die Tür öffnet sich knarrend. Drei Gestalten sind darin, oder das, was von ihnen übrig ist."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_laechelnd",
+  "ton": "befragung_laechelnd_01",
+  "original": "Die lächelnde Gestalt hebt langsam den Kopf, als ihr euch nähert. „Ah… endlich. Sie sagten, ihr würdet kommen.“ Seine Stimme ist ruhig. Zu ruhig.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Die lächelnde Gestalt hebt langsam den Kopf, als ihr euch nähert."
+   },
+   {
+    "sprecher": "Lächelnder",
+    "text": "Ah… endlich. Sie sagten, ihr würdet kommen."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Seine Stimme ist ruhig. Zu ruhig."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_laechelnd",
+  "ton": "befragung_laechelnd_02",
+  "original": "Er beugt sich vor und flüstert fast liebevoll: „Wir hörten Schritte, wo keine Füße waren. Die Stimmen klangen wie unsere eigenen, und sie flüsterten durch Wurzeln und Stein.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er beugt sich vor und flüstert fast liebevoll:"
+   },
+   {
+    "sprecher": "Lächelnder",
+    "text": "Wir hörten Schritte, wo keine Füße waren. Die Stimmen klangen wie unsere eigenen, und sie flüsterten durch Wurzeln und Stein."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_laechelnd",
+  "ton": "befragung_laechelnd_03",
+  "original": "Er lacht leise. „Sie rissen sich die Augen aus, um nicht mehr sehen zu müssen. Kehrt um, solange ihr noch wisst, wer ihr seid.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er lacht leise."
+   },
+   {
+    "sprecher": "Lächelnder",
+    "text": "Sie rissen sich die Augen aus, um nicht mehr sehen zu müssen. Kehrt um, solange ihr noch wisst, wer ihr seid."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_laechelnd",
+  "ton": "befragung_laechelnd_04",
+  "original": "Dann schreit er aus voller Kehle: „UND WENN IHR ZURÜCKKEHRT, DANN NICHT ALLE!“ Die Wächter ziehen euch hastig zurück.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann schreit er aus voller Kehle:"
+   },
+   {
+    "sprecher": "Lächelnder",
+    "text": "UND WENN IHR ZURÜCKKEHRT, DANN NICHT ALLE!"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Die Wächter ziehen euch hastig zurück."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_reglos",
+  "ton": "befragung_reglos_03",
+  "original": "Zitternd zeichnet er mit dem Finger ein Zeichen in die Luft: ein Kreis, durchbrochen von einem Strich. Immer wieder. Der Hauptmann flüstert: „So sahen sie alle aus, kurz bevor sie verstummten.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Zitternd zeichnet er mit dem Finger ein Zeichen in die Luft: ein Kreis, durchbrochen von einem Strich. Immer wieder. Der Hauptmann flüstert:"
+   },
+   {
+    "sprecher": "Hauptmann (flüsternd)",
+    "text": "So sahen sie alle aus, kurz bevor sie verstummten."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_zitternder",
+  "ton": "befragung_zitternder_01",
+  "original": "Ihr kniet euch vor die kauernde Gestalt. Als ihr sie ansprecht, zuckt der Mann zusammen, die Augen weit aufgerissen. „Nicht… nicht dort“, flüstert er.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Ihr kniet euch vor die kauernde Gestalt. Als ihr sie ansprecht, zuckt der Mann zusammen, die Augen weit aufgerissen."
+   },
+   {
+    "sprecher": "Zitternder",
+    "text": "Nicht… nicht dort,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "flüstert er."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_zitternder",
+  "ton": "befragung_zitternder_02",
+  "original": "Dann schreit er: „Es hat uns gezählt! Jeden Schritt! Jeden Atemzug!“ Er lacht hysterisch, doch das Lachen bricht abrupt ab.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann schreit er:"
+   },
+   {
+    "sprecher": "Zitternder",
+    "text": "Es hat uns gezählt! Jeden Schritt! Jeden Atemzug!"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er lacht hysterisch, doch das Lachen bricht abrupt ab."
+   }
+  ]
+ },
+ {
+  "szene": "befragung_zitternder",
+  "ton": "befragung_zitternder_03",
+  "original": "„Der Wald hört zu. Die Schatten tragen Gesichter. Und nachts sprechen sie mit deiner Stimme.“ Der Mann beginnt zu weinen, weitere Fragen bringen nur Stammeln hervor.",
+  "teile": [
+   {
+    "sprecher": "Zitternder",
+    "text": "Der Wald hört zu. Die Schatten tragen Gesichter. Und nachts sprechen sie mit deiner Stimme."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Mann beginnt zu weinen, weitere Fragen bringen nur Stammeln hervor."
+   }
+  ]
+ },
+ {
+  "szene": "kreuzung_haendler",
+  "ton": "kreuzung_haendler_02",
+  "original": "„Tränke, die wirken! Meistens! Der letzte Kunde hat sich nicht beschwert.“ Er hält euch eine trübe Flasche hin, in der etwas schwimmt, das hoffentlich Kräuter sind. „Ein Schluck umsonst, ich bin ja kein Unmensch.“",
+  "teile": [
+   {
+    "sprecher": "Händler Viktor",
+    "text": "Tränke, die wirken! Meistens! Der letzte Kunde hat sich nicht beschwert."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er hält euch eine trübe Flasche hin, in der etwas schwimmt, das hoffentlich Kräuter sind."
+   },
+   {
+    "sprecher": "Händler Viktor",
+    "text": "Ein Schluck umsonst, ich bin ja kein Unmensch."
+   }
+  ]
+ },
+ {
+  "szene": "kreuzung_haendler_gut",
+  "ton": "kreuzung_haendler_gut_02",
+  "original": "„Na also, doch mal ein guter Tag.“ Er drückt euch ein Fläschchen in die Hand und winkt ab, bevor ihr nach dem Preis fragen könnt.",
+  "teile": [
+   {
+    "sprecher": "Händler Viktor",
+    "text": "Na also, doch mal ein guter Tag."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er drückt euch ein Fläschchen in die Hand und winkt ab, bevor ihr nach dem Preis fragen könnt."
+   }
+  ]
+ },
+ {
+  "szene": "kreuzung_haendler_schlecht",
+  "ton": "kreuzung_haendler_schlecht_02",
+  "original": "Hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor, und der Händler hebt hastig die Hände. „Das war der Trank, nicht ich! Falsche Flasche, ich schwöre.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Hinter dem Würfler ringelt sich ein rosa Schweineschwanz hervor, und der Händler hebt hastig die Hände."
+   },
+   {
+    "sprecher": "Händler Viktor",
+    "text": "Das war der Trank, nicht ich! Falsche Flasche, ich schwöre."
+   }
+  ]
+ },
+ {
+  "szene": "kreuzung_haendler_schlecht",
+  "ton": "kreuzung_haendler_schlecht_03",
+  "original": "Verlegen drückt er euch ein schimmerndes Fläschchen in die Hand. „Als Entschädigung. Das hier ... nun, es soll sehr nützlich sein. Irgendwann. Glaube ich.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Verlegen drückt er euch ein schimmerndes Fläschchen in die Hand."
+   },
+   {
+    "sprecher": "Händler Viktor",
+    "text": "Als Entschädigung. Das hier ... nun, es soll sehr nützlich sein. Irgendwann. Glaube ich."
+   }
+  ]
+ },
+ {
+  "szene": "lager_knappe_heim",
+  "ton": "lager_knappe_heim_01",
+  "original": "„Geh zurück ins Dorf“, sagt ihr. „Sag, dass du uns gesehen hast.“ Der Knappe zögert, dann richtet er sich auf, so gut er kann.",
+  "teile": [
+   {
+    "sprecher": "Erzähler (Spielergruppe)",
+    "text": "Geh zurück ins Dorf,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt ihr."
+   },
+   {
+    "sprecher": "Erzähler (Spielergruppe)",
+    "text": "Sag, dass du uns gesehen hast."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Knappe zögert, dann richtet er sich auf, so gut er kann."
+   }
+  ]
+ },
+ {
+  "szene": "lager_knappe_heim",
+  "ton": "lager_knappe_heim_02",
+  "original": "Er wühlt in seinem Beutel und drückt euch ein paar Fläschchen in die Hände, tiefrot und noch warm. „Mein Herr hat sie für den Berg gepackt. Er braucht sie nicht mehr, glaube ich.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er wühlt in seinem Beutel und drückt euch ein paar Fläschchen in die Hände, tiefrot und noch warm."
+   },
+   {
+    "sprecher": "Knappe",
+    "text": "Mein Herr hat sie für den Berg gepackt. Er braucht sie nicht mehr, glaube ich."
+   }
+  ]
+ },
+ {
+  "szene": "lager_knappe_mit",
+  "ton": "lager_knappe_mit_01",
+  "original": "Ihr verbindet seinen Arm, so gut es geht. Der Knappe will zuerst nicht, dann nickt er nur. „Ich kann tragen. Mehr kann ich nicht.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Ihr verbindet seinen Arm, so gut es geht. Der Knappe will zuerst nicht, dann nickt er nur."
+   },
+   {
+    "sprecher": "Knappe",
+    "text": "Ich kann tragen. Mehr kann ich nicht."
+   }
+  ]
+ },
+ {
+  "szene": "lager_lichtung_gerettet",
+  "ton": "lager_lichtung_gerettet_03",
+  "original": "„Mein Herr ist vor zwei Nächten in den Wald gegangen“, flüstert er. „Er sagte, im Berg rufe etwas nach ihm.“ Er schluckt. „Geht nicht im Dunkeln hinein. Sie rufen mit Stimmen, die ihr kennt. Antwortet nicht.“",
+  "teile": [
+   {
+    "sprecher": "Knappe",
+    "text": "Mein Herr ist vor zwei Nächten in den Wald gegangen,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "flüstert er."
+   },
+   {
+    "sprecher": "Knappe",
+    "text": "Er sagte, im Berg rufe etwas nach ihm."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er schluckt."
+   },
+   {
+    "sprecher": "Knappe",
+    "text": "Geht nicht im Dunkeln hinein. Sie rufen mit Stimmen, die ihr kennt. Antwortet nicht."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_epilog",
+  "ton": "ruine_epilog_03",
+  "original": "Der Gefangene geht zwischen euch, geschwächt, aber aufrecht. Er sagt wenig. Nur einmal, als der Weg nach Osten abbiegt, hebt er den Kopf. „Wenn ihr mich zurück in die Stadt bringt“, sagt er, „bringt ihr mehr als einen Mann. Ihr bringt eine Frage, die sie hören müssen.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Gefangene geht zwischen euch, geschwächt, aber aufrecht. Er sagt wenig. Nur einmal, als der Weg nach Osten abbiegt, hebt er den Kopf."
+   },
+   {
+    "sprecher": "Gefangener (Epilog, ruhig)",
+    "text": "Wenn ihr mich zurück in die Stadt bringt,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er,"
+   },
+   {
+    "sprecher": "Gefangener (Epilog, ruhig)",
+    "text": "bringt ihr mehr als einen Mann. Ihr bringt eine Frage, die sie hören müssen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_epilog_knappe",
+  "ton": "ruine_epilog_knappe_02",
+  "original": "Am Tor wartet der Knappe, bleich, aber lebendig. Er sieht euch kommen und beginnt zu weinen, ohne einen Laut. „Ist er frei?“, fragt er. Ihr nickt, und er setzt sich auf den Boden, als hätte man ihm eine Last abgenommen.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Am Tor wartet der Knappe, bleich, aber lebendig. Er sieht euch kommen und beginnt zu weinen, ohne einen Laut."
+   },
+   {
+    "sprecher": "Knappe",
+    "text": "Ist er frei?"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "fragt er. Ihr nickt, und er setzt sich auf den Boden, als hätte man ihm eine Last abgenommen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_epilog_knappe",
+  "ton": "ruine_epilog_knappe_04",
+  "original": "Der Gefangene geht zwischen euch, geschwächt, aber aufrecht. Er sagt wenig. Nur einmal, als der Weg nach Osten abbiegt, hebt er den Kopf. „Wenn ihr mich zurück in die Stadt bringt“, sagt er, „bringt ihr mehr als einen Mann. Ihr bringt eine Frage, die sie hören müssen.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Gefangene geht zwischen euch, geschwächt, aber aufrecht. Er sagt wenig. Nur einmal, als der Weg nach Osten abbiegt, hebt er den Kopf."
+   },
+   {
+    "sprecher": "Gefangener (Epilog, ruhig)",
+    "text": "Wenn ihr mich zurück in die Stadt bringt,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er,"
+   },
+   {
+    "sprecher": "Gefangener (Epilog, ruhig)",
+    "text": "bringt ihr mehr als einen Mann. Ihr bringt eine Frage, die sie hören müssen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_epilog_verloren",
+  "ton": "ruine_epilog_verloren_04",
+  "original": "Der Gefangene geht zwischen euch, geschwächt, aber aufrecht. Er sagt wenig. Nur einmal, als der Weg nach Osten abbiegt, hebt er den Kopf. „Wenn ihr mich zurück in die Stadt bringt“, sagt er, „bringt ihr mehr als einen Mann. Ihr bringt eine Frage, die sie hören müssen.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Gefangene geht zwischen euch, geschwächt, aber aufrecht. Er sagt wenig. Nur einmal, als der Weg nach Osten abbiegt, hebt er den Kopf."
+   },
+   {
+    "sprecher": "Gefangener (Epilog, ruhig)",
+    "text": "Wenn ihr mich zurück in die Stadt bringt,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er,"
+   },
+   {
+    "sprecher": "Gefangener (Epilog, ruhig)",
+    "text": "bringt ihr mehr als einen Mann. Ihr bringt eine Frage, die sie hören müssen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_general",
+  "ton": "ruine_general_03",
+  "original": "Er dreht sich um. Seine Augen glimmen blau, und aus seinem Mund kommen zwei Stimmen, eine fremde und seine eigene. „Ich kann nicht … er lässt mich nicht … geht.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er dreht sich um. Seine Augen glimmen blau, und aus seinem Mund kommen zwei Stimmen, eine fremde und seine eigene."
+   },
+   {
+    "sprecher": "Berthold (besessen)",
+    "text": "Ich kann nicht … er lässt mich nicht … geht."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_general_bekehrt",
+  "ton": "ruine_general_bekehrt_02",
+  "original": "„Berthold“, sagt er, als wäre es ein fremdes Wort. Dann: „Mein Knappe. Hat er …“ Er bricht ab. „Gleichgültig. Ich folge euch. Aber nur, bis der Bann fällt.“",
+  "teile": [
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Berthold,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er, als wäre es ein fremdes Wort. Dann:"
+   },
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Mein Knappe. Hat er …"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er bricht ab."
+   },
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Gleichgültig. Ich folge euch. Aber nur, bis der Bann fällt."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_general_halb",
+  "ton": "ruine_general_halb_02",
+  "original": "„Ich kann euch schützen“, flüstert er. „Nicht lange. Er wird mich holen.“ Dann steht er neben euch, und seine Rüstung klirrt leise.",
+  "teile": [
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Ich kann euch schützen,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "flüstert er."
+   },
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Nicht lange. Er wird mich holen."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann steht er neben euch, und seine Rüstung klirrt leise."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_general_tot",
+  "ton": "ruine_general_tot_01",
+  "original": "Er sinkt auf die Knie, und das Schwert in seiner Hand wird zu Nebel. „Danke“, sagt er, und es ist seine eigene Stimme, die erste, die ihr heute von ihm hört.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er sinkt auf die Knie, und das Schwert in seiner Hand wird zu Nebel."
+   },
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Danke,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er, und es ist seine eigene Stimme, die erste, die ihr heute von ihm hört."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_general_zorn",
+  "ton": "ruine_general_zorn_02",
+  "original": "„Verzeih“, sagt die Stimme, die seine war. Dann greift er an.",
+  "teile": [
+   {
+    "sprecher": "Berthold (besessen)",
+    "text": "Verzeih,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt die Stimme, die seine war. Dann greift er an."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_hallen_knappe",
+  "ton": "ruine_hallen_knappe_02",
+  "original": "„Geht nicht im Dunkeln hinein“, sagt er, und seine Stimme ist hohl. „Sie rufen mit Stimmen, die ihr kennt.“ Dann streckt er die Hand nach euch aus.",
+  "teile": [
+   {
+    "sprecher": "Knappe (Geist, hohl mit Hall)",
+    "text": "Geht nicht im Dunkeln hinein,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er, und seine Stimme ist hohl."
+   },
+   {
+    "sprecher": "Knappe (Geist, hohl mit Hall)",
+    "text": "Sie rufen mit Stimmen, die ihr kennt."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann streckt er die Hand nach euch aus."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_hof_tagebuch",
+  "ton": "ruine_hof_tagebuch_02",
+  "original": "„Sie sagt, sie liebt mich nicht, und ich glaube ihr. Das ist das Schlimmste. Ich glaube ihr, und trotzdem kann ich nicht aufhören, sie anzusehen. Ich male sie jede Nacht, bis die Kerze niederbrennt, und jedes Bild ist falscher als das davor. Seit sie das Fenster zum Hof geschlossen hat, ist die Burg so still, dass ich meinen eigenen Atem hasse.“ Darunter, in anderer Tinte, hastiger: „Er hat mir einen Weg gezeigt. Er sagt, es kostet nichts. Ich habe nur ein einziges Mal ja gesagt, und seitdem höre ich ihn auch, wenn ich allein bin. Morgen frage ich sie noch einmal, und diesmal wird sie bleiben.“",
+  "teile": [
+   {
+    "sprecher": "Aldric (jung, Tagebuch)",
+    "text": "Sie sagt, sie liebt mich nicht, und ich glaube ihr. Das ist das Schlimmste. Ich glaube ihr, und trotzdem kann ich nicht aufhören, sie anzusehen. Ich male sie jede Nacht, bis die Kerze niederbrennt, und jedes Bild ist falscher als das davor. Seit sie das Fenster zum Hof geschlossen hat, ist die Burg so still, dass ich meinen eigenen Atem hasse."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Darunter, in anderer Tinte, hastiger:"
+   },
+   {
+    "sprecher": "Aldric (jung, Tagebuch)",
+    "text": "Er hat mir einen Weg gezeigt. Er sagt, es kostet nichts. Ich habe nur ein einziges Mal ja gesagt, und seitdem höre ich ihn auch, wenn ich allein bin. Morgen frage ich sie noch einmal, und diesmal wird sie bleiben."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_kerker",
+  "ton": "ruine_kerker_03",
+  "original": "Er hebt den Kopf. Seine Augen sind gelb, sein Atem geht flach und rau. „Ihr habt ihn getötet“, sagt er. „Gut. Dann braucht er mich nicht mehr.“ Er lacht, ein heiseres Lachen, das beinahe wie ein Knurren klingt.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er hebt den Kopf. Seine Augen sind gelb, sein Atem geht flach und rau."
+   },
+   {
+    "sprecher": "Gefangener (Kerker, rau)",
+    "text": "Ihr habt ihn getötet,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er."
+   },
+   {
+    "sprecher": "Gefangener (Kerker, rau)",
+    "text": "Gut. Dann braucht er mich nicht mehr."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er lacht, ein heiseres Lachen, das beinahe wie ein Knurren klingt."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_knappe_bleibt",
+  "ton": "ruine_knappe_bleibt_02",
+  "original": "„Ich wollte nur … ich habe seine Stimme gehört“, sagt er. Dann zieht er einen Ring vom Finger, in den ein weißer Baum graviert ist. „Mein Herr hat ihn mir gegeben, für den Fall, dass er nicht zurückkommt. Er sagt, der Ring erinnert ihn, wer er ist.“",
+  "teile": [
+   {
+    "sprecher": "Knappe",
+    "text": "Ich wollte nur … ich habe seine Stimme gehört,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er. Dann zieht er einen Ring vom Finger, in den ein weißer Baum graviert ist."
+   },
+   {
+    "sprecher": "Knappe",
+    "text": "Mein Herr hat ihn mir gegeben, für den Fall, dass er nicht zurückkommt. Er sagt, der Ring erinnert ihn, wer er ist."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_ruhe",
+  "ton": "ruine_ruhe_02",
+  "original": "Der Lich sinkt zu Boden, und unter dem Mantel aus Nebel wird ein Mann sichtbar, alt, müde, mit Händen, die nicht mehr zittern. „Aldric“, sagt er. „Mein Name war Aldric.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Lich sinkt zu Boden, und unter dem Mantel aus Nebel wird ein Mann sichtbar, alt, müde, mit Händen, die nicht mehr zittern."
+   },
+   {
+    "sprecher": "Aldric (Mensch, müde)",
+    "text": "Aldric,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er."
+   },
+   {
+    "sprecher": "Aldric (Mensch, müde)",
+    "text": "Mein Name war Aldric."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_ruhe",
+  "ton": "ruine_ruhe_03",
+  "original": "„Ich habe sie nicht geliebt, ich habe sie besessen. Das ist der Unterschied. Danke, dass ihr ihn mir gezeigt habt.“ Er lächelt, zum ersten Mal seit Jahrhunderten. „Sie wartet nicht auf mich. Aber ich werde sie suchen.“",
+  "teile": [
+   {
+    "sprecher": "Aldric (Mensch, müde)",
+    "text": "Ich habe sie nicht geliebt, ich habe sie besessen. Das ist der Unterschied. Danke, dass ihr ihn mir gezeigt habt."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er lächelt, zum ersten Mal seit Jahrhunderten."
+   },
+   {
+    "sprecher": "Aldric (Mensch, müde)",
+    "text": "Sie wartet nicht auf mich. Aber ich werde sie suchen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_ruhe_ritter",
+  "ton": "ruine_ruhe_ritter_02",
+  "original": "„Ich danke euch“, sagt Berthold. „Wenn ihr meinen Knappen seht, sagt ihm, dass ich seinen Namen nie vergessen habe.“",
+  "teile": [
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Ich danke euch,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt Berthold."
+   },
+   {
+    "sprecher": "Berthold (frei)",
+    "text": "Wenn ihr meinen Knappen seht, sagt ihm, dass ich seinen Namen nie vergessen habe."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_thron",
+  "ton": "ruine_thron_03",
+  "original": "„Ysolde“, sagt die Gestalt, und es klingt wie ein Gebet. Dann hebt sie den Kopf, und ihr Gesicht ist ein Schädel, in dem zwei Flammen brennen. „Ihr kommt spät. Ich habe euch gerufen.“",
+  "teile": [
+   {
+    "sprecher": "Aldric (Lich)",
+    "text": "Ysolde,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt die Gestalt, und es klingt wie ein Gebet. Dann hebt sie den Kopf, und ihr Gesicht ist ein Schädel, in dem zwei Flammen brennen."
+   },
+   {
+    "sprecher": "Aldric (Lich)",
+    "text": "Ihr kommt spät. Ich habe euch gerufen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_thron_bruch",
+  "ton": "ruine_thron_bruch_02",
+  "original": "„Ysolde“, sagt er mit einer Stimme, die jünger ist. „Ich wollte nur, dass sie bleibt. Ich wollte nicht, dass sie … dass sie es nicht war, die mich liebte.“",
+  "teile": [
+   {
+    "sprecher": "Aldric (Mensch, müde)",
+    "text": "Ysolde,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er mit einer Stimme, die jünger ist."
+   },
+   {
+    "sprecher": "Aldric (Mensch, müde)",
+    "text": "Ich wollte nur, dass sie bleibt. Ich wollte nicht, dass sie … dass sie es nicht war, die mich liebte."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_thron_daemon",
+  "ton": "ruine_thron_daemon_02",
+  "original": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+  "teile": [
+   {
+    "sprecher": "Vael'Zhur",
+    "text": "Ihr kleinen Dinge,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt Vael'Zhur."
+   },
+   {
+    "sprecher": "Vael'Zhur",
+    "text": "Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_thron_daemon_schwach",
+  "ton": "ruine_thron_daemon_schwach_02",
+  "original": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+  "teile": [
+   {
+    "sprecher": "Vael'Zhur",
+    "text": "Ihr kleinen Dinge,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt Vael'Zhur."
+   },
+   {
+    "sprecher": "Vael'Zhur",
+    "text": "Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_thron_daemon_zorn",
+  "ton": "ruine_thron_daemon_zorn_02",
+  "original": "„Ihr kleinen Dinge“, sagt Vael'Zhur. „Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen.“",
+  "teile": [
+   {
+    "sprecher": "Vael'Zhur",
+    "text": "Ihr kleinen Dinge,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt Vael'Zhur."
+   },
+   {
+    "sprecher": "Vael'Zhur",
+    "text": "Ich habe ihm Liebe versprochen. Ich habe nie gesagt, wessen."
+   }
+  ]
+ },
+ {
+  "szene": "ruine_thron_lich",
+  "ton": "ruine_thron_lich_01",
+  "original": "Der Lich erhebt sich. Mit jedem Schritt wird der Saal kälter, und der Mantel aus Nebel zieht Fäden hinter ihm her. „Er sagte, sie würde mich lieben“, flüstert er. „Er hat gelogen. Er lügt immer.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Lich erhebt sich. Mit jedem Schritt wird der Saal kälter, und der Mantel aus Nebel zieht Fäden hinter ihm her."
+   },
+   {
+    "sprecher": "Aldric (Lich)",
+    "text": "Er sagte, sie würde mich lieben,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "flüstert er."
+   },
+   {
+    "sprecher": "Aldric (Lich)",
+    "text": "Er hat gelogen. Er lügt immer."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasse_fehl",
+  "ton": "stadt_gasse_fehl_02",
+  "original": "Als ihr zum Markt zurückkommt, wartet der Marktbesitzer und lächelt. „Ach, lasst ihn“, sagt er. „Er kommt ja jeden Tag.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Als ihr zum Markt zurückkommt, wartet der Marktbesitzer und lächelt."
+   },
+   {
+    "sprecher": "Marktbesitzer",
+    "text": "Ach, lasst ihn,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er."
+   },
+   {
+    "sprecher": "Marktbesitzer",
+    "text": "Er kommt ja jeden Tag."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasse_gut",
+  "ton": "stadt_gasse_gut_02",
+  "original": "„Lasst mich gehen, dann erzähle ich euch was“, flüstert er. „An der Kreuzung gibt es noch einen dritten Pfad.“",
+  "teile": [
+   {
+    "sprecher": "Dieb",
+    "text": "Lasst mich gehen, dann erzähle ich euch was,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "flüstert er."
+   },
+   {
+    "sprecher": "Dieb",
+    "text": "An der Kreuzung gibt es noch einen dritten Pfad."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasse_gut",
+  "ton": "stadt_gasse_gut_03",
+  "original": "Er sieht dabei nicht euch an, sondern die Straße hinunter, aus der ihr gekommen seid. Dann geht er, ohne zu rennen, und an der Ecke sagt er, ohne sich umzudrehen: „In den Wald gehe ich nicht zurück. Nicht für Gold.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er sieht dabei nicht euch an, sondern die Straße hinunter, aus der ihr gekommen seid. Dann geht er, ohne zu rennen, und an der Ecke sagt er, ohne sich umzudrehen:"
+   },
+   {
+    "sprecher": "Dieb",
+    "text": "In den Wald gehe ich nicht zurück. Nicht für Gold."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasse_teil",
+  "ton": "stadt_gasse_teil_01",
+  "original": "Ihr erwischt ihn am Ärmel, aber nicht fest. „Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft“, keucht er, hastig und zu schnell, als wolle er es nur loswerden.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Ihr erwischt ihn am Ärmel, aber nicht fest."
+   },
+   {
+    "sprecher": "Dieb",
+    "text": "Manchmal sollte man zweimal hinschauen, bevor man eine Entscheidung trifft,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "keucht er, hastig und zu schnell, als wolle er es nur loswerden."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_holz_fehl",
+  "ton": "stadt_gasthaus_holz_fehl_01",
+  "original": "Die Holzfäller reden alle gleichzeitig und aneinander vorbei. „… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …“ Nichts davon ergibt zusammen einen Satz.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Die Holzfäller reden alle gleichzeitig und aneinander vorbei."
+   },
+   {
+    "sprecher": "Holzfäller (durcheinander, Gemurmel)",
+    "text": "… Brücke hält … nein, der Fluss … meine Schwester, die kannte den … nie gehört, nie gesehen …"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Nichts davon ergibt zusammen einen Satz."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_holz_gut",
+  "ton": "stadt_gasthaus_holz_gut_01",
+  "original": "„… Stimmen im tiefen Wald“, murmelt einer der Holzfäller. „Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen.“",
+  "teile": [
+   {
+    "sprecher": "Holzfäller 1",
+    "text": "… Stimmen im tiefen Wald,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "murmelt einer der Holzfäller."
+   },
+   {
+    "sprecher": "Holzfäller 1",
+    "text": "Rasseln und Klappern, wie von Rüstung. Und Gestalten zwischen den Stämmen, schemenhaft, aber man erkennt sie, wenn man lange genug hinsieht. Dazu der Geruch, kalter Rauch, altes Eisen."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_holz_gut",
+  "ton": "stadt_gasthaus_holz_gut_02",
+  "original": "„Ach, das bildest du dir doch ein“, winkt sein Kollege ab. „Du musst mehr schlafen oder weniger trinken.“ Der Erste starrt in seinen Becher, und keiner widerspricht.",
+  "teile": [
+   {
+    "sprecher": "Holzfäller 2 (Kollege)",
+    "text": "Ach, das bildest du dir doch ein,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "winkt sein Kollege ab."
+   },
+   {
+    "sprecher": "Holzfäller 2 (Kollege)",
+    "text": "Du musst mehr schlafen oder weniger trinken."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Erste starrt in seinen Becher, und keiner widerspricht."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_kutscher_fehl",
+  "ton": "stadt_gasthaus_kutscher_fehl_01",
+  "original": "Der Kutscher spricht halblaut mit sich selbst und widerspricht sich im selben Atemzug. „Die Straße ist sicher. Nein, ist sie nicht. Die Truppen kommen zurück, bald, gestern schon.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Kutscher spricht halblaut mit sich selbst und widerspricht sich im selben Atemzug."
+   },
+   {
+    "sprecher": "Kutscher",
+    "text": "Die Straße ist sicher. Nein, ist sie nicht. Die Truppen kommen zurück, bald, gestern schon."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_kutscher_fehl",
+  "ton": "stadt_gasthaus_kutscher_fehl_02",
+  "original": "Dann dreht er sich um und sieht euch an, ohne zu blinzeln. „Hört nicht auf Kutscher“, sagt er freundlich.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann dreht er sich um und sieht euch an, ohne zu blinzeln."
+   },
+   {
+    "sprecher": "Kutscher",
+    "text": "Hört nicht auf Kutscher,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er freundlich."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_kutscher_gut",
+  "ton": "stadt_gasthaus_kutscher_gut_01",
+  "original": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
+  "teile": [
+   {
+    "sprecher": "Kutscher",
+    "text": "… eine Brücke im Westen,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "murmelt der Kutscher in seinen Eintopf."
+   },
+   {
+    "sprecher": "Kutscher",
+    "text": "Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_kutscher_gut",
+  "ton": "stadt_gasthaus_kutscher_gut_02",
+  "original": "„Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen, und kein einziger Wagen kam zurück.“ Er schnaubt. „Und der König verlangt so viele Steuern. Er sollte davon mal die Wege reparieren.“",
+  "teile": [
+   {
+    "sprecher": "Kutscher",
+    "text": "Die Truppen der Krone sind vor Tagen durch, Männer und Wagen, nach Westen, und kein einziger Wagen kam zurück."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er schnaubt."
+   },
+   {
+    "sprecher": "Kutscher",
+    "text": "Und der König verlangt so viele Steuern. Er sollte davon mal die Wege reparieren."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_wache_gut",
+  "ton": "stadt_gasthaus_wache_gut_01",
+  "original": "Der Dorfwächter hat den Helm neben seinen Becher gestellt und spricht leise mit der Gastwirtin. „Ich höre nachts Stimmen“, sagt er. „Die klingen wie die von meinen Nachbarn. Von meinen Kindern. Oder von meiner toten Frau.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Dorfwächter hat den Helm neben seinen Becher gestellt und spricht leise mit der Gastwirtin."
+   },
+   {
+    "sprecher": "Dorfwächter",
+    "text": "Ich höre nachts Stimmen,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er."
+   },
+   {
+    "sprecher": "Dorfwächter",
+    "text": "Die klingen wie die von meinen Nachbarn. Von meinen Kindern. Oder von meiner toten Frau."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_wache_gut",
+  "ton": "stadt_gasthaus_wache_gut_02",
+  "original": "Die Gastwirtin legt ihm die Hand auf den Arm und schweigt lange. „Antworte nicht“, sagt sie schließlich. „Das machen alle so, die noch hier sind.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Die Gastwirtin legt ihm die Hand auf den Arm und schweigt lange."
+   },
+   {
+    "sprecher": "Gastwirtin",
+    "text": "Antworte nicht,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt sie schließlich."
+   },
+   {
+    "sprecher": "Gastwirtin",
+    "text": "Das machen alle so, die noch hier sind."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_gasthaus_witterung",
+  "ton": "stadt_gasthaus_witterung_02",
+  "original": "Jedes Mal, wenn jemand ein Wort wie „Westen“ oder „Wald“ sagt, verstummen alle im Raum für einen Atemzug, und danach geht das Gespräch weiter, als wäre es nie unterbrochen worden.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Jedes Mal, wenn jemand ein Wort wie"
+   },
+   {
+    "sprecher": "Erzähler (Wortzitat, betont)",
+    "text": "Westen"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "oder"
+   },
+   {
+    "sprecher": "Erzähler (Wortzitat, betont)",
+    "text": "Wald"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt, verstummen alle im Raum für einen Atemzug, und danach geht das Gespräch weiter, als wäre es nie unterbrochen worden."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_markt",
+  "ton": "stadt_markt_02",
+  "original": "Ein Marktbesitzer hebt beide Arme. „Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Ein Marktbesitzer hebt beide Arme."
+   },
+   {
+    "sprecher": "Marktbesitzer (Marktschreier)",
+    "text": "Bestes Fleisch! Starkes Leder! Stoffe wie aus Königshäusern!"
+   }
+  ]
+ },
+ {
+  "szene": "stadt_markt",
+  "ton": "stadt_markt_03",
+  "original": "Dann zerreißt ein Schrei den Takt. „Dieb! Haltet ihn auf! Den Dieb!“ Ein dürrer Mann hat einen Stand geleert, stößt beinahe mit euch zusammen und rennt in eine Gasse.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Dann zerreißt ein Schrei den Takt."
+   },
+   {
+    "sprecher": "Marktbesitzer (Schrei)",
+    "text": "Dieb! Haltet ihn auf! Den Dieb!"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Ein dürrer Mann hat einen Stand geleert, stößt beinahe mit euch zusammen und rennt in eine Gasse."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_markt",
+  "ton": "stadt_markt_04",
+  "original": "Der Marktbesitzer steht vor seinem leeren Tisch. „Hilfe! So helft doch!“ Nur ihr rührt euch. Die anderen Händler rufen weiter ihre Ware aus, im selben Takt, als wäre nichts geschehen.",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Der Marktbesitzer steht vor seinem leeren Tisch."
+   },
+   {
+    "sprecher": "Marktbesitzer (verzweifelt)",
+    "text": "Hilfe! So helft doch!"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Nur ihr rührt euch. Die anderen Händler rufen weiter ihre Ware aus, im selben Takt, als wäre nichts geschehen."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_marktbesitzer",
+  "ton": "stadt_marktbesitzer_02",
+  "original": "„Die Soldaten sind vor einer Woche durchgekommen“, sagt er plötzlich, leiser. „Nach Westen, in Reih und Glied. Ich habe ihnen Brot verkauft, sie haben bezahlt.“ Er lächelt. „Zurückgekommen ist keiner, um sich zu beschweren.“",
+  "teile": [
+   {
+    "sprecher": "Marktbesitzer",
+    "text": "Die Soldaten sind vor einer Woche durchgekommen,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "sagt er plötzlich, leiser."
+   },
+   {
+    "sprecher": "Marktbesitzer",
+    "text": "Nach Westen, in Reih und Glied. Ich habe ihnen Brot verkauft, sie haben bezahlt."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Er lächelt."
+   },
+   {
+    "sprecher": "Marktbesitzer",
+    "text": "Zurückgekommen ist keiner, um sich zu beschweren."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_pastor",
+  "ton": "stadt_pastor_01",
+  "original": "„Ich bete für sie. Für die Soldaten, die vor euch kamen. Ich kenne ihre Namen, und ich habe ihnen jeden Tag gesagt, sie sollen umkehren.“",
+  "teile": [
+   {
+    "sprecher": "Pastor",
+    "text": "Ich bete für sie. Für die Soldaten, die vor euch kamen. Ich kenne ihre Namen, und ich habe ihnen jeden Tag gesagt, sie sollen umkehren."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_pastor",
+  "ton": "stadt_pastor_02",
+  "original": "„Ihr sucht Antworten. Doch das Tal gibt keine, es nimmt. Man erzählt sich, sie folgten einem Geruch: kalter Rauch, altes Eisen. Man erzählt sich, es spricht mit den Stimmen derer, die man liebt.“",
+  "teile": [
+   {
+    "sprecher": "Pastor",
+    "text": "Ihr sucht Antworten. Doch das Tal gibt keine, es nimmt. Man erzählt sich, sie folgten einem Geruch: kalter Rauch, altes Eisen. Man erzählt sich, es spricht mit den Stimmen derer, die man liebt."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_pastor",
+  "ton": "stadt_pastor_03",
+  "original": "„Wenn ihr Stimmen hört, die euch kennen, antwortet ihnen nicht.“ Seine Hände zittern auf dem Stein. „Ich habe wenig Hoffnung für euch. Kehrt um. Bitte.“",
+  "teile": [
+   {
+    "sprecher": "Pastor",
+    "text": "Wenn ihr Stimmen hört, die euch kennen, antwortet ihnen nicht."
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "Seine Hände zittern auf dem Stein."
+   },
+   {
+    "sprecher": "Pastor",
+    "text": "Ich habe wenig Hoffnung für euch. Kehrt um. Bitte."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_pastor",
+  "ton": "stadt_pastor_04",
+  "original": "Als er sich endlich zu euch dreht, ist sein Gesicht grau vor Müdigkeit. „Der Wald prüft nicht eure Stärke. Er prüft, was ihr bereit seid zu verlieren.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Als er sich endlich zu euch dreht, ist sein Gesicht grau vor Müdigkeit."
+   },
+   {
+    "sprecher": "Pastor",
+    "text": "Der Wald prüft nicht eure Stärke. Er prüft, was ihr bereit seid zu verlieren."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_pastor_blut",
+  "ton": "stadt_pastor_blut_02",
+  "original": "„Geht“, flüstert er, in einer Stimme, die nicht ganz seine ist. „Geht, bevor es euch hört. Verschwindet.“",
+  "teile": [
+   {
+    "sprecher": "Pastor (besessen, fremde Stimme)",
+    "text": "Geht,"
+   },
+   {
+    "sprecher": "Erzähler",
+    "text": "flüstert er, in einer Stimme, die nicht ganz seine ist."
+   },
+   {
+    "sprecher": "Pastor (besessen, fremde Stimme)",
+    "text": "Geht, bevor es euch hört. Verschwindet."
+   }
+  ]
+ },
+ {
+  "szene": "stadt_pastor_segen",
+  "ton": "stadt_pastor_segen_01",
+  "original": "Er verstummt. Dann legt er euch nacheinander zwei Finger auf die Stirn, kalt und trocken wie Papier. „Wenn es sein muss. Möge irgendetwas von euch zurückkommen.“",
+  "teile": [
+   {
+    "sprecher": "Erzähler",
+    "text": "Er verstummt. Dann legt er euch nacheinander zwei Finger auf die Stirn, kalt und trocken wie Papier."
+   },
+   {
+    "sprecher": "Pastor",
+    "text": "Wenn es sein muss. Möge irgendetwas von euch zurückkommen."
+   }
+  ]
+ }
+]
