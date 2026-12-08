@@ -32,6 +32,17 @@ def schwierigkeit_senken(schwierigkeit: str, flags: list[str], senkt_bei: list[s
     return STUFEN[max(STUFEN.index("leicht"), STUFEN.index(schwierigkeit) - schritte)]
 
 
+def _nicht_genutzt(spieler, item_id: str) -> None:
+    """Sagt dem Besitzer privat, warum sein passendes Werkzeug im Beutel blieb (der Bonus lag schon so hoch)."""
+    spieler.meldungen.append(f"{ITEMS[item_id]['name']} blieb im Beutel: Der Bonus liegt schon so hoch, es würde nichts bringen.")
+
+
+def _eingesetzt(spieler, item_id: str) -> None:
+    """Meldet dem Besitzer privat, dass sein Werkzeug eingesetzt wurde und was es brachte."""
+    item = ITEMS[item_id]
+    spieler.meldungen.append(f"{item['name']} eingesetzt: +{item.get('bonus', 0)} auf die Probe. Es ist jetzt verbraucht.")
+
+
 def werkzeug_fuer(art: str, spieler: list) -> tuple | None:
     """Sucht das erste passende Werkzeug mit Bonus im Beutel der Spieler: (Spieler, Platz, Item-ID) oder None."""
     ziel = WERKZEUG_ARTEN.get(art, art)
@@ -82,6 +93,8 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
         bonus, bonus_von = ITEMS[werkzeug[2]]["bonus"], None
         werkzeug_name = ITEMS[werkzeug[2]]["name"]
     else:
+        if werkzeug:
+            _nicht_genutzt(werkzeug[0], werkzeug[2])
         werkzeug = None
     return {
         "id": probe_id, "art": art, "modus": modus, "status": "wartet",
@@ -103,7 +116,9 @@ def _wuerfeln_alle(probe: dict, spieler) -> None:
     if werkzeug and ITEMS[werkzeug[2]].get("bonus", 0) > bonus:
         bonus = ITEMS[werkzeug[2]]["bonus"]
         spieler.status["inventar"].pop(werkzeug[1])
-        spieler.meldungen.append(f"{ITEMS[werkzeug[2]]['name']} wurde verbraucht.")
+        _eingesetzt(spieler, werkzeug[2])
+    elif werkzeug:
+        _nicht_genutzt(spieler, werkzeug[2])
     ergebnis = check(probe["_schwierigkeit"], bonus=bonus)
     eintrag.update({"status": "gewuerfelt", "wurf": ergebnis.roll.nat, "bonus": ergebnis.bonus,
                     "summe": ergebnis.final_total, "ergebnis": ergebnis.outcome})
@@ -131,7 +146,7 @@ def probe_wuerfeln(probe: dict, spieler=None) -> None:
         inventar = spieler.status["inventar"]
         if platz < len(inventar) and inventar[platz] == item_id:
             inventar.pop(platz)
-            spieler.meldungen.append(f"{ITEMS[item_id]['name']} wurde verbraucht.")
+            _eingesetzt(spieler, item_id)
     ergebnis = check(probe["_schwierigkeit"], bonus=probe["_bonus"])
     ziele = probe["_ziele"]
     probe.update({
