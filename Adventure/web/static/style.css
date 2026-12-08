@@ -76,6 +76,8 @@ header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .options button { width: 100%; text-align: left; min-height: 48px; }
 .options button.gewaehlt { filter: brightness(1.4); }
 .options small { display: block; opacity: .75; font-size: .8em; font-weight: normal; }
+/* Riskant-Label an Optionen mit sehr schwerer Probe (gleiche Farbe wie ein Fehlschlag im Würfelfenster) */
+.options .riskant { display: inline-block; margin-right: .5em; padding: 0 .45em; border: 1px solid #c0504d; border-radius: .3em; color: #e88a86; font-size: .75em; font-weight: bold; letter-spacing: .04em; text-transform: uppercase; }
 .options .wartet { grid-column: 1 / -1; margin: 0; font-size: .9rem; opacity: .75; }
 .scene-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .scene-actions .primary { min-width: 12rem; min-height: 52px; margin-left: auto; }
