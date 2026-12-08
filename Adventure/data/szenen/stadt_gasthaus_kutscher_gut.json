@@ -4,8 +4,8 @@
   "bild": "stadt_tisch",
   "absaetze": [
     {
-      "text": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
-      "sprechtext": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Eintopf. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
+      "text": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Bierkrug. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
+      "sprechtext": "„… eine Brücke im Westen“, murmelt der Kutscher in seinen Bierkrug. „Ungefährlich ist sie nicht. Das Holz. Das Seil. Ich habe meinen Gaul nicht hinübergebracht.“",
       "ton": "stadt_gasthaus_kutscher_gut_01"
     },
     {

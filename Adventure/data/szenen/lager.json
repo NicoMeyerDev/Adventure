@@ -4,8 +4,8 @@
   "bild": "lager",
   "absaetze": [
     {
-      "text": "Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch an das Tageslicht gewöhnt, beginnt es zu sterben.",
-      "sprechtext": "Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch an das Tageslicht gewöhnt, beginnt es zu sterben.",
+      "text": "Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch an das Tageslicht gewöhnt, beginnt es dunkel zu werden.",
+      "sprechtext": "Die Dämmerung legt sich wie ein Gewicht auf eure Schultern. Kaum habt ihr euch an das Tageslicht gewöhnt, beginnt es dunkel zu werden.",
       "ton": "lager_01"
     },
     {
