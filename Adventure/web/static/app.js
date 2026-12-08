@@ -825,7 +825,9 @@ function renderKampf(k) {
     const zielFuer = (typ) => (ZIEL_VERBUENDETER.has(typ) ? kampfFreund : kampfZiel);
     const knoepfe = [];
     if (daten) {
-      knoepfe.push(knopf(daten.auto.name, 0, "Kostenlos", false, { art: "auto", ziel: zielFuer(daten.auto.typ) }));
+      // Kostet der Autoangriff etwas und die Ressource reicht nicht, zeigt der Server den kostenlosen Notschlag
+      const auto = daten.auto_leer && daten.auto.kosten > lastStatus.ressource ? daten.auto_leer : daten.auto;
+      knoepfe.push(knopf(auto.name, auto.kosten, auto.kosten ? auto.text : (auto.text || "Kostenlos"), false, { art: "auto", ziel: zielFuer(auto.typ) }));
       daten.aktive.forEach((a, i) => knoepfe.push(knopf(
         a.name, a.kosten, a.text, a.typ === "ausserhalb" || a.kosten > lastStatus.ressource,
         { art: "aktive", index: i, ziel: zielFuer(a.typ) })));

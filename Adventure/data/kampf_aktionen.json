@@ -3,10 +3,18 @@
   "Krieger": {
     "auto": {
       "name": "Wuchtiger Schlag",
-      "kosten": 0,
+      "kosten": 1,
       "typ": "angriff",
       "schaden": 3,
-      "taumeln": true
+      "taumeln": true,
+      "text": "Kostet 1 Ausdauer. Gegner taumelt bei einem starken Treffer."
+    },
+    "auto_leer": {
+      "name": "Erschöpfter Schlag",
+      "kosten": 0,
+      "typ": "angriff",
+      "schaden": 2,
+      "text": "Ohne Ausdauer: schwächer, kostenlos."
     },
     "aktive": [
       {
