@@ -16,8 +16,8 @@ from web.proben import probe_vorbereiten, probe_wuerfeln
 from web.status import ITEMS, item_bewegen, makel_weiter, neuer_status, wirkung_anwenden
 from web.szenen import dev_uebersicht, load_scene, paragraph_count
 
-# Entwickler-Szenentest: False schaltet die Dev-Endpunkte und -Aktionen auf dem Server ab
-DEV_SZENEN = True
+# Entwickler-Szenentest: SCHATTENMOND_DEV=0 schaltet die Dev-Endpunkte und -Aktionen ab (Standard: an)
+DEV_SZENEN = os.environ.get("SCHATTENMOND_DEV", "1") != "0"
 DEFAULT_KLASSE = "Bollwerk"
 
 # Zum Testen einzelner Szenen: SCHATTENMOND_START=<szenen-id> beim Start des Servers setzen
@@ -41,6 +41,12 @@ def create_room(request: RoomRequest) -> dict:
     if request.dev and not DEV_SZENEN:
         raise HTTPException(status_code=403, detail="Szenentest ist abgeschaltet")
     return {"code": manager.create(request.mode, request.dev).code}
+
+
+@app.get("/api/config")
+def konfiguration() -> dict:
+    """Gibt dem Frontend bekannt, ob der Entwickler-Szenentest auf diesem Server erlaubt ist."""
+    return {"dev": DEV_SZENEN}
 
 
 @app.get("/api/dev/szenen")

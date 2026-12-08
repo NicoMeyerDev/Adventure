@@ -1,7 +1,6 @@
 // Spieler-Client (PC oder Handy): Raum erstellen/beitreten, Lobby, automatisches Wiederverbinden.
-// Entwickler-Szenentest: auf false setzen, um den Button und die Szenenliste auszublenden
-// (der Server hat dafür ein eigenes DEV_SZENEN in web/app.py).
-const DEV_SZENEN = true;
+// Entwickler-Szenentest: ob Button und Szenenliste erscheinen, bestimmt der Server (SCHATTENMOND_DEV in web/app.py).
+let DEV_SZENEN = false; // kommt vom Server (/api/config), nicht mehr fest im Code
 const $ = (id) => document.getElementById(id);
 let socket = null;
 let myId = null;
@@ -715,8 +714,10 @@ async function loadDevData() {
 
 /** Zeigt den Button "Szenen testen" im Menü, wenn der Server den Szenentest erlaubt. */
 async function initDevButton() {
-  if (!DEV_SZENEN) return;
   try {
+    const cfg = await fetch("/api/config");
+    DEV_SZENEN = cfg.ok && (await cfg.json()).dev === true;
+    if (!DEV_SZENEN) return;
     const res = await fetch("/api/dev/szenen");
     if (!res.ok) return;
     devData = await res.json();
