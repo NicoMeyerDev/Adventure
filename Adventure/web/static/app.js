@@ -109,58 +109,125 @@ function renderStatus(s) {
 
 /** Inventar (I) und Charakter (C): immer nur ein Fenster; dasselbe Kürzel schließt es wieder. */
 let panelArt = null;
-function closePanel() { panelArt = null; $("panel").hidden = true; }
+function closePanel() { panelArt = null; gewaehlterSlot = null; $("panel").hidden = true; }
 function openPanel(art) {
   if (!lastStatus || !lastState || !lastState.scene) return;
   if (panelArt === art) { closePanel(); return; }
   panelArt = art;
   renderPanel();
 }
+let gewaehlterSlot = null; // Platz des angetippten Items im Inventar
+/** Symbol je Item-Art (Slot-Kachel). */
+const ITEM_SYMBOL = { trank: "🧪", werkzeug: "🔧" };
+/** Baut einen Balken (Leben oder Ressource) für das Charakterfenster. */
+function charBalken(klasse, label, wert, max) {
+  const bar = document.createElement("div");
+  bar.className = `bar char-bar ${klasse}`;
+  const fill = document.createElement("span");
+  fill.style.width = `${max ? Math.max(0, Math.min(100, (wert / max) * 100)) : 0}%`;
+  const txt = document.createElement("b");
+  txt.textContent = `${label} ${wert}/${max}`;
+  bar.append(fill, txt);
+  return bar;
+}
+/** Zeichnet das Charakterfenster: Klassenkarte links, Leben, Ressource und Statuseffekte rechts. */
+function renderCharakter(box, s) {
+  const wrap = document.createElement("div");
+  wrap.className = "char-layout";
+  const c = classList.find((k) => k.name === myClass);
+  if (c) {
+    const img = document.createElement("img");
+    img.src = c.karte || c.icon; img.alt = c.name; img.className = "panel-karte";
+    wrap.append(img);
+  }
+  const werte = document.createElement("div");
+  werte.className = "char-werte";
+  werte.append(charBalken("leben", "Leben", s.leben, s.leben_max),
+               charBalken("res", s.ressource_name, s.ressource, s.ressource_max));
+  const kopf = document.createElement("h3");
+  kopf.textContent = "Statuseffekte";
+  werte.append(kopf);
+  if (s.makel) {
+    const m = document.createElement("div");
+    m.className = `effekt ${s.makel.stufe}`;
+    const n = document.createElement("strong");
+    n.textContent = s.makel.name;
+    const t = document.createElement("span");
+    t.textContent = s.makel.text;
+    m.append(n, t);
+    werte.append(m);
+  } else {
+    const leer = document.createElement("p");
+    leer.className = "effekt-leer";
+    leer.textContent = "Keine Effekte";
+    werte.append(leer);
+  }
+  wrap.append(werte);
+  box.append(wrap);
+}
+/** Zeichnet das Inventar: feste Slots als Kacheln, unter dem angetippten Item Beschreibung und Aktionen. */
+function renderInventar(box, s) {
+  if (gewaehlterSlot !== null && !s.inventar[gewaehlterSlot]) gewaehlterSlot = null;
+  const raster = document.createElement("div");
+  raster.className = "slots";
+  for (let i = 0; i < s.plaetze; i++) {
+    const item = s.inventar[i];
+    const kachel = document.createElement("button");
+    kachel.className = "slot-kachel" + (item ? "" : " leer") + (i === gewaehlterSlot ? " gewaehlt" : "");
+    if (!item) {
+      kachel.disabled = true;
+      kachel.setAttribute("aria-label", "Leerer Platz");
+    } else {
+      const sym = document.createElement("span");
+      sym.className = "slot-symbol";
+      sym.textContent = ITEM_SYMBOL[item.art] || "📦";
+      const name = document.createElement("span");
+      name.className = "slot-name";
+      name.textContent = item.name;
+      kachel.append(sym, name);
+      kachel.onclick = () => { gewaehlterSlot = gewaehlterSlot === i ? null : i; renderPanel(); };
+    }
+    raster.append(kachel);
+  }
+  box.append(raster);
+  const item = gewaehlterSlot !== null ? s.inventar[gewaehlterSlot] : null;
+  const info = document.createElement("div");
+  info.className = "slot-info";
+  if (!item) {
+    info.textContent = s.inventar.length ? "Tippe auf einen Gegenstand." : "Dein Beutel ist leer.";
+    box.append(info);
+    return;
+  }
+  const t = document.createElement("p");
+  t.textContent = item.text;
+  info.append(t);
+  const sel = document.createElement("select");
+  sel.setAttribute("aria-label", "Wer");
+  for (const pl of lastState.players) {
+    const o = document.createElement("option");
+    o.value = pl.id; o.textContent = pl.id === myId ? "mich" : pl.name;
+    sel.append(o);
+  }
+  sel.value = myId;
+  info.append(sel);
+  const act = (kind, label) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = () => { socket.send(JSON.stringify({ type: kind, platz: gewaehlterSlot, ziel: sel.value })); };
+    info.append(b);
+  };
+  if (item.art === "trank") act("benutzen", "Benutzen");
+  act("reichen", "Reichen");
+  box.append(info);
+}
 function renderPanel() {
   const s = lastStatus;
   const box = $("panel-content");
   box.replaceChildren();
   $("panel-title").textContent = panelArt === "inv" ? `Inventar ${s.inventar.length}/${s.plaetze}` : (myClass || "Charakter");
-  if (panelArt === "char") {
-    const c = classList.find((k) => k.name === myClass);
-    if (c) { const img = document.createElement("img"); img.src = c.karte || c.icon; img.alt = c.name; img.className = "panel-karte"; box.append(img); }
-    const p = document.createElement("p");
-    p.textContent = `Leben ${s.leben}/${s.leben_max} · ${s.ressource_name} ${s.ressource}/${s.ressource_max}`;
-    box.append(p);
-    if (s.makel) {
-      const m = document.createElement("p");
-      m.textContent = `Makel: ${s.makel.name} – ${s.makel.text}`;
-      box.append(m);
-    }
-  } else {
-    for (let i = 0; i < s.plaetze; i++) {
-      const item = s.inventar[i];
-      const row = document.createElement("div");
-      row.className = "slot";
-      if (!item) { row.textContent = "– leer –"; row.classList.add("leer"); box.append(row); continue; }
-      const t = document.createElement("span");
-      t.textContent = `${item.name} – ${item.text}`;
-      row.append(t);
-      const sel = document.createElement("select");
-      sel.setAttribute("aria-label", "Wer");
-      for (const pl of lastState.players) {
-        const o = document.createElement("option");
-        o.value = pl.id; o.textContent = pl.id === myId ? "mich" : pl.name;
-        sel.append(o);
-      }
-      sel.value = myId;
-      row.append(sel);
-      const act = (kind, label) => {
-        const b = document.createElement("button");
-        b.textContent = label;
-        b.onclick = () => socket.send(JSON.stringify({ type: kind, platz: i, ziel: sel.value }));
-        row.append(b);
-      };
-      if (item.art === "trank") act("benutzen", "Benutzen");
-      act("reichen", "Reichen");
-      box.append(row);
-    }
-  }
+  $("panel-body").classList.toggle("breit", panelArt === "char");
+  if (panelArt === "char") renderCharakter(box, s);
+  else renderInventar(box, s);
   $("panel").hidden = false;
 }
 $("open-inv").onclick = () => openPanel("inv");
