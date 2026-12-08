@@ -44,6 +44,17 @@ class ProbenTest(unittest.TestCase):
         probe_wuerfeln(probe)
         self.assertEqual(room.players["p0"].status["inventar"], ["seil"])
 
+    def test_werkzeug_meldungen_sagen_was_passiert(self):
+        room = raum(["Krieger"])
+        room.players["p0"].status["inventar"] = ["seil"]
+        probe = probe_vorbereiten(room, {"art": "geschick", "schwierigkeit": "normal", "ziele": ZIELE}, 1)
+        probe_wuerfeln(probe)
+        self.assertTrue(any("Hanfseil eingesetzt" in m for m in room.players["p0"].meldungen))
+        room2 = raum(["Dieb"])
+        room2.players["p0"].status["inventar"] = ["seil"]
+        probe_vorbereiten(room2, {"art": "geschick", "schwierigkeit": "normal", "ziele": ZIELE}, 1)
+        self.assertTrue(any("blieb im Beutel" in m for m in room2.players["p0"].meldungen))
+
     def test_probe_alle_jeder_wuerfelt_einmal(self):
         for n in range(1, 6):
             room = raum(["Krieger", "Dieb", "Zauberer", "Priester", "Bollwerk"][:n])
