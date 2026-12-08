@@ -623,6 +623,7 @@ async function renderScene(state) {
     $("scene-text").textContent = "Fortsetzung folgt...";
     $("scene-options").hidden = true;
     $("scene-next").hidden = true;
+    $("scene-skip").hidden = true;
     return;
   }
   const total = data.absaetze.length;
@@ -652,7 +653,9 @@ async function renderScene(state) {
   const advance = !atEnd && (!last || hasOptions);
   $("scene-next").textContent = "Weiter";
   $("scene-next").hidden = !isHost || !advance;
-  if (atEnd) return;
+  // Überspringen: nur der Host, nur in Szenen mit Wahl und solange noch mehr als der letzte Absatz vor uns liegt
+  $("scene-skip").hidden = !isHost || !hasOptions || state.step >= total - 1;
+  if (atEnd) { $("scene-skip").hidden = true; return; }
   const next = () => {
     if (isHost && advance) socket.send(JSON.stringify({ type: "advance", step: state.step }));
   };
@@ -957,6 +960,10 @@ $("change-class").onclick = () => {
 $("scene-next").onclick = () => {
   stopNarration();
   socket.send(JSON.stringify({ type: "advance", step: lastState.step }));
+};
+$("scene-skip").onclick = () => {
+  stopNarration();
+  socket.send(JSON.stringify({ type: "skip", step: lastState.step }));
 };
 $("sound").onclick = () => {
   soundOn = !soundOn;
