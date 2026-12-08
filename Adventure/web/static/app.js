@@ -19,6 +19,7 @@ let soundOn = localStorage.getItem("sound") !== "aus";
 let stepTimer = null;
 let animatedProbe = 0;   // ID der Probe, deren Würfel schon gerollt ist
 let shownProbe = 0;      // ID der zuletzt angezeigten Würfelprobe
+let ergebnisProbe = 0;   // ID der Probe, deren Ergebnis gerade auf "Weiter" wartet
 let diceTimer = null;
 let myVote = null;     // meine gewählte Option in der aktuellen Abstimmung
 
@@ -458,6 +459,7 @@ function showDice(probe) {
   $("dice-wurf").hidden = !(probe.status === "wartet" && mine);
   $("dice-wartet").hidden = !(probe.status === "wartet" && !mine);
   $("dice-wartet").textContent = `${probe.wer} würfelt gleich...`;
+  if (ergebnisProbe === probe.id) weiterHinweis(isHost, probe.id);
   if (probe.status !== "gewuerfelt" || animatedProbe === probe.id) return;
   animatedProbe = probe.id;
   $("dice-wurf").hidden = true;
@@ -480,7 +482,7 @@ function showDice(probe) {
       $("dice-urteil").textContent = URTEILE[probe.ergebnis];
       $("dice-urteil").className = probe.ergebnis;
       $("dice-weiter").hidden = !isHost;
-      if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 3500);
+      weiterHinweis(isHost, probe.id);
     };
     d20.classList.toggle("ohne-3d", !api);
     $("dice-canvas").hidden = !api;
@@ -534,6 +536,7 @@ function showDiceAlle(probe) {
   $("dice-wurf").hidden = !(probe.status === "wartet" && ichOffen);
   $("dice-wartet").hidden = !(probe.status === "wartet" && !ichOffen);
   $("dice-wartet").textContent = "Warte auf die anderen...";
+  if (ergebnisProbe === probe.id) weiterHinweis(isHost, probe.id);
   if (probe.status !== "gewuerfelt" || animatedProbe === probe.id) return;
   animatedProbe = probe.id;
   $("dice-wurf").hidden = true;
@@ -542,7 +545,15 @@ function showDiceAlle(probe) {
   $("dice-urteil").textContent = URTEILE[probe.ergebnis];
   $("dice-urteil").className = probe.ergebnis;
   $("dice-weiter").hidden = !isHost;
-  if (isHost) stepTimer = setTimeout(() => confirmProbe(probe.id), 4500);
+  weiterHinweis(isHost, probe.id);
+}
+
+/** Nach dem Ergebnis bleibt das Fenster stehen, bis der Host auf "Weiter" tippt; die anderen sehen einen Hinweis. */
+function weiterHinweis(isHost, id) {
+  ergebnisProbe = id;
+  const hinweis = $("dice-wartet");
+  hinweis.hidden = isHost;
+  if (!isHost) hinweis.textContent = "Der Host geht gleich weiter...";
 }
 
 /** Der Host bestätigt die Probe, danach wechselt die Szene für alle. */
