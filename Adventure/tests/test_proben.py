@@ -44,6 +44,16 @@ class ProbenTest(unittest.TestCase):
         probe_wuerfeln(probe)
         self.assertEqual(room.players["p0"].status["inventar"], ["seil"])
 
+    def test_lampenoel_greift_nur_bei_feuer_proben(self):
+        room = raum(["Krieger"])
+        room.players["p0"].status["inventar"] = ["lampenoel"]
+        probe = probe_vorbereiten(room, {"art": "wissen", "schwierigkeit": "normal", "ziele": ZIELE}, 1)
+        self.assertIsNone(probe["werkzeug"])
+        probe_wuerfeln(probe)
+        self.assertEqual(room.players["p0"].status["inventar"], ["lampenoel"])
+        mit_tag = probe_vorbereiten(room, {"art": "wissen", "schwierigkeit": "normal", "tags": ["feuer"], "ziele": ZIELE}, 2)
+        self.assertEqual(mit_tag["werkzeug"], "Lampenöl")
+
     def test_probe_alle_jeder_wuerfelt_einmal(self):
         for n in range(1, 6):
             room = raum(["Krieger", "Dieb", "Zauberer", "Priester", "Bollwerk"][:n])

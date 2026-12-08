@@ -67,7 +67,7 @@ Lücken: Bollwerk (Eiserne Haut ist nur ein Kampf-Passiv) und freies Überzeugen
 ## 5. Inventar light
 
 - **4 Plätze pro Spieler.** Schlüssel und Story-Gegenstände (Karten, Briefe) belegen keinen Platz.
-- **Arten:** *Trank* (heilt 4, einmalig), *Werkzeug* (Seil, Fackel, Öl, Keil: +2 auf die passende Probe, verbraucht sich bei Nutzung), *Schlüssel/Fundstück* (kein Platz, wird von der Story geprüft).
+- **Arten:** *Trank* (heilt 4, einmalig), *Werkzeug* (Seil, Fackel, Öl, Keil: +2 auf die passende Probe, verbraucht sich bei Nutzung; es greift automatisch, aber nur wenn es mehr bringt als der Klassenbonus. Werkzeuge mit Einschränkung wie das Lampenöl greifen nur bei Proben mit dem passenden Kennzeichen, z. B. `"tags": ["feuer"]` an der Probe), *Schlüssel/Fundstück* (kein Platz, wird von der Story geprüft).
 - **Benutzen:** Außerhalb des Kampfes frei, im Kampf kostet es die Aktion. Man darf einem anderen Spieler etwas geben.
 - **Rätseltrank:** Der "Unbekannte Trank" (Geschenk des Händlers) füllt beim Trinken die Ressource des Trinkers auf das Maximum, heilt aber kein Leben. Ist die Ressource schon voll, wird er nicht verbraucht ("Du spürst gerade nichts."). Er belegt einen Platz und lässt sich reichen. Hat der Empfänger keinen Platz, geht er privat an den nächsten Mitspieler mit freiem Platz, sonst verfällt er.
 - **Start:** Gruppe hat 2 Tränke. Wer im Kapitel keinen Priester hat, findet unauffällig einen dritten.
