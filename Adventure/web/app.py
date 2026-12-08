@@ -77,11 +77,16 @@ def room_info(code: str) -> dict:
 
 
 def enter_scene(room, scene_id: str, wuerfler_id: str | None = None) -> None:
-    """Wechselt in eine Szene: Absatz 0, Stimmen leeren, Merkpunkte und Wirkung der Szene setzen (zählt Makel herunter)."""
+    """Wechselt in eine Szene: Absatz 0 (bei bekannter Szene mit Optionen sofort die Wahl), Stimmen leeren,
+    Merkpunkte und Wirkung der Szene setzen (zählt Makel herunter)."""
     if room.scene is not None:
         makel_weiter(room)  # vor der Wirkung: die Szene, die einen Makel vergibt, zählt nicht mit
     room.scene, room.step, room.votes, room.kampf = scene_id, 0, {}, None
     data = load_scene(scene_id)
+    if scene_id in room.gesehen and not room.dev and (data or {}).get("optionen"):
+        room.step = paragraph_count(scene_id)  # schon gelesen: direkt zur Wahl
+    if scene_id not in room.gesehen:
+        room.gesehen.append(scene_id)
     if (data or {}).get("wirkung"):
         wirkung_anwenden(room, data["wirkung"], wuerfler_id)
     for flag in (data or {}).get("setzt", []):
@@ -249,6 +254,12 @@ async def room_socket(socket: WebSocket, code: str) -> None:
                   and room.scene and message.get("step") == room.step):
                 # Nur der Host blättert; die Schrittnummer verhindert doppeltes Weiterschalten.
                 room.step = min(room.step + 1, paragraph_count(room.scene))
+            elif (player is not None and kind == "skip" and player.id == room.host_id
+                  and room.scene and room.probe is None and room.kampf is None
+                  and message.get("step") == room.step and room.step < paragraph_count(room.scene)
+                  and (load_scene(room.scene) or {}).get("optionen")):
+                # Überspringen: nur der Host, nur in Szenen mit Wahl; springt direkt zur Abstimmung
+                room.step = paragraph_count(room.scene)
             elif (player is not None and kind == "wuerfeln" and room.probe
                   and room.probe["status"] == "wartet" and message.get("id") == room.probe["id"]
                   and (player.id == room.probe["wer_id"] or room.probe["modus"] == "alle")):

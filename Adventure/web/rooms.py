@@ -47,6 +47,7 @@ class Room:
     scene: str | None = None  # aktuelle Szene (None = Lobby)
     step: int = 0  # aktueller Absatz der Szene (== Anzahl Absätze: Abstimmung läuft)
     flags: list[str] = field(default_factory=list)  # Merkpunkte aus besuchten Szenen
+    gesehen: list[str] = field(default_factory=list)  # Szenen, die diese Gruppe schon betreten hat
     votes: dict[str, str] = field(default_factory=dict)  # Spieler-ID -> gewählte Option
     probe: dict | None = None  # laufende Würfelprobe (wartet auf die Bestätigung durch den Host)
     probe_zaehler: int = 0
@@ -143,6 +144,7 @@ class Room:
         return {
             "code": self.code, "mode": self.mode, "started": self.started, "host": self.host_id,
             "scene": self.scene, "step": self.step, "flags": self.flags, "dev": self.dev,
+            "gesehen": self.gesehen,
             "players": [{"id": p.id, "name": p.name, "token": p.token, "ready": p.ready,
                          "klasse": p.klasse, "status": p.status, "meldungen": p.meldungen}
                         for p in self.players.values()],
@@ -153,7 +155,8 @@ class Room:
         """Baut einen Raum aus gespeicherten Daten wieder auf (alle Spieler offline)."""
         room = cls(code=data["code"], mode=data["mode"], started=data["started"],
                    host_id=data["host"], scene=data.get("scene"), step=data.get("step", 0),
-                   flags=list(data.get("flags", [])), dev=bool(data.get("dev", False)))
+                   flags=list(data.get("flags", [])), dev=bool(data.get("dev", False)),
+                   gesehen=list(data.get("gesehen", [])))
         for p in data["players"]:
             room.players[p["id"]] = Player(p["id"], p["name"], p["token"], p["ready"],
                                            p.get("klasse"), status=p.get("status"),
