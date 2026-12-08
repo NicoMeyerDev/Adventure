@@ -570,6 +570,17 @@ function hideOptions() {
   box.hidden = true;
 }
 
+const PROBEN_STUFEN = ["trivial", "leicht", "normal", "schwer", "sehr_schwer", "extrem", "aussichtslos"];
+
+/** True, wenn die Probe hinter der Option (nach Absenken durch Merkpunkte) sehr schwer oder schlimmer ist. */
+function istRiskant(option, flags) {
+  const probe = option.probe;
+  if (!probe || !PROBEN_STUFEN.includes(probe.schwierigkeit)) return false;
+  const schritte = (probe.senkt_bei || []).filter((f) => flags.includes(f)).length;
+  const stufe = Math.max(PROBEN_STUFEN.indexOf("leicht"), PROBEN_STUFEN.indexOf(probe.schwierigkeit) - schritte);
+  return stufe >= PROBEN_STUFEN.indexOf("sehr_schwer");
+}
+
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
@@ -593,6 +604,12 @@ function renderOptions(state, data, key) {
   const buttons = options.map((o) => {
     const btn = document.createElement("button");
     btn.textContent = o.text;
+    if (istRiskant(o, state.flags || [])) {
+      const label = document.createElement("span");
+      label.className = "riskant";
+      label.textContent = "Riskant";
+      btn.prepend(label);
+    }
     if (o.folge) {
       const small = document.createElement("small");
       small.textContent = o.folge;
