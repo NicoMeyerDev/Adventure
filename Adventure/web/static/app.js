@@ -1,7 +1,6 @@
 // Spieler-Client (PC oder Handy): Raum erstellen/beitreten, Lobby, automatisches Wiederverbinden.
-// Entwickler-Szenentest: auf false setzen, um den Button und die Szenenliste auszublenden
-// (der Server hat dafür ein eigenes DEV_SZENEN in web/app.py).
-const DEV_SZENEN = true;
+// Entwickler-Szenentest: ob Button und Szenenliste erscheinen, bestimmt der Server (SCHATTENMOND_DEV in web/app.py).
+let DEV_SZENEN = false; // kommt vom Server (/api/config), nicht mehr fest im Code
 const $ = (id) => document.getElementById(id);
 let socket = null;
 let myId = null;
@@ -570,6 +569,17 @@ function hideOptions() {
   box.hidden = true;
 }
 
+const PROBEN_STUFEN = ["trivial", "leicht", "normal", "schwer", "sehr_schwer", "extrem", "aussichtslos"];
+
+/** True, wenn die Probe hinter der Option (nach Absenken durch Merkpunkte) sehr schwer oder schlimmer ist. */
+function istRiskant(option, flags) {
+  const probe = option.probe;
+  if (!probe || !PROBEN_STUFEN.includes(probe.schwierigkeit)) return false;
+  const schritte = (probe.senkt_bei || []).filter((f) => flags.includes(f)).length;
+  const stufe = Math.max(PROBEN_STUFEN.indexOf("leicht"), PROBEN_STUFEN.indexOf(probe.schwierigkeit) - schritte);
+  return stufe >= PROBEN_STUFEN.indexOf("sehr_schwer");
+}
+
 /** Baut die Abstimmungs-Buttons; ohne eigene Wahl sieht niemand die Stimmen der anderen. */
 function renderOptions(state, data, key) {
   const box = $("scene-options");
@@ -593,6 +603,12 @@ function renderOptions(state, data, key) {
   const buttons = options.map((o) => {
     const btn = document.createElement("button");
     btn.textContent = o.text;
+    if (istRiskant(o, state.flags || [])) {
+      const label = document.createElement("span");
+      label.className = "riskant";
+      label.textContent = "Riskant";
+      btn.prepend(label);
+    }
     if (o.folge) {
       const small = document.createElement("small");
       small.textContent = o.folge;
@@ -715,8 +731,10 @@ async function loadDevData() {
 
 /** Zeigt den Button "Szenen testen" im Menü, wenn der Server den Szenentest erlaubt. */
 async function initDevButton() {
-  if (!DEV_SZENEN) return;
   try {
+    const cfg = await fetch("/api/config");
+    DEV_SZENEN = cfg.ok && (await cfg.json()).dev === true;
+    if (!DEV_SZENEN) return;
     const res = await fetch("/api/dev/szenen");
     if (!res.ok) return;
     devData = await res.json();
@@ -825,7 +843,9 @@ function renderKampf(k) {
     const zielFuer = (typ) => (ZIEL_VERBUENDETER.has(typ) ? kampfFreund : kampfZiel);
     const knoepfe = [];
     if (daten) {
-      knoepfe.push(knopf(daten.auto.name, 0, "Kostenlos", false, { art: "auto", ziel: zielFuer(daten.auto.typ) }));
+      // Kostet der Autoangriff etwas und die Ressource reicht nicht, zeigt der Server den kostenlosen Notschlag
+      const auto = daten.auto_leer && daten.auto.kosten > lastStatus.ressource ? daten.auto_leer : daten.auto;
+      knoepfe.push(knopf(auto.name, auto.kosten, auto.kosten ? auto.text : (auto.text || "Kostenlos"), false, { art: "auto", ziel: zielFuer(auto.typ) }));
       daten.aktive.forEach((a, i) => knoepfe.push(knopf(
         a.name, a.kosten, a.text, a.typ === "ausserhalb" || a.kosten > lastStatus.ressource,
         { art: "aktive", index: i, ziel: zielFuer(a.typ) })));

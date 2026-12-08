@@ -67,12 +67,17 @@ def neuer_kampf(definition: dict, spieler: dict, flags: list[str]) -> dict:
     }
 
 
-def aktion_von(klasse: str, wahl: dict) -> dict | None:
-    """Die Fähigkeit hinter einer Wahl {"art": auto|aktive|ultimate, "index"} oder None."""
+def aktion_von(klasse: str, wahl: dict, ressource: int | None = None) -> dict | None:
+    """Die Fähigkeit hinter einer Wahl {"art": auto|aktive|ultimate, "index"} oder None.
+
+    Kostet der Autoangriff etwas und die Ressource reicht nicht, gilt "auto_leer" (kostenloser Notschlag).
+    """
     daten = AKTIONEN.get(klasse)
     if not daten:
         return None
     if wahl.get("art") == "auto":
+        if ressource is not None and daten["auto"]["kosten"] > ressource and "auto_leer" in daten:
+            return daten["auto_leer"]
         return daten["auto"]
     if wahl.get("art") == "ultimate":
         return daten["ultimate"]
@@ -98,7 +103,7 @@ def wahl_pruefen(state: dict, status: dict, items: dict, pid: str, wahl: dict) -
         if not isinstance(platz, int) or not 0 <= platz < len(inv) or items.get(inv[platz], {}).get("art") != "trank":
             return "Kein Trank an diesem Platz."
         return None
-    fk = aktion_von(sp["klasse"], wahl)
+    fk = aktion_von(sp["klasse"], wahl, status["ressource"])
     if fk is None:
         return "Diese Aktion gibt es nicht."
     if fk["typ"] == "ausserhalb":
@@ -237,7 +242,7 @@ def _spieler_aktion(state, status, items, rng, pid, log) -> None:
             _heilen(state, status, ziel, item.get("heilt", 0))
             log.append(f"{sp['name']} gibt {item['name']} an {state['spieler'][ziel]['name']}.")
         return
-    fk = aktion_von(sp["klasse"], wahl)
+    fk = aktion_von(sp["klasse"], wahl, s["ressource"])
     s["ressource"] -= fk["kosten"]
     typ = fk["typ"]
     name = sp["name"]

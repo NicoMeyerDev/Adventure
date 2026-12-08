@@ -75,9 +75,9 @@
       <div class="bar res"><span id="st-res-fill"></span><b id="st-res"></b><i id="st-res-delta"></i></div>
     </div>
     <h2 id="scene-title"></h2>
-    <div class="scene-box">
-      <p id="scene-text"></p>
-      <div id="scene-options" class="options" hidden></div>
+    <div class="scene-box" role="region" aria-labelledby="scene-title">
+      <p id="scene-text" aria-live="polite" aria-atomic="true"></p>
+      <div id="scene-options" class="options" role="group" aria-label="Entscheidung" hidden></div>
       <div class="scene-actions">
         <button id="sound" class="link" aria-label="Ton an oder aus">Ton an</button>
         <button id="dev-list" class="secondary" hidden>Szenenliste</button>
@@ -87,16 +87,16 @@
     </div>
   </div>
   <!-- Würfelprobe: W20 rollt, danach Ergebnis; der Host bestätigt (oder es geht automatisch weiter) -->
-  <div id="dice" class="dice" hidden>
+  <div id="dice" class="dice" role="dialog" aria-modal="true" aria-labelledby="dice-kopf" hidden>
     <!-- Der Würfel wird per Three.js auf das Canvas gezeichnet (dice3d.js, erst beim ersten Wurf geladen); #dice-d20 ist Platzhalter und Fallback -->
     <canvas id="dice-canvas" aria-hidden="true"></canvas>
     <p id="dice-kopf"></p>
     <ul id="dice-alle" class="dice-alle" hidden></ul>
     <div id="dice-d20" class="d20" role="img" aria-label="W20"><span class="d20-zahl"></span></div>
-    <p id="dice-rechnung"></p>
-    <p id="dice-urteil"></p>
+    <p id="dice-rechnung" aria-live="polite"></p>
+    <p id="dice-urteil" aria-live="polite"></p>
     <button id="dice-wurf" class="primary" hidden>Würfeln</button>
-    <p id="dice-wartet" hidden></p>
+    <p id="dice-wartet" role="status" hidden></p>
     <button id="dice-weiter" class="primary" hidden>Weiter</button>
   </div>
   </div>

@@ -139,5 +139,27 @@ class BalanceTest(unittest.TestCase):
             print(f"  n={n}: Erfolg {siege / 300:.2f}, Runden im Schnitt {runden / 300:.1f}")
 
 
+class AutoangriffKostenTest(unittest.TestCase):
+    def test_wuchtiger_schlag_kostet_eine_ausdauer(self):
+        state, status = aufbau(1, klassen=["Krieger"])
+        self.assertIsNone(combat.waehlen(state, status["p0"], ITEMS, "p0", {"art": "auto"}))
+        combat.runde_aufloesen(state, status, ITEMS, random.Random(1))
+        self.assertEqual(status["p0"]["ressource"], 4)
+
+    def test_ohne_ausdauer_gilt_der_schwaechere_notschlag(self):
+        status_krieger = {"ressource": 0}
+        fk = combat.aktion_von("Krieger", {"art": "auto"}, status_krieger["ressource"])
+        self.assertEqual(fk["name"], "Erschöpfter Schlag")
+        self.assertEqual(fk["kosten"], 0)
+        state, status = aufbau(1, klassen=["Krieger"])
+        status["p0"]["ressource"] = 0
+        self.assertIsNone(combat.waehlen(state, status["p0"], ITEMS, "p0", {"art": "auto"}))
+        combat.runde_aufloesen(state, status, ITEMS, random.Random(1))
+        self.assertEqual(status["p0"]["ressource"], 0)
+
+    def test_andere_klassen_zahlen_nichts(self):
+        self.assertEqual(combat.aktion_von("Dieb", {"art": "auto"}, 0)["kosten"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

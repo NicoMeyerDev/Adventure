@@ -54,7 +54,7 @@ uvicorn web.app:app --reload
 
 Danach im Browser `http://localhost:8000` öffnen. Für den lokalen Modus öffnet der Laptop oder TV `http://localhost:8000/table`.
 
-**Entwickler-Szenentest:** In `web/app.py` und `web/static/app.js` steht `DEV_SZENEN = true`. Dann gibt es einen Button zum Testen einzelner Szenen mit frei wählbaren Merkpunkten. Vor einem Spielabend auf `false` setzen.
+**Entwickler-Szenentest:** Standardmäßig gibt es einen Button zum Testen einzelner Szenen mit frei wählbaren Merkpunkten. Der Server entscheidet per Umgebungsvariable: `SCHATTENMOND_DEV=0` beim Start schaltet den Szenentest komplett ab (Endpunkt `/api/dev/szenen` liefert dann 404, der Button erscheint nicht). Vor einem Spielabend oder Release so starten.
 
 **Tests:**
 
