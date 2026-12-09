@@ -43,13 +43,16 @@ def _eingesetzt(spieler, item_id: str) -> None:
     spieler.meldungen.append(f"{item['name']} eingesetzt: +{item.get('bonus', 0)} auf die Probe. Es ist jetzt verbraucht.")
 
 
-def werkzeug_fuer(art: str, spieler: list) -> tuple | None:
-    """Sucht das erste passende Werkzeug mit Bonus im Beutel der Spieler: (Spieler, Platz, Item-ID) oder None."""
+def werkzeug_fuer(art: str, spieler: list, tags: list | tuple = ()) -> tuple | None:
+    """Sucht das erste passende Werkzeug mit Bonus im Beutel der Spieler: (Spieler, Platz, Item-ID) oder None.
+
+    Hat ein Werkzeug "nur_bei" (z. B. "feuer"), greift es nur bei Proben mit diesem Kennzeichen in "tags".
+    """
     ziel = WERKZEUG_ARTEN.get(art, art)
     for p in spieler:
         for platz, item_id in enumerate((p.status or {}).get("inventar", [])):
             item = ITEMS.get(item_id, {})
-            if item.get("art") == "werkzeug" and item.get("probe") == ziel:
+            if item.get("art") == "werkzeug" and item.get("probe") == ziel and item.get("nur_bei", None) in (None, *tags):
                 return p, platz, item_id
     return None
 
@@ -76,7 +79,7 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
             "dauer": DAUER_LANG if definition.get("wichtig") else DAUER_KURZ,
             "wuerfe": [{"id": p.id, "name": p.name, "status": "wartet"} for p in kandidaten],
             "_spieler": {p.id: p for p in kandidaten}, "_schwierigkeit": schwierigkeit,
-            "_ziele": definition["ziele"],
+            "_ziele": definition["ziele"], "_tags": definition.get("tags", []),
         }
     if modus == "einzel":
         wer = random.choice(kandidaten)
@@ -87,7 +90,7 @@ def probe_vorbereiten(room, definition: dict, probe_id: int) -> dict | None:
         bonus = bonus_fuer(art, beste.klasse)
         bonus_von = beste.klasse if bonus else None
     # Werkzeug: Der höchste Bonus zählt (nicht addiert). Es wird nur verbraucht, wenn es wirklich hilft.
-    werkzeug = werkzeug_fuer(art, [wer] if modus == "einzel" else kandidaten)
+    werkzeug = werkzeug_fuer(art, [wer] if modus == "einzel" else kandidaten, definition.get("tags", []))
     werkzeug_name = None
     if werkzeug and ITEMS[werkzeug[2]].get("bonus", 0) > bonus:
         bonus, bonus_von = ITEMS[werkzeug[2]]["bonus"], None
@@ -112,7 +115,7 @@ def _wuerfeln_alle(probe: dict, spieler) -> None:
     if eintrag is None:
         return
     bonus = bonus_fuer(probe["art"], spieler.klasse)
-    werkzeug = werkzeug_fuer(probe["art"], [spieler])
+    werkzeug = werkzeug_fuer(probe["art"], [spieler], probe.get("_tags", []))
     if werkzeug and ITEMS[werkzeug[2]].get("bonus", 0) > bonus:
         bonus = ITEMS[werkzeug[2]]["bonus"]
         spieler.status["inventar"].pop(werkzeug[1])

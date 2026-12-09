@@ -36,6 +36,7 @@
     "name": "Lampenöl",
     "art": "werkzeug",
     "probe": "wissen",
+    "nur_bei": "feuer",
     "bonus": 2,
     "text": "Tonfläschchen, fast voll. +2 auf eine Wissensprobe gegen Wesen, die Feuer scheuen, einmalig."
   },
