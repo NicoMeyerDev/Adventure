@@ -62,6 +62,7 @@ Danach im Browser `http://localhost:8000` öffnen. Für den lokalen Modus öffne
 cd Adventure
 python -m unittest discover -s tests
 python tests/sim_ruine.py   # Balance-Simulation der Ruine
+python tools/bots.py --laeufe 100   # Bot-Spieler spielen das ganze Spiel durch (1 bis 5 Spieler)
 ```
 
 ## 📁 Ordnerstruktur
@@ -76,6 +77,7 @@ Adventure/
 ├── docs/      Regeln und Zahlen je Kapitel (Mechanik)
 ├── assets/    Bild- und Tonprompts für Szenen und Erzähler
 ├── tests/     automatische Tests und Balance-Simulation
+├── tools/     Bot-Spieler zum automatischen Durchspielen
 └── agents/    Rollen-Dateien der Agenten
 ```
 
